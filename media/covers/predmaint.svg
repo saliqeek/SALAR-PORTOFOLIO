@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#080a12"/><stop offset="1" stop-color="#05060b"/></linearGradient>
+<linearGradient id="ac" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#d946ef"/></linearGradient>
+<linearGradient id="ac2" x1="0" y1="1" x2="1" y2="0">
+<stop offset="0" stop-color="#d946ef"/><stop offset="1" stop-color="#4c8dff"/></linearGradient>
+<radialGradient id="glow" cx="50%" cy="50%" r="50%">
+<stop offset="0" stop-color="#8b5cf6" stop-opacity=".30"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></radialGradient>
+<filter id="sf" x="-40%" y="-40%" width="180%" height="180%">
+<feGaussianBlur stdDeviation="9"/></filter>
+<pattern id="gr" width="48" height="48" patternUnits="userSpaceOnUse">
+<path d="M48 0H0v48" fill="none" stroke="#ffffff" stroke-opacity=".05" stroke-width="1"/></pattern>
+</defs>
+<linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#8b5cf6" stop-opacity="0"/>
+<stop offset="0.5" stop-color="#8b5cf6" stop-opacity=".55"/>
+<stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/>
+<animateTransform attributeName="gradientTransform" type="translate"
+  values="-1 0; 1 0; -1 0" dur="7s" repeatCount="indefinite"/>
+</linearGradient>
+<style>
+/* Motion is opt-in per cover and always respects the reader's preference. */
+@keyframes pulse { 0%,100% { opacity:.35 } 50% { opacity:1 } }
+@keyframes drift { 0%,100% { transform:translateY(0) } 50% { transform:translateY(-6px) } }
+@keyframes dash  { to { stroke-dashoffset:0 } }
+@keyframes blink { 0%,45% { opacity:1 } 50%,95% { opacity:.25 } 100% { opacity:1 } }
+.pulse { animation: pulse 2.6s ease-in-out infinite }
+.drift { animation: drift 5s ease-in-out infinite }
+.blink { animation: blink 3.2s steps(1) infinite }
+.draw  { stroke-dasharray: 2200; stroke-dashoffset: 2200; animation: dash 3.2s ease-out forwards }
+.d1 { animation-delay:.15s } .d2 { animation-delay:.3s } .d3 { animation-delay:.45s }
+.d4 { animation-delay:.6s } .d5 { animation-delay:.75s } .d6 { animation-delay:.9s }
+@media (prefers-reduced-motion: reduce) {
+  .pulse,.drift,.blink,.draw { animation: none }
+  .draw { stroke-dashoffset: 0 }
+}
+</style>
+<rect width="1200" height="675" fill="url(#bg)"/>
+<rect width="1200" height="675" fill="url(#gr)"/>
+<ellipse cx="510" cy="270" rx="520" ry="330" fill="url(#glow)"/>
+<rect width="1200" height="675" fill="url(#sweep)" opacity=".22"/>
+<rect x="580" y="130" width="490" height="420" fill="#d946ef" fill-opacity=".05"/>
+<line x1="580" y1="130" x2="580" y2="550" stroke="#d946ef" stroke-opacity=".5" stroke-dasharray="6 5"/>
+<text x="596" y="156" fill="#d946ef" font-family="monospace" font-size="13">PREDICTION WINDOW · 14 DAYS</text>
+<polyline class="draw" points="140,480 146,480 151,480 157,480 162,480 168,480 174,479 179,478 185,476 190,474 196,472 202,469 207,466 213,463 218,459 224,456 230,452 235,448 241,445 246,441 252,438 258,434 263,432 269,429 274,426 280,424 286,423 291,421 297,420 302,419 308,417 314,416 319,415 325,414 330,413 336,411 342,409 347,406 353,404 358,400 364,396 370,392 375,388 381,382 386,377 392,371 398,365 403,359 409,352 414,346 420,340 426,333 431,327 437,321 442,315 448,309 454,304 459,298 465,293 470,288 476,283 482,278 487,273 493,268 498,263 504,258 510,252 515,246 521,239 526,232 532,224 538,216 543,208 549,198 554,189 560,178 566,168 571,157 577,145 582,134 588,122 594,110 599,98 605,86 610,74 616,62 622,51 627,39 633,28 638,16 644,5 650,-6 655,-17 661,-29 666,-40 672,-52 678,-64 683,-76 689,-89 694,-102 700,-116 706,-131 711,-146 717,-162 722,-178 728,-195 734,-213 739,-231 745,-249 750,-268 756,-288 762,-307 767,-327 773,-347 778,-367 784,-388 790,-408 795,-428 801,-448 806,-468" fill="none" stroke="url(#ac)" stroke-width="2.6"/>
+<polyline class="draw d4" points="577,145 582,134 588,122 594,110 599,98 605,86 610,74 616,62 622,51 627,39 633,28 638,16 644,5 650,-6 655,-17 661,-29 666,-40 672,-52 678,-64 683,-76 689,-89 694,-102 700,-116 706,-131 711,-146 717,-162 722,-178 728,-195 734,-213 739,-231 745,-249 750,-268 756,-288 762,-307 767,-327 773,-347 778,-367 784,-388 790,-408 795,-428 801,-448 806,-468" fill="none" stroke="#d946ef" stroke-width="2.6" stroke-dasharray="7 5"/>
+<line x1="140" y1="500" x2="1070" y2="500" stroke="#f87171" stroke-opacity=".55" stroke-dasharray="5 5"/>
+<text x="140" y="524" fill="#f87171" font-family="monospace" font-size="13">FAILURE THRESHOLD</text>
+<circle class="pulse" cx="1010" cy="497" r="11" fill="#f87171" fill-opacity=".28"/>
+<circle cx="1010" cy="497" r="6" fill="#f87171"/>
+<text x="140" y="612" fill="#7d879e" font-family="monospace" font-size="14">XGBOOST · 91% PRECISION · −52% UNPLANNED STOPS</text>
+</svg>

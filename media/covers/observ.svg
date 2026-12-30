@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#080a12"/><stop offset="1" stop-color="#05060b"/></linearGradient>
+<linearGradient id="ac" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#4c8dff"/></linearGradient>
+<linearGradient id="ac2" x1="0" y1="1" x2="1" y2="0">
+<stop offset="0" stop-color="#4c8dff"/><stop offset="1" stop-color="#34d399"/></linearGradient>
+<radialGradient id="glow" cx="50%" cy="50%" r="50%">
+<stop offset="0" stop-color="#22d3ee" stop-opacity=".30"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient>
+<filter id="sf" x="-40%" y="-40%" width="180%" height="180%">
+<feGaussianBlur stdDeviation="9"/></filter>
+<pattern id="gr" width="48" height="48" patternUnits="userSpaceOnUse">
+<path d="M48 0H0v48" fill="none" stroke="#ffffff" stroke-opacity=".05" stroke-width="1"/></pattern>
+</defs>
+<linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#22d3ee" stop-opacity="0"/>
+<stop offset="0.5" stop-color="#22d3ee" stop-opacity=".55"/>
+<stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+<animateTransform attributeName="gradientTransform" type="translate"
+  values="-1 0; 1 0; -1 0" dur="7s" repeatCount="indefinite"/>
+</linearGradient>
+<style>
+/* Motion is opt-in per cover and always respects the reader's preference. */
+@keyframes pulse { 0%,100% { opacity:.35 } 50% { opacity:1 } }
+@keyframes drift { 0%,100% { transform:translateY(0) } 50% { transform:translateY(-6px) } }
+@keyframes dash  { to { stroke-dashoffset:0 } }
+@keyframes blink { 0%,45% { opacity:1 } 50%,95% { opacity:.25 } 100% { opacity:1 } }
+.pulse { animation: pulse 2.6s ease-in-out infinite }
+.drift { animation: drift 5s ease-in-out infinite }
+.blink { animation: blink 3.2s steps(1) infinite }
+.draw  { stroke-dasharray: 2200; stroke-dashoffset: 2200; animation: dash 3.2s ease-out forwards }
+.d1 { animation-delay:.15s } .d2 { animation-delay:.3s } .d3 { animation-delay:.45s }
+.d4 { animation-delay:.6s } .d5 { animation-delay:.75s } .d6 { animation-delay:.9s }
+@media (prefers-reduced-motion: reduce) {
+  .pulse,.drift,.blink,.draw { animation: none }
+  .draw { stroke-dashoffset: 0 }
+}
+</style>
+<rect width="1200" height="675" fill="url(#bg)"/>
+<rect width="1200" height="675" fill="url(#gr)"/>
+<ellipse cx="690" cy="270" rx="520" ry="330" fill="url(#glow)"/>
+<rect width="1200" height="675" fill="url(#sweep)" opacity=".22"/>
+<text x="140" y="184" fill="#f5a524" font-family="monospace" font-size="13">FIRMWARE</text>
+<rect x="140" y="200" width="930" height="72" rx="10" fill="#0a0c13" stroke="#f5a524" stroke-opacity=".22"/>
+<polyline class="draw d1" points="150,237 160,239 170,241 181,245 191,246 201,251 211,251 221,260 232,261 242,258 252,257 262,255 272,253 283,256 293,250 303,251 313,245 323,239 334,241 344,234 354,229 364,226 374,222 385,225 395,218 405,217 415,217 425,217 436,216 446,214 456,216 466,213 476,219 487,221 497,221 507,228 517,227 527,230 538,235 548,237 558,243 568,249 578,252 589,254 599,253 609,256 619,258 629,260 640,261 650,258 660,254 670,254 680,251 691,244 701,246 711,240 721,241 731,235 742,228 752,230 762,227 772,222 782,221 793,219 803,219 813,213 823,213 833,217 844,215 854,219 864,215 874,220 884,222 895,227 905,233 915,238 925,236 935,243 946,249 956,250 966,248 976,251 986,256 997,253 1007,261 1017,256 1027,258 1037,253 1048,255 1058,252" fill="none" stroke="#f5a524" stroke-width="1.8" stroke-opacity=".75"/>
+<text x="140" y="314" fill="#4c8dff" font-family="monospace" font-size="13">SERVICES</text>
+<rect x="140" y="330" width="930" height="72" rx="10" fill="#0a0c13" stroke="#4c8dff" stroke-opacity=".22"/>
+<polyline class="draw d3" points="150,384 160,387 170,381 181,379 191,376 201,370 211,366 221,366 232,358 242,361 252,356 262,355 272,346 283,351 293,347 303,346 313,342 323,340 334,342 344,346 354,348 364,353 374,357 385,358 395,362 405,361 415,365 425,371 436,373 446,374 456,384 466,382 476,386 487,387 497,391 507,391 517,392 527,386 538,387 548,385 558,383 568,374 578,374 589,375 599,371 609,366 619,362 629,354 640,353 650,352 660,345 670,350 680,348 691,346 701,343 711,342 721,347 731,349 742,353 752,349 762,351 772,355 782,365 793,363 803,367 813,372 823,377 833,381 844,383 854,385 864,388 874,385 884,385 895,390 905,387 915,386 925,387 935,383 946,384 956,375 966,371 976,369 986,363 997,363 1007,358 1017,358 1027,351 1037,351 1048,351 1058,349" fill="none" stroke="#4c8dff" stroke-width="1.8" stroke-opacity=".75"/>
+<text x="140" y="444" fill="#22d3ee" font-family="monospace" font-size="13">MACHINES</text>
+<rect x="140" y="460" width="930" height="72" rx="10" fill="#0a0c13" stroke="#22d3ee" stroke-opacity=".22"/>
+<polyline class="draw d5" points="150,479 160,473 170,477 181,475 191,473 201,472 211,472 221,476 232,480 242,483 252,486 262,488 272,490 283,494 293,494 303,501 313,501 323,504 334,514 344,512 354,517 364,518 374,521 385,518 395,519 405,519 415,513 425,512 436,510 446,509 456,505 466,498 476,497 487,495 497,493 507,483 517,483 527,484 538,482 548,475 558,473 568,474 578,473 589,474 599,477 609,473 619,479 629,479 640,481 650,486 660,488 670,491 680,499 691,502 701,501 711,506 721,509 731,512 742,517 752,516 762,522 772,515 782,519 793,517 803,511 813,517 823,513 833,510 844,503 854,502 864,496 874,490 884,489 895,490 905,481 915,479 925,477 935,476 946,473 956,472 966,472 976,474 986,474 997,479 1007,482 1017,483 1027,485 1037,488 1048,493 1058,498" fill="none" stroke="#22d3ee" stroke-width="1.8" stroke-opacity=".75"/>
+<line class="blink" x1="700" y1="170" x2="700" y2="560" stroke="#f87171" stroke-width="2" stroke-dasharray="6 5"/>
+<rect x="620" y="565" width="170" height="30" rx="6" fill="#f87171" fill-opacity=".16"/>
+<text x="705" y="586" fill="#f87171" font-family="monospace" font-size="12" text-anchor="middle">ROOT CAUSE · 4 min</text>
+<text x="140" y="628" fill="#7d879e" font-family="monospace" font-size="14">ONE PANE · −71% ALERT NOISE</text>
+</svg>

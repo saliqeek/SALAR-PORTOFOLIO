@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#080a12"/><stop offset="1" stop-color="#05060b"/></linearGradient>
+<linearGradient id="ac" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#4c8dff"/></linearGradient>
+<linearGradient id="ac2" x1="0" y1="1" x2="1" y2="0">
+<stop offset="0" stop-color="#4c8dff"/><stop offset="1" stop-color="#34d399"/></linearGradient>
+<radialGradient id="glow" cx="50%" cy="50%" r="50%">
+<stop offset="0" stop-color="#22d3ee" stop-opacity=".30"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient>
+<filter id="sf" x="-40%" y="-40%" width="180%" height="180%">
+<feGaussianBlur stdDeviation="9"/></filter>
+<pattern id="gr" width="48" height="48" patternUnits="userSpaceOnUse">
+<path d="M48 0H0v48" fill="none" stroke="#ffffff" stroke-opacity=".05" stroke-width="1"/></pattern>
+</defs>
+<linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#22d3ee" stop-opacity="0"/>
+<stop offset="0.5" stop-color="#22d3ee" stop-opacity=".55"/>
+<stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+<animateTransform attributeName="gradientTransform" type="translate"
+  values="-1 0; 1 0; -1 0" dur="7s" repeatCount="indefinite"/>
+</linearGradient>
+<style>
+/* Motion is opt-in per cover and always respects the reader's preference. */
+@keyframes pulse { 0%,100% { opacity:.35 } 50% { opacity:1 } }
+@keyframes drift { 0%,100% { transform:translateY(0) } 50% { transform:translateY(-6px) } }
+@keyframes dash  { to { stroke-dashoffset:0 } }
+@keyframes blink { 0%,45% { opacity:1 } 50%,95% { opacity:.25 } 100% { opacity:1 } }
+.pulse { animation: pulse 2.6s ease-in-out infinite }
+.drift { animation: drift 5s ease-in-out infinite }
+.blink { animation: blink 3.2s steps(1) infinite }
+.draw  { stroke-dasharray: 2200; stroke-dashoffset: 2200; animation: dash 3.2s ease-out forwards }
+.d1 { animation-delay:.15s } .d2 { animation-delay:.3s } .d3 { animation-delay:.45s }
+.d4 { animation-delay:.6s } .d5 { animation-delay:.75s } .d6 { animation-delay:.9s }
+@media (prefers-reduced-motion: reduce) {
+  .pulse,.drift,.blink,.draw { animation: none }
+  .draw { stroke-dashoffset: 0 }
+}
+</style>
+<rect width="1200" height="675" fill="url(#bg)"/>
+<rect width="1200" height="675" fill="url(#gr)"/>
+<ellipse cx="510" cy="330" rx="520" ry="330" fill="url(#glow)"/>
+<rect width="1200" height="675" fill="url(#sweep)" opacity=".22"/>
+<rect x="170" y="200" width="180" height="130" rx="14" fill="#0a0c13" stroke="#34d399" stroke-opacity=".45" stroke-width="2"/>
+<text x="188" y="230" fill="#7d879e" font-family="monospace" font-size="11">SITE 01</text>
+<rect class="pulse d1" x="188" y="246" width="44" height="30" rx="5" fill="#34d399" fill-opacity=".16" stroke="#34d399" stroke-opacity=".38"/>
+<rect class="pulse d2" x="240" y="246" width="44" height="30" rx="5" fill="#34d399" fill-opacity=".16" stroke="#34d399" stroke-opacity=".38"/>
+<rect class="pulse d3" x="292" y="246" width="44" height="30" rx="5" fill="#34d399" fill-opacity=".16" stroke="#34d399" stroke-opacity=".38"/>
+<rect class="pulse d4" x="188" y="284" width="44" height="30" rx="5" fill="#34d399" fill-opacity=".16" stroke="#34d399" stroke-opacity=".38"/>
+<rect class="pulse d5" x="240" y="284" width="44" height="30" rx="5" fill="#34d399" fill-opacity=".16" stroke="#34d399" stroke-opacity=".38"/>
+<rect class="pulse d6" x="292" y="284" width="44" height="30" rx="5" fill="#34d399" fill-opacity=".16" stroke="#34d399" stroke-opacity=".38"/>
+<rect x="410" y="200" width="180" height="130" rx="14" fill="#0a0c13" stroke="#34d399" stroke-opacity=".45" stroke-width="2"/>
+<text x="428" y="230" fill="#7d879e" font-family="monospace" font-size="11">SITE 02</text>
+<rect class="pulse d1" x="428" y="246" width="44" height="30" rx="5" fill="#34d399" fill-opacity=".16" stroke="#34d399" stroke-opacity=".38"/>
+<rect class="pulse d2" x="480" y="246" width="44" height="30" rx="5" fill="#34d399" fill-opacity=".16" stroke="#34d399" stroke-opacity=".38"/>
+<rect class="pulse d3" x="532" y="246" width="44" height="30" rx="5" fill="#34d399" fill-opacity=".16" stroke="#34d399" stroke-opacity=".38"/>
+<rect class="pulse d4" x="428" y="284" width="44" height="30" rx="5" fill="#34d399" fill-opacity=".16" stroke="#34d399" stroke-opacity=".38"/>
+<rect class="pulse d5" x="480" y="284" width="44" height="30" rx="5" fill="#34d399" fill-opacity=".16" stroke="#34d399" stroke-opacity=".38"/>
+<rect class="pulse d6" x="532" y="284" width="44" height="30" rx="5" fill="#34d399" fill-opacity=".16" stroke="#34d399" stroke-opacity=".38"/>
+<rect x="650" y="200" width="180" height="130" rx="14" fill="#0a0c13" stroke="#f5a524" stroke-opacity=".45" stroke-width="2"/>
+<text x="668" y="230" fill="#7d879e" font-family="monospace" font-size="11">SITE 03</text>
+<rect class="pulse d1" x="668" y="246" width="44" height="30" rx="5" fill="#f5a524" fill-opacity=".16" stroke="#f5a524" stroke-opacity=".38"/>
+<rect class="pulse d2" x="720" y="246" width="44" height="30" rx="5" fill="#f5a524" fill-opacity=".16" stroke="#f5a524" stroke-opacity=".38"/>
+<rect class="pulse d3" x="772" y="246" width="44" height="30" rx="5" fill="#f5a524" fill-opacity=".16" stroke="#f5a524" stroke-opacity=".38"/>
+<rect class="pulse d4" x="668" y="284" width="44" height="30" rx="5" fill="#f5a524" fill-opacity=".16" stroke="#f5a524" stroke-opacity=".38"/>
+<rect class="pulse d5" x="720" y="284" width="44" height="30" rx="5" fill="#f5a524" fill-opacity=".16" stroke="#f5a524" stroke-opacity=".38"/>
+<rect class="pulse d6" x="772" y="284" width="44" height="30" rx="5" fill="#f5a524" fill-opacity=".16" stroke="#f5a524" stroke-opacity=".38"/>
+<text x="810" y="230" fill="#f5a524" font-family="monospace" font-size="10" text-anchor="end">OFFLINE</text>
+<rect x="890" y="200" width="180" height="130" rx="14" fill="#0a0c13" stroke="#34d399" stroke-opacity=".45" stroke-width="2"/>
+<text x="908" y="230" fill="#7d879e" font-family="monospace" font-size="11">SITE 04</text>
+<rect class="pulse d1" x="908" y="246" width="44" height="30" rx="5" fill="#34d399" fill-opacity=".16" stroke="#34d399" stroke-opacity=".38"/>
+<rect class="pulse d2" x="960" y="246" width="44" height="30" rx="5" fill="#34d399" fill-opacity=".16" stroke="#34d399" stroke-opacity=".38"/>
+<rect class="pulse d3" x="1012" y="246" width="44" height="30" rx="5" fill="#34d399" fill-opacity=".16" stroke="#34d399" stroke-opacity=".38"/>
+<rect class="pulse d4" x="908" y="284" width="44" height="30" rx="5" fill="#34d399" fill-opacity=".16" stroke="#34d399" stroke-opacity=".38"/>
+<rect class="pulse d5" x="960" y="284" width="44" height="30" rx="5" fill="#34d399" fill-opacity=".16" stroke="#34d399" stroke-opacity=".38"/>
+<rect class="pulse d6" x="1012" y="284" width="44" height="30" rx="5" fill="#34d399" fill-opacity=".16" stroke="#34d399" stroke-opacity=".38"/>
+<rect x="170" y="400" width="180" height="130" rx="14" fill="#0a0c13" stroke="#34d399" stroke-opacity=".45" stroke-width="2"/>
+<text x="188" y="430" fill="#7d879e" font-family="monospace" font-size="11">SITE 05</text>
+<rect class="pulse d1" x="188" y="446" width="44" height="30" rx="5" fill="#34d399" fill-opacity=".16" stroke="#34d399" stroke-opacity=".38"/>
+<rect class="pulse d2" x="240" y="446" width="44" height="30" rx="5" fill="#34d399" fill-opacity=".16" stroke="#34d399" stroke-opacity=".38"/>
+<rect class="pulse d3" x="292" y="446" width="44" height="30" rx="5" fill="#34d399" fill-opacity=".16" stroke="#34d399" stroke-opacity=".38"/>
+<rect class="pulse d4" x="188" y="484" width="44" height="30" rx="5" fill="#34d399" fill-opacity=".16" stroke="#34d399" stroke-opacity=".38"/>
+<rect class="pulse d5" x="240" y="484" width="44" height="30" rx="5" fill="#34d399" fill-opacity=".16" stroke="#34d399" stroke-opacity=".38"/>
+<rect class="pulse d6" x="292" y="484" width="44" height="30" rx="5" fill="#34d399" fill-opacity=".16" stroke="#34d399" stroke-opacity=".38"/>
+<rect x="410" y="400" width="180" height="130" rx="14" fill="#0a0c13" stroke="#f5a524" stroke-opacity=".45" stroke-width="2"/>
+<text x="428" y="430" fill="#7d879e" font-family="monospace" font-size="11">SITE 06</text>
+<rect class="pulse d1" x="428" y="446" width="44" height="30" rx="5" fill="#f5a524" fill-opacity=".16" stroke="#f5a524" stroke-opacity=".38"/>
+<rect class="pulse d2" x="480" y="446" width="44" height="30" rx="5" fill="#f5a524" fill-opacity=".16" stroke="#f5a524" stroke-opacity=".38"/>
+<rect class="pulse d3" x="532" y="446" width="44" height="30" rx="5" fill="#f5a524" fill-opacity=".16" stroke="#f5a524" stroke-opacity=".38"/>
+<rect class="pulse d4" x="428" y="484" width="44" height="30" rx="5" fill="#f5a524" fill-opacity=".16" stroke="#f5a524" stroke-opacity=".38"/>
+<rect class="pulse d5" x="480" y="484" width="44" height="30" rx="5" fill="#f5a524" fill-opacity=".16" stroke="#f5a524" stroke-opacity=".38"/>
+<rect class="pulse d6" x="532" y="484" width="44" height="30" rx="5" fill="#f5a524" fill-opacity=".16" stroke="#f5a524" stroke-opacity=".38"/>
+<text x="570" y="430" fill="#f5a524" font-family="monospace" font-size="10" text-anchor="end">OFFLINE</text>
+<rect x="650" y="400" width="180" height="130" rx="14" fill="#0a0c13" stroke="#34d399" stroke-opacity=".45" stroke-width="2"/>
+<text x="668" y="430" fill="#7d879e" font-family="monospace" font-size="11">SITE 07</text>
+<rect class="pulse d1" x="668" y="446" width="44" height="30" rx="5" fill="#34d399" fill-opacity=".16" stroke="#34d399" stroke-opacity=".38"/>
+<rect class="pulse d2" x="720" y="446" width="44" height="30" rx="5" fill="#34d399" fill-opacity=".16" stroke="#34d399" stroke-opacity=".38"/>
+<rect class="pulse d3" x="772" y="446" width="44" height="30" rx="5" fill="#34d399" fill-opacity=".16" stroke="#34d399" stroke-opacity=".38"/>
+<rect class="pulse d4" x="668" y="484" width="44" height="30" rx="5" fill="#34d399" fill-opacity=".16" stroke="#34d399" stroke-opacity=".38"/>
+<rect class="pulse d5" x="720" y="484" width="44" height="30" rx="5" fill="#34d399" fill-opacity=".16" stroke="#34d399" stroke-opacity=".38"/>
+<rect class="pulse d6" x="772" y="484" width="44" height="30" rx="5" fill="#34d399" fill-opacity=".16" stroke="#34d399" stroke-opacity=".38"/>
+<rect x="890" y="400" width="180" height="130" rx="14" fill="#0a0c13" stroke="#34d399" stroke-opacity=".45" stroke-width="2"/>
+<text x="908" y="430" fill="#7d879e" font-family="monospace" font-size="11">SITE 08</text>
+<rect class="pulse d1" x="908" y="446" width="44" height="30" rx="5" fill="#34d399" fill-opacity=".16" stroke="#34d399" stroke-opacity=".38"/>
+<rect class="pulse d2" x="960" y="446" width="44" height="30" rx="5" fill="#34d399" fill-opacity=".16" stroke="#34d399" stroke-opacity=".38"/>
+<rect class="pulse d3" x="1012" y="446" width="44" height="30" rx="5" fill="#34d399" fill-opacity=".16" stroke="#34d399" stroke-opacity=".38"/>
+<rect class="pulse d4" x="908" y="484" width="44" height="30" rx="5" fill="#34d399" fill-opacity=".16" stroke="#34d399" stroke-opacity=".38"/>
+<rect class="pulse d5" x="960" y="484" width="44" height="30" rx="5" fill="#34d399" fill-opacity=".16" stroke="#34d399" stroke-opacity=".38"/>
+<rect class="pulse d6" x="1012" y="484" width="44" height="30" rx="5" fill="#34d399" fill-opacity=".16" stroke="#34d399" stroke-opacity=".38"/>
+<text x="170" y="600" fill="#7d879e" font-family="monospace" font-size="14">K3s · 40 SITES · NETWORK-PARTITION TOLERANT</text>
+</svg>

@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#080a12"/><stop offset="1" stop-color="#05060b"/></linearGradient>
+<linearGradient id="ac" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#f472b6"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
+<linearGradient id="ac2" x1="0" y1="1" x2="1" y2="0">
+<stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#4c8dff"/></linearGradient>
+<radialGradient id="glow" cx="50%" cy="50%" r="50%">
+<stop offset="0" stop-color="#f472b6" stop-opacity=".30"/><stop offset="1" stop-color="#f472b6" stop-opacity="0"/></radialGradient>
+<filter id="sf" x="-40%" y="-40%" width="180%" height="180%">
+<feGaussianBlur stdDeviation="9"/></filter>
+<pattern id="gr" width="48" height="48" patternUnits="userSpaceOnUse">
+<path d="M48 0H0v48" fill="none" stroke="#ffffff" stroke-opacity=".05" stroke-width="1"/></pattern>
+</defs>
+<linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#f472b6" stop-opacity="0"/>
+<stop offset="0.5" stop-color="#f472b6" stop-opacity=".55"/>
+<stop offset="1" stop-color="#f472b6" stop-opacity="0"/>
+<animateTransform attributeName="gradientTransform" type="translate"
+  values="-1 0; 1 0; -1 0" dur="7s" repeatCount="indefinite"/>
+</linearGradient>
+<style>
+/* Motion is opt-in per cover and always respects the reader's preference. */
+@keyframes pulse { 0%,100% { opacity:.35 } 50% { opacity:1 } }
+@keyframes drift { 0%,100% { transform:translateY(0) } 50% { transform:translateY(-6px) } }
+@keyframes dash  { to { stroke-dashoffset:0 } }
+@keyframes blink { 0%,45% { opacity:1 } 50%,95% { opacity:.25 } 100% { opacity:1 } }
+.pulse { animation: pulse 2.6s ease-in-out infinite }
+.drift { animation: drift 5s ease-in-out infinite }
+.blink { animation: blink 3.2s steps(1) infinite }
+.draw  { stroke-dasharray: 2200; stroke-dashoffset: 2200; animation: dash 3.2s ease-out forwards }
+.d1 { animation-delay:.15s } .d2 { animation-delay:.3s } .d3 { animation-delay:.45s }
+.d4 { animation-delay:.6s } .d5 { animation-delay:.75s } .d6 { animation-delay:.9s }
+@media (prefers-reduced-motion: reduce) {
+  .pulse,.drift,.blink,.draw { animation: none }
+  .draw { stroke-dashoffset: 0 }
+}
+</style>
+<rect width="1200" height="675" fill="url(#bg)"/>
+<rect width="1200" height="675" fill="url(#gr)"/>
+<ellipse cx="420" cy="270" rx="520" ry="330" fill="url(#glow)"/>
+<rect width="1200" height="675" fill="url(#sweep)" opacity=".22"/>
+<rect x="110" y="140" width="470" height="420" rx="14" fill="#0a0c13" stroke="#8b5cf6" stroke-opacity=".35" stroke-width="1.5"/>
+<text x="140" y="190" fill="#eef1f8" font-family="monospace" font-size="15">{</text>
+<text x="166" y="220" fill="#7d879e" font-family="monospace" font-size="15">"@context": "schema.org",</text>
+<text x="166" y="250" fill="#f472b6" font-family="monospace" font-size="15">"@type": "Product",</text>
+<text x="166" y="280" fill="#7d879e" font-family="monospace" font-size="15">"name": "…",</text>
+<text x="166" y="310" fill="#eef1f8" font-family="monospace" font-size="15">"offers": {</text>
+<text x="192" y="340" fill="#f472b6" font-family="monospace" font-size="15">"@type": "Offer",</text>
+<text x="192" y="370" fill="#7d879e" font-family="monospace" font-size="15">"price": "…"</text>
+<text x="166" y="400" fill="#eef1f8" font-family="monospace" font-size="15">},</text>
+<text x="166" y="430" fill="#eef1f8" font-family="monospace" font-size="15">"aggregateRating": {</text>
+<text x="192" y="460" fill="#34d399" font-family="monospace" font-size="15">"ratingValue": "4.7"</text>
+<text x="166" y="490" fill="#eef1f8" font-family="monospace" font-size="15">}</text>
+<text x="140" y="520" fill="#eef1f8" font-family="monospace" font-size="15">}</text>
+<text x="110" y="592" fill="#7d879e" font-family="monospace" font-size="14">JSON-LD · llms.txt · agent-card.json</text>
+<path class="draw d1" d="M580 350 C 680 350, 680 188, 780 188" fill="none" stroke="#34d399" stroke-opacity=".45" stroke-width="2" stroke-dasharray="400"/>
+<rect x="780" y="158" width="300" height="60" rx="11" fill="#0a0c13" stroke="#34d399" stroke-opacity=".3" stroke-width="1.5"/>
+<text x="806" y="195" fill="#eef1f8" font-family="monospace" font-size="15">Google AI Overviews</text>
+<circle class="blink d1" cx="1052" cy="188" r="6" fill="#34d399"/>
+<path class="draw d2" d="M580 350 C 680 350, 680 272, 780 272" fill="none" stroke="#22d3ee" stroke-opacity=".45" stroke-width="2" stroke-dasharray="400"/>
+<rect x="780" y="242" width="300" height="60" rx="11" fill="#0a0c13" stroke="#22d3ee" stroke-opacity=".3" stroke-width="1.5"/>
+<text x="806" y="279" fill="#eef1f8" font-family="monospace" font-size="15">ChatGPT</text>
+<circle class="blink d2" cx="1052" cy="272" r="6" fill="#22d3ee"/>
+<path class="draw d3" d="M580 350 C 680 350, 680 356, 780 356" fill="none" stroke="#8b5cf6" stroke-opacity=".45" stroke-width="2" stroke-dasharray="400"/>
+<rect x="780" y="326" width="300" height="60" rx="11" fill="#0a0c13" stroke="#8b5cf6" stroke-opacity=".3" stroke-width="1.5"/>
+<text x="806" y="363" fill="#eef1f8" font-family="monospace" font-size="15">Perplexity</text>
+<circle class="blink d3" cx="1052" cy="356" r="6" fill="#8b5cf6"/>
+<path class="draw d4" d="M580 350 C 680 350, 680 440, 780 440" fill="none" stroke="#4c8dff" stroke-opacity=".45" stroke-width="2" stroke-dasharray="400"/>
+<rect x="780" y="410" width="300" height="60" rx="11" fill="#0a0c13" stroke="#4c8dff" stroke-opacity=".3" stroke-width="1.5"/>
+<text x="806" y="447" fill="#eef1f8" font-family="monospace" font-size="15">Bing Copilot</text>
+<circle class="blink d4" cx="1052" cy="440" r="6" fill="#4c8dff"/>
+<path class="draw d5" d="M580 350 C 680 350, 680 524, 780 524" fill="none" stroke="#f472b6" stroke-opacity=".45" stroke-width="2" stroke-dasharray="400"/>
+<rect x="780" y="494" width="300" height="60" rx="11" fill="#0a0c13" stroke="#f472b6" stroke-opacity=".3" stroke-width="1.5"/>
+<text x="806" y="531" fill="#eef1f8" font-family="monospace" font-size="15">Claude</text>
+<circle class="blink d5" cx="1052" cy="524" r="6" fill="#f472b6"/>
+<text x="780" y="592" fill="#f472b6" font-family="monospace" font-size="15">3.4× CITATIONS · 900 PAGES</text>
+</svg>

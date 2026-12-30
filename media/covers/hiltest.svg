@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#080a12"/><stop offset="1" stop-color="#05060b"/></linearGradient>
+<linearGradient id="ac" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#4c8dff"/></linearGradient>
+<linearGradient id="ac2" x1="0" y1="1" x2="1" y2="0">
+<stop offset="0" stop-color="#4c8dff"/><stop offset="1" stop-color="#34d399"/></linearGradient>
+<radialGradient id="glow" cx="50%" cy="50%" r="50%">
+<stop offset="0" stop-color="#22d3ee" stop-opacity=".30"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient>
+<filter id="sf" x="-40%" y="-40%" width="180%" height="180%">
+<feGaussianBlur stdDeviation="9"/></filter>
+<pattern id="gr" width="48" height="48" patternUnits="userSpaceOnUse">
+<path d="M48 0H0v48" fill="none" stroke="#ffffff" stroke-opacity=".05" stroke-width="1"/></pattern>
+</defs>
+<linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#22d3ee" stop-opacity="0"/>
+<stop offset="0.5" stop-color="#22d3ee" stop-opacity=".55"/>
+<stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+<animateTransform attributeName="gradientTransform" type="translate"
+  values="-1 0; 1 0; -1 0" dur="7s" repeatCount="indefinite"/>
+</linearGradient>
+<style>
+/* Motion is opt-in per cover and always respects the reader's preference. */
+@keyframes pulse { 0%,100% { opacity:.35 } 50% { opacity:1 } }
+@keyframes drift { 0%,100% { transform:translateY(0) } 50% { transform:translateY(-6px) } }
+@keyframes dash  { to { stroke-dashoffset:0 } }
+@keyframes blink { 0%,45% { opacity:1 } 50%,95% { opacity:.25 } 100% { opacity:1 } }
+.pulse { animation: pulse 2.6s ease-in-out infinite }
+.drift { animation: drift 5s ease-in-out infinite }
+.blink { animation: blink 3.2s steps(1) infinite }
+.draw  { stroke-dasharray: 2200; stroke-dashoffset: 2200; animation: dash 3.2s ease-out forwards }
+.d1 { animation-delay:.15s } .d2 { animation-delay:.3s } .d3 { animation-delay:.45s }
+.d4 { animation-delay:.6s } .d5 { animation-delay:.75s } .d6 { animation-delay:.9s }
+@media (prefers-reduced-motion: reduce) {
+  .pulse,.drift,.blink,.draw { animation: none }
+  .draw { stroke-dashoffset: 0 }
+}
+</style>
+<rect width="1200" height="675" fill="url(#bg)"/>
+<rect width="1200" height="675" fill="url(#gr)"/>
+<ellipse cx="420" cy="390" rx="520" ry="330" fill="url(#glow)"/>
+<rect width="1200" height="675" fill="url(#sweep)" opacity=".22"/>
+<rect x="140" y="250" width="200" height="170" rx="14" fill="#0a0c13" stroke="#4c8dff" stroke-opacity=".45"/>
+<text x="240" y="290" fill="#4c8dff" font-family="monospace" font-size="13" text-anchor="middle">CI RUNNER</text>
+<rect x="166" y="306" width="148" height="16" rx="4" fill="#1e2330"/>
+<rect x="166" y="306" width="99" height="16" rx="4" fill="#4c8dff" fill-opacity=".35"/>
+<rect x="166" y="332" width="148" height="16" rx="4" fill="#1e2330"/>
+<rect x="166" y="332" width="71" height="16" rx="4" fill="#4c8dff" fill-opacity=".35"/>
+<rect x="166" y="358" width="148" height="16" rx="4" fill="#1e2330"/>
+<rect x="166" y="358" width="137" height="16" rx="4" fill="#4c8dff" fill-opacity=".35"/>
+<rect x="166" y="384" width="148" height="16" rx="4" fill="#1e2330"/>
+<rect x="166" y="384" width="52" height="16" rx="4" fill="#4c8dff" fill-opacity=".35"/>
+<rect x="500" y="230" width="230" height="210" rx="14" fill="#10131c" stroke="#34d399" stroke-opacity=".5" stroke-width="2"/>
+<rect x="556" y="290" width="118" height="90" rx="8" fill="#0a0c13" stroke="#34d399" stroke-opacity=".5"/>
+<rect x="540" y="272" width="10" height="14" rx="2" fill="#34d399" fill-opacity=".5"/>
+<rect x="540" y="384" width="10" height="14" rx="2" fill="#34d399" fill-opacity=".5"/>
+<rect x="562" y="272" width="10" height="14" rx="2" fill="#34d399" fill-opacity=".5"/>
+<rect x="562" y="384" width="10" height="14" rx="2" fill="#34d399" fill-opacity=".5"/>
+<rect x="584" y="272" width="10" height="14" rx="2" fill="#34d399" fill-opacity=".5"/>
+<rect x="584" y="384" width="10" height="14" rx="2" fill="#34d399" fill-opacity=".5"/>
+<rect x="606" y="272" width="10" height="14" rx="2" fill="#34d399" fill-opacity=".5"/>
+<rect x="606" y="384" width="10" height="14" rx="2" fill="#34d399" fill-opacity=".5"/>
+<rect x="628" y="272" width="10" height="14" rx="2" fill="#34d399" fill-opacity=".5"/>
+<rect x="628" y="384" width="10" height="14" rx="2" fill="#34d399" fill-opacity=".5"/>
+<rect x="650" y="272" width="10" height="14" rx="2" fill="#34d399" fill-opacity=".5"/>
+<rect x="650" y="384" width="10" height="14" rx="2" fill="#34d399" fill-opacity=".5"/>
+<rect x="672" y="272" width="10" height="14" rx="2" fill="#34d399" fill-opacity=".5"/>
+<rect x="672" y="384" width="10" height="14" rx="2" fill="#34d399" fill-opacity=".5"/>
+<text x="615" y="342" fill="#34d399" font-family="monospace" font-size="13" text-anchor="middle">DUT</text>
+<text x="615" y="470" fill="#7d879e" font-family="monospace" font-size="12" text-anchor="middle">real silicon</text>
+<rect x="880" y="250" width="190" height="170" rx="14" fill="#0a0c13" stroke="#22d3ee" stroke-opacity=".45"/>
+<text x="975" y="290" fill="#22d3ee" font-family="monospace" font-size="13" text-anchor="middle">RESULTS</text>
+<circle cx="912" cy="318" r="6" fill="#34d399"/>
+<rect x="928" y="312" width="70" height="10" rx="5" fill="#1e2330"/>
+<circle cx="912" cy="344" r="6" fill="#34d399"/>
+<rect x="928" y="338" width="107" height="10" rx="5" fill="#1e2330"/>
+<circle cx="912" cy="370" r="6" fill="#34d399"/>
+<rect x="928" y="364" width="68" height="10" rx="5" fill="#1e2330"/>
+<circle cx="912" cy="396" r="6" fill="#f87171"/>
+<rect x="928" y="390" width="110" height="10" rx="5" fill="#1e2330"/>
+<path d="M340 335 L500 335" stroke="#4c8dff" stroke-opacity=".55" stroke-width="2"/>
+<path d="M730 335 L880 335" stroke="#22d3ee" stroke-opacity=".55" stroke-width="2"/>
+<path class="draw" d="M975 420 C 975 520, 240 520, 240 420" fill="none" stroke="#8b5cf6" stroke-opacity=".4" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="140" y="600" fill="#7d879e" font-family="monospace" font-size="14">EVERY COMMIT ON REAL HARDWARE · 340 CASES</text>
+</svg>

@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push: { branches: [main] }
+  pull_request: { branches: [main] }
+
+jobs:
+  static-site:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+
+      - name: Build Cloudflare output
+        run: node scripts/build_cloudflare.mjs
+
+      - name: Install test dependency (jsdom)
+        run: npm install jsdom --no-save --no-package-lock --ignore-scripts
+
+      - name: Verify Persian page
+        run: node scripts/test_site.mjs
+
+      - name: Verify English page
+        run: node scripts/test_site.mjs en
+
+      - name: Verify Persian admin page
+        run: node scripts/test_admin.mjs
+
+      - name: Verify English admin page
+        run: node scripts/test_admin.mjs en

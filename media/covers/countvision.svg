@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#080a12"/><stop offset="1" stop-color="#05060b"/></linearGradient>
+<linearGradient id="ac" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#d946ef"/></linearGradient>
+<linearGradient id="ac2" x1="0" y1="1" x2="1" y2="0">
+<stop offset="0" stop-color="#d946ef"/><stop offset="1" stop-color="#4c8dff"/></linearGradient>
+<radialGradient id="glow" cx="50%" cy="50%" r="50%">
+<stop offset="0" stop-color="#8b5cf6" stop-opacity=".30"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></radialGradient>
+<filter id="sf" x="-40%" y="-40%" width="180%" height="180%">
+<feGaussianBlur stdDeviation="9"/></filter>
+<pattern id="gr" width="48" height="48" patternUnits="userSpaceOnUse">
+<path d="M48 0H0v48" fill="none" stroke="#ffffff" stroke-opacity=".05" stroke-width="1"/></pattern>
+</defs>
+<linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#8b5cf6" stop-opacity="0"/>
+<stop offset="0.5" stop-color="#8b5cf6" stop-opacity=".55"/>
+<stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/>
+<animateTransform attributeName="gradientTransform" type="translate"
+  values="-1 0; 1 0; -1 0" dur="7s" repeatCount="indefinite"/>
+</linearGradient>
+<style>
+/* Motion is opt-in per cover and always respects the reader's preference. */
+@keyframes pulse { 0%,100% { opacity:.35 } 50% { opacity:1 } }
+@keyframes drift { 0%,100% { transform:translateY(0) } 50% { transform:translateY(-6px) } }
+@keyframes dash  { to { stroke-dashoffset:0 } }
+@keyframes blink { 0%,45% { opacity:1 } 50%,95% { opacity:.25 } 100% { opacity:1 } }
+.pulse { animation: pulse 2.6s ease-in-out infinite }
+.drift { animation: drift 5s ease-in-out infinite }
+.blink { animation: blink 3.2s steps(1) infinite }
+.draw  { stroke-dasharray: 2200; stroke-dashoffset: 2200; animation: dash 3.2s ease-out forwards }
+.d1 { animation-delay:.15s } .d2 { animation-delay:.3s } .d3 { animation-delay:.45s }
+.d4 { animation-delay:.6s } .d5 { animation-delay:.75s } .d6 { animation-delay:.9s }
+@media (prefers-reduced-motion: reduce) {
+  .pulse,.drift,.blink,.draw { animation: none }
+  .draw { stroke-dashoffset: 0 }
+}
+</style>
+<rect width="1200" height="675" fill="url(#bg)"/>
+<rect width="1200" height="675" fill="url(#gr)"/>
+<ellipse cx="420" cy="330" rx="520" ry="330" fill="url(#glow)"/>
+<rect width="1200" height="675" fill="url(#sweep)" opacity=".22"/>
+<rect x="150" y="140" width="900" height="400" rx="14" fill="#0a0c13" stroke="#1e2330" stroke-width="2"/>
+<rect class="pulse d2" x="214" y="202" width="64" height="52" rx="9" fill="#8b5cf6" fill-opacity=".14" stroke="#8b5cf6" stroke-opacity=".65" stroke-width="1.8"/>
+<text x="246" y="235" fill="#c4a5ff" font-family="monospace" font-size="13" text-anchor="middle">1</text>
+<rect class="pulse d3" x="325" y="206" width="64" height="52" rx="9" fill="#8b5cf6" fill-opacity=".14" stroke="#8b5cf6" stroke-opacity=".65" stroke-width="1.8"/>
+<text x="357" y="239" fill="#c4a5ff" font-family="monospace" font-size="13" text-anchor="middle">2</text>
+<rect class="pulse d4" x="430" y="202" width="64" height="52" rx="9" fill="#8b5cf6" fill-opacity=".14" stroke="#8b5cf6" stroke-opacity=".65" stroke-width="1.8"/>
+<text x="462" y="235" fill="#c4a5ff" font-family="monospace" font-size="13" text-anchor="middle">3</text>
+<rect class="pulse d5" x="531" y="197" width="64" height="52" rx="9" fill="#8b5cf6" fill-opacity=".14" stroke="#8b5cf6" stroke-opacity=".65" stroke-width="1.8"/>
+<text x="563" y="230" fill="#c4a5ff" font-family="monospace" font-size="13" text-anchor="middle">4</text>
+<rect class="pulse d6" x="642" y="199" width="64" height="52" rx="9" fill="#8b5cf6" fill-opacity=".14" stroke="#8b5cf6" stroke-opacity=".65" stroke-width="1.8"/>
+<text x="674" y="232" fill="#c4a5ff" font-family="monospace" font-size="13" text-anchor="middle">5</text>
+<rect class="pulse d1" x="752" y="206" width="64" height="52" rx="9" fill="#8b5cf6" fill-opacity=".14" stroke="#8b5cf6" stroke-opacity=".65" stroke-width="1.8"/>
+<text x="784" y="239" fill="#c4a5ff" font-family="monospace" font-size="13" text-anchor="middle">6</text>
+<rect class="pulse d2" x="860" y="206" width="64" height="52" rx="9" fill="#8b5cf6" fill-opacity=".14" stroke="#8b5cf6" stroke-opacity=".65" stroke-width="1.8"/>
+<text x="892" y="239" fill="#c4a5ff" font-family="monospace" font-size="13" text-anchor="middle">7</text>
+<rect class="pulse d3" x="968" y="199" width="64" height="52" rx="9" fill="#8b5cf6" fill-opacity=".14" stroke="#8b5cf6" stroke-opacity=".65" stroke-width="1.8"/>
+<text x="1000" y="232" fill="#c4a5ff" font-family="monospace" font-size="13" text-anchor="middle">8</text>
+<rect class="pulse d4" x="208" y="287" width="64" height="52" rx="9" fill="#8b5cf6" fill-opacity=".14" stroke="#8b5cf6" stroke-opacity=".65" stroke-width="1.8"/>
+<text x="240" y="320" fill="#c4a5ff" font-family="monospace" font-size="13" text-anchor="middle">9</text>
+<rect class="pulse d5" x="423" y="296" width="64" height="52" rx="9" fill="#8b5cf6" fill-opacity=".14" stroke="#8b5cf6" stroke-opacity=".65" stroke-width="1.8"/>
+<text x="455" y="329" fill="#c4a5ff" font-family="monospace" font-size="13" text-anchor="middle">10</text>
+<rect class="pulse d6" x="531" y="288" width="64" height="52" rx="9" fill="#8b5cf6" fill-opacity=".14" stroke="#8b5cf6" stroke-opacity=".65" stroke-width="1.8"/>
+<text x="563" y="321" fill="#c4a5ff" font-family="monospace" font-size="13" text-anchor="middle">11</text>
+<rect class="pulse d1" x="639" y="294" width="64" height="52" rx="9" fill="#8b5cf6" fill-opacity=".14" stroke="#8b5cf6" stroke-opacity=".65" stroke-width="1.8"/>
+<text x="671" y="327" fill="#c4a5ff" font-family="monospace" font-size="13" text-anchor="middle">12</text>
+<rect class="pulse d2" x="757" y="293" width="64" height="52" rx="9" fill="#8b5cf6" fill-opacity=".14" stroke="#8b5cf6" stroke-opacity=".65" stroke-width="1.8"/>
+<text x="789" y="326" fill="#c4a5ff" font-family="monospace" font-size="13" text-anchor="middle">13</text>
+<rect class="pulse d3" x="859" y="297" width="64" height="52" rx="9" fill="#8b5cf6" fill-opacity=".14" stroke="#8b5cf6" stroke-opacity=".65" stroke-width="1.8"/>
+<text x="891" y="330" fill="#c4a5ff" font-family="monospace" font-size="13" text-anchor="middle">14</text>
+<rect class="pulse d4" x="974" y="293" width="64" height="52" rx="9" fill="#8b5cf6" fill-opacity=".14" stroke="#8b5cf6" stroke-opacity=".65" stroke-width="1.8"/>
+<text x="1006" y="326" fill="#c4a5ff" font-family="monospace" font-size="13" text-anchor="middle">15</text>
+<rect class="pulse d5" x="218" y="389" width="64" height="52" rx="9" fill="#8b5cf6" fill-opacity=".14" stroke="#8b5cf6" stroke-opacity=".65" stroke-width="1.8"/>
+<text x="250" y="422" fill="#c4a5ff" font-family="monospace" font-size="13" text-anchor="middle">16</text>
+<rect class="pulse d6" x="320" y="380" width="64" height="52" rx="9" fill="#8b5cf6" fill-opacity=".14" stroke="#8b5cf6" stroke-opacity=".65" stroke-width="1.8"/>
+<text x="352" y="413" fill="#c4a5ff" font-family="monospace" font-size="13" text-anchor="middle">17</text>
+<rect class="pulse d1" x="419" y="382" width="64" height="52" rx="9" fill="#8b5cf6" fill-opacity=".14" stroke="#8b5cf6" stroke-opacity=".65" stroke-width="1.8"/>
+<text x="451" y="415" fill="#c4a5ff" font-family="monospace" font-size="13" text-anchor="middle">18</text>
+<rect class="pulse d2" x="541" y="389" width="64" height="52" rx="9" fill="#8b5cf6" fill-opacity=".14" stroke="#8b5cf6" stroke-opacity=".65" stroke-width="1.8"/>
+<text x="573" y="422" fill="#c4a5ff" font-family="monospace" font-size="13" text-anchor="middle">19</text>
+<rect class="pulse d3" x="645" y="384" width="64" height="52" rx="9" fill="#8b5cf6" fill-opacity=".14" stroke="#8b5cf6" stroke-opacity=".65" stroke-width="1.8"/>
+<text x="677" y="417" fill="#c4a5ff" font-family="monospace" font-size="13" text-anchor="middle">20</text>
+<rect class="pulse d4" x="744" y="386" width="64" height="52" rx="9" fill="#8b5cf6" fill-opacity=".14" stroke="#8b5cf6" stroke-opacity=".65" stroke-width="1.8"/>
+<text x="776" y="419" fill="#c4a5ff" font-family="monospace" font-size="13" text-anchor="middle">21</text>
+<rect class="pulse d5" x="855" y="387" width="64" height="52" rx="9" fill="#8b5cf6" fill-opacity=".14" stroke="#8b5cf6" stroke-opacity=".65" stroke-width="1.8"/>
+<text x="887" y="420" fill="#c4a5ff" font-family="monospace" font-size="13" text-anchor="middle">22</text>
+<rect class="pulse d6" x="971" y="386" width="64" height="52" rx="9" fill="#8b5cf6" fill-opacity=".14" stroke="#8b5cf6" stroke-opacity=".65" stroke-width="1.8"/>
+<text x="1003" y="419" fill="#c4a5ff" font-family="monospace" font-size="13" text-anchor="middle">23</text>
+<rect class="pulse d1" x="204" y="476" width="64" height="52" rx="9" fill="#8b5cf6" fill-opacity=".14" stroke="#8b5cf6" stroke-opacity=".65" stroke-width="1.8"/>
+<text x="236" y="509" fill="#c4a5ff" font-family="monospace" font-size="13" text-anchor="middle">24</text>
+<rect class="pulse d2" x="323" y="476" width="64" height="52" rx="9" fill="#8b5cf6" fill-opacity=".14" stroke="#8b5cf6" stroke-opacity=".65" stroke-width="1.8"/>
+<text x="355" y="509" fill="#c4a5ff" font-family="monospace" font-size="13" text-anchor="middle">25</text>
+<rect class="pulse d3" x="428" y="473" width="64" height="52" rx="9" fill="#8b5cf6" fill-opacity=".14" stroke="#8b5cf6" stroke-opacity=".65" stroke-width="1.8"/>
+<text x="460" y="506" fill="#c4a5ff" font-family="monospace" font-size="13" text-anchor="middle">26</text>
+<rect class="pulse d4" x="538" y="477" width="64" height="52" rx="9" fill="#8b5cf6" fill-opacity=".14" stroke="#8b5cf6" stroke-opacity=".65" stroke-width="1.8"/>
+<text x="570" y="510" fill="#c4a5ff" font-family="monospace" font-size="13" text-anchor="middle">27</text>
+<rect class="pulse d5" x="642" y="473" width="64" height="52" rx="9" fill="#8b5cf6" fill-opacity=".14" stroke="#8b5cf6" stroke-opacity=".65" stroke-width="1.8"/>
+<text x="674" y="506" fill="#c4a5ff" font-family="monospace" font-size="13" text-anchor="middle">28</text>
+<rect class="pulse d6" x="750" y="474" width="64" height="52" rx="9" fill="#8b5cf6" fill-opacity=".14" stroke="#8b5cf6" stroke-opacity=".65" stroke-width="1.8"/>
+<text x="782" y="507" fill="#c4a5ff" font-family="monospace" font-size="13" text-anchor="middle">29</text>
+<rect class="pulse d1" x="866" y="478" width="64" height="52" rx="9" fill="#8b5cf6" fill-opacity=".14" stroke="#8b5cf6" stroke-opacity=".65" stroke-width="1.8"/>
+<text x="898" y="511" fill="#c4a5ff" font-family="monospace" font-size="13" text-anchor="middle">30</text>
+<rect class="pulse d2" x="958" y="477" width="64" height="52" rx="9" fill="#8b5cf6" fill-opacity=".14" stroke="#8b5cf6" stroke-opacity=".65" stroke-width="1.8"/>
+<text x="990" y="510" fill="#c4a5ff" font-family="monospace" font-size="13" text-anchor="middle">31</text>
+<rect x="820" y="560" width="230" height="60" rx="12" fill="#0a0c13" stroke="#34d399" stroke-opacity=".55"/>
+<text x="935" y="600" fill="#34d399" font-family="monospace" font-size="30" text-anchor="middle">31 PARTS</text>
+<text x="150" y="600" fill="#7d879e" font-family="monospace" font-size="14">99.7% ACCURACY · 0.8s PER BIN</text>
+</svg>

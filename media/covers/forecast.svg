@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#080a12"/><stop offset="1" stop-color="#05060b"/></linearGradient>
+<linearGradient id="ac" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#d946ef"/></linearGradient>
+<linearGradient id="ac2" x1="0" y1="1" x2="1" y2="0">
+<stop offset="0" stop-color="#d946ef"/><stop offset="1" stop-color="#4c8dff"/></linearGradient>
+<radialGradient id="glow" cx="50%" cy="50%" r="50%">
+<stop offset="0" stop-color="#8b5cf6" stop-opacity=".30"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></radialGradient>
+<filter id="sf" x="-40%" y="-40%" width="180%" height="180%">
+<feGaussianBlur stdDeviation="9"/></filter>
+<pattern id="gr" width="48" height="48" patternUnits="userSpaceOnUse">
+<path d="M48 0H0v48" fill="none" stroke="#ffffff" stroke-opacity=".05" stroke-width="1"/></pattern>
+</defs>
+<linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#8b5cf6" stop-opacity="0"/>
+<stop offset="0.5" stop-color="#8b5cf6" stop-opacity=".55"/>
+<stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/>
+<animateTransform attributeName="gradientTransform" type="translate"
+  values="-1 0; 1 0; -1 0" dur="7s" repeatCount="indefinite"/>
+</linearGradient>
+<style>
+/* Motion is opt-in per cover and always respects the reader's preference. */
+@keyframes pulse { 0%,100% { opacity:.35 } 50% { opacity:1 } }
+@keyframes drift { 0%,100% { transform:translateY(0) } 50% { transform:translateY(-6px) } }
+@keyframes dash  { to { stroke-dashoffset:0 } }
+@keyframes blink { 0%,45% { opacity:1 } 50%,95% { opacity:.25 } 100% { opacity:1 } }
+.pulse { animation: pulse 2.6s ease-in-out infinite }
+.drift { animation: drift 5s ease-in-out infinite }
+.blink { animation: blink 3.2s steps(1) infinite }
+.draw  { stroke-dasharray: 2200; stroke-dashoffset: 2200; animation: dash 3.2s ease-out forwards }
+.d1 { animation-delay:.15s } .d2 { animation-delay:.3s } .d3 { animation-delay:.45s }
+.d4 { animation-delay:.6s } .d5 { animation-delay:.75s } .d6 { animation-delay:.9s }
+@media (prefers-reduced-motion: reduce) {
+  .pulse,.drift,.blink,.draw { animation: none }
+  .draw { stroke-dashoffset: 0 }
+}
+</style>
+<rect width="1200" height="675" fill="url(#bg)"/>
+<rect width="1200" height="675" fill="url(#gr)"/>
+<ellipse cx="600" cy="270" rx="520" ry="330" fill="url(#glow)"/>
+<rect width="1200" height="675" fill="url(#sweep)" opacity=".22"/>
+<polygon points="636,326 643,328 650,332 658,336 665,342 672,348 679,354 686,361 694,368 701,375 708,382 715,389 722,395 730,400 737,405 744,408 751,411 758,412 766,412 773,411 780,409 787,406 794,401 802,396 809,389 816,382 823,373 830,364 838,355 845,345 852,335 859,325 866,315 874,305 881,296 888,288 895,280 902,274 910,268 917,264 924,261 931,259 938,258 946,258 953,260 960,262 967,266 974,271 982,276 989,282 996,289 1003,295 1010,302 1018,309 1025,316 1032,323 1039,329 1046,334 1054,339 1061,342 1061,519 1054,513 1046,505 1039,497 1032,488 1025,478 1018,468 1010,458 1003,448 996,439 989,429 982,420 974,412 967,404 960,397 953,392 946,387 938,384 931,382 924,381 917,381 910,382 902,385 895,388 888,393 881,398 874,404 866,411 859,418 852,425 845,432 838,439 830,445 823,451 816,457 809,461 802,465 794,467 787,469 780,469 773,468 766,466 758,463 751,459 744,453 737,447 730,439 722,431 715,422 708,412 701,402 694,392 686,382 679,372 672,363 665,354 658,345 650,338 643,331 636,326" fill="#8b5cf6" fill-opacity=".14"/>
+<polyline class="draw" points="140,380 146,395 152,409 159,421 165,430 171,436 177,439 183,438 190,436 196,432 202,428 208,424 214,421 221,420 227,420 233,422 239,423 245,424 252,423 258,420 264,415 270,406 276,395 283,381 289,366 295,352 301,338 307,326 314,317 320,312 326,310 332,312 338,316 345,322 351,329 357,337 363,343 369,348 376,351 382,353 388,353 394,354 400,355 407,358 413,363 419,371 425,381 431,393 438,406 444,419 450,432 456,443 462,451 469,456 475,456 481,453 487,447 493,439 500,429 506,419 512,409 518,401 524,395 531,391 537,388 543,386 549,384 555,382 562,378 568,373 574,365 580,355 586,344 593,333 599,322 605,313 611,306 617,302 624,303 630,307" fill="none" stroke="url(#ac)" stroke-width="2.6"/>
+<polyline points="636,326 643,330 650,335 658,341 665,348 672,355 679,363 686,372 694,380 701,389 708,397 715,405 722,413 730,420 737,426 744,431 751,435 758,438 766,439 773,440 780,439 787,437 794,434 802,430 809,425 816,419 823,412 830,405 838,397 845,388 852,380 859,371 866,363 874,355 881,347 888,340 895,334 902,329 910,325 917,322 924,321 931,320 938,321 946,323 953,326 960,330 967,335 974,341 982,348 989,355 996,364 1003,372 1010,380 1018,389 1025,397 1032,405 1039,413 1046,420 1054,426 1061,431" fill="none" stroke="#d946ef" stroke-width="2.4" stroke-dasharray="7 5"/>
+<line x1="636" y1="140" x2="636" y2="560" stroke="#ffffff" stroke-opacity=".18" stroke-dasharray="4 6"/>
+<text x="650" y="166" fill="#d946ef" font-family="monospace" font-size="13">FORECAST</text>
+<line x1="140" y1="230" x2="1070" y2="230" stroke="#f5a524" stroke-opacity=".22" stroke-dasharray="3 7"/>
+<text x="1000" y="222" fill="#f5a524" font-family="monospace" font-size="12" text-anchor="end">PEAK TARIFF</text>
+<line x1="140" y1="470" x2="1070" y2="470" stroke="#f5a524" stroke-opacity=".22" stroke-dasharray="3 7"/>
+<text x="1000" y="462" fill="#f5a524" font-family="monospace" font-size="12" text-anchor="end">OFF-PEAK</text>
+<text x="140" y="612" fill="#7d879e" font-family="monospace" font-size="14">LSTM · 4.7% MAPE · −19% ENERGY COST</text>
+</svg>

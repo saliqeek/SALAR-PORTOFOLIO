@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#080a12"/><stop offset="1" stop-color="#05060b"/></linearGradient>
+<linearGradient id="ac" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#4c8dff"/></linearGradient>
+<linearGradient id="ac2" x1="0" y1="1" x2="1" y2="0">
+<stop offset="0" stop-color="#4c8dff"/><stop offset="1" stop-color="#34d399"/></linearGradient>
+<radialGradient id="glow" cx="50%" cy="50%" r="50%">
+<stop offset="0" stop-color="#22d3ee" stop-opacity=".30"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient>
+<filter id="sf" x="-40%" y="-40%" width="180%" height="180%">
+<feGaussianBlur stdDeviation="9"/></filter>
+<pattern id="gr" width="48" height="48" patternUnits="userSpaceOnUse">
+<path d="M48 0H0v48" fill="none" stroke="#ffffff" stroke-opacity=".05" stroke-width="1"/></pattern>
+</defs>
+<linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#22d3ee" stop-opacity="0"/>
+<stop offset="0.5" stop-color="#22d3ee" stop-opacity=".55"/>
+<stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+<animateTransform attributeName="gradientTransform" type="translate"
+  values="-1 0; 1 0; -1 0" dur="7s" repeatCount="indefinite"/>
+</linearGradient>
+<style>
+/* Motion is opt-in per cover and always respects the reader's preference. */
+@keyframes pulse { 0%,100% { opacity:.35 } 50% { opacity:1 } }
+@keyframes drift { 0%,100% { transform:translateY(0) } 50% { transform:translateY(-6px) } }
+@keyframes dash  { to { stroke-dashoffset:0 } }
+@keyframes blink { 0%,45% { opacity:1 } 50%,95% { opacity:.25 } 100% { opacity:1 } }
+.pulse { animation: pulse 2.6s ease-in-out infinite }
+.drift { animation: drift 5s ease-in-out infinite }
+.blink { animation: blink 3.2s steps(1) infinite }
+.draw  { stroke-dasharray: 2200; stroke-dashoffset: 2200; animation: dash 3.2s ease-out forwards }
+.d1 { animation-delay:.15s } .d2 { animation-delay:.3s } .d3 { animation-delay:.45s }
+.d4 { animation-delay:.6s } .d5 { animation-delay:.75s } .d6 { animation-delay:.9s }
+@media (prefers-reduced-motion: reduce) {
+  .pulse,.drift,.blink,.draw { animation: none }
+  .draw { stroke-dashoffset: 0 }
+}
+</style>
+<rect width="1200" height="675" fill="url(#bg)"/>
+<rect width="1200" height="675" fill="url(#gr)"/>
+<ellipse cx="600" cy="330" rx="520" ry="330" fill="url(#glow)"/>
+<rect width="1200" height="675" fill="url(#sweep)" opacity=".22"/>
+<rect x="130" y="150" width="440" height="380" rx="12" fill="#04050a" stroke="#1e2330"/>
+<rect x="158" y="190" width="78" height="9" rx="4" fill="#22d3ee" fill-opacity=".55"/>
+<rect x="248" y="190" width="92" height="9" rx="4" fill="#c3e88d" fill-opacity=".55"/>
+<rect x="352" y="190" width="34" height="9" rx="4" fill="#8b5cf6" fill-opacity=".55"/>
+<rect x="158" y="221" width="44" height="9" rx="4" fill="#8b5cf6" fill-opacity=".55"/>
+<rect x="214" y="221" width="60" height="9" rx="4" fill="#c3e88d" fill-opacity=".55"/>
+<rect x="286" y="221" width="34" height="9" rx="4" fill="#8b5cf6" fill-opacity=".55"/>
+<rect x="158" y="252" width="150" height="9" rx="4" fill="#7d879e" fill-opacity=".55"/>
+<rect x="320" y="252" width="44" height="9" rx="4" fill="#8b5cf6" fill-opacity=".55"/>
+<rect x="376" y="252" width="60" height="9" rx="4" fill="#c3e88d" fill-opacity=".55"/>
+<rect x="158" y="283" width="44" height="9" rx="4" fill="#8b5cf6" fill-opacity=".55"/>
+<rect x="214" y="283" width="60" height="9" rx="4" fill="#c3e88d" fill-opacity=".55"/>
+<rect x="286" y="283" width="150" height="9" rx="4" fill="#7d879e" fill-opacity=".55"/>
+<rect x="158" y="314" width="44" height="9" rx="4" fill="#8b5cf6" fill-opacity=".55"/>
+<rect x="214" y="314" width="92" height="9" rx="4" fill="#c3e88d" fill-opacity=".55"/>
+<rect x="318" y="314" width="120" height="9" rx="4" fill="#7d879e" fill-opacity=".55"/>
+<rect x="158" y="345" width="34" height="9" rx="4" fill="#8b5cf6" fill-opacity=".55"/>
+<rect x="204" y="345" width="44" height="9" rx="4" fill="#8b5cf6" fill-opacity=".55"/>
+<rect x="260" y="345" width="120" height="9" rx="4" fill="#7d879e" fill-opacity=".55"/>
+<rect x="158" y="376" width="34" height="9" rx="4" fill="#8b5cf6" fill-opacity=".55"/>
+<rect x="204" y="376" width="78" height="9" rx="4" fill="#22d3ee" fill-opacity=".55"/>
+<rect x="294" y="376" width="92" height="9" rx="4" fill="#c3e88d" fill-opacity=".55"/>
+<rect x="158" y="407" width="150" height="9" rx="4" fill="#7d879e" fill-opacity=".55"/>
+<rect x="320" y="407" width="34" height="9" rx="4" fill="#8b5cf6" fill-opacity=".55"/>
+<rect x="366" y="407" width="92" height="9" rx="4" fill="#c3e88d" fill-opacity=".55"/>
+<rect x="158" y="438" width="120" height="9" rx="4" fill="#7d879e" fill-opacity=".55"/>
+<rect x="290" y="438" width="92" height="9" rx="4" fill="#c3e88d" fill-opacity=".55"/>
+<rect x="394" y="438" width="78" height="9" rx="4" fill="#22d3ee" fill-opacity=".55"/>
+<rect x="158" y="469" width="60" height="9" rx="4" fill="#c3e88d" fill-opacity=".55"/>
+<rect x="230" y="469" width="120" height="9" rx="4" fill="#7d879e" fill-opacity=".55"/>
+<rect x="362" y="469" width="34" height="9" rx="4" fill="#8b5cf6" fill-opacity=".55"/>
+<rect x="158" y="500" width="44" height="9" rx="4" fill="#8b5cf6" fill-opacity=".55"/>
+<rect x="214" y="500" width="92" height="9" rx="4" fill="#c3e88d" fill-opacity=".55"/>
+<rect x="318" y="500" width="120" height="9" rx="4" fill="#7d879e" fill-opacity=".55"/>
+<text x="130" y="562" fill="#7d879e" font-family="monospace" font-size="13">src/protocol.rs</text>
+<path d="M585 340 L640 340" stroke="#34d399" stroke-opacity=".6" stroke-width="2"/>
+<text x="612" y="326" fill="#34d399" font-family="monospace" font-size="11" text-anchor="middle">CI</text>
+<rect x="655" y="150" width="415" height="380" rx="12" fill="#0a0c13" stroke="#34d399" stroke-opacity=".35"/>
+<rect x="700" y="200" width="130" height="62" rx="8" fill="#10131c" stroke="#22d3ee" stroke-opacity=".45"/>
+<text x="765" y="237" fill="#22d3ee" font-family="monospace" font-size="12" text-anchor="middle">node 1</text>
+<rect x="860" y="200" width="130" height="62" rx="8" fill="#10131c" stroke="#22d3ee" stroke-opacity=".45"/>
+<text x="925" y="237" fill="#22d3ee" font-family="monospace" font-size="12" text-anchor="middle">node 2</text>
+<rect x="700" y="330" width="130" height="62" rx="8" fill="#10131c" stroke="#22d3ee" stroke-opacity=".45"/>
+<text x="765" y="367" fill="#22d3ee" font-family="monospace" font-size="12" text-anchor="middle">node 3</text>
+<rect x="860" y="330" width="130" height="62" rx="8" fill="#10131c" stroke="#22d3ee" stroke-opacity=".45"/>
+<text x="925" y="367" fill="#22d3ee" font-family="monospace" font-size="12" text-anchor="middle">node 4</text>
+<rect x="780" y="440" width="130" height="62" rx="8" fill="#10131c" stroke="#22d3ee" stroke-opacity=".45"/>
+<text x="845" y="477" fill="#22d3ee" font-family="monospace" font-size="12" text-anchor="middle">node 5</text>
+<path d="M765 262 C 765 231, 925 231, 925 200" fill="none" stroke="#22d3ee" stroke-opacity=".3"/>
+<path d="M765 262 C 765 296, 765 296, 765 330" fill="none" stroke="#22d3ee" stroke-opacity=".3"/>
+<path d="M925 262 C 925 296, 925 296, 925 330" fill="none" stroke="#22d3ee" stroke-opacity=".3"/>
+<path d="M765 392 C 765 416, 845 416, 845 440" fill="none" stroke="#22d3ee" stroke-opacity=".3"/>
+<path d="M925 392 C 925 416, 845 416, 845 440" fill="none" stroke="#22d3ee" stroke-opacity=".3"/>
+<text x="655" y="562" fill="#7d879e" font-family="monospace" font-size="13">docs/architecture.mmd — generated</text>
+</svg>

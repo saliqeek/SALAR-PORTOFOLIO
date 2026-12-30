@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /login
+
+# خزنده‌های هوش مصنوعی مجازند — این نمونه‌کارها برای دیده‌شدن ساخته شده است.
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+Sitemap: https://salarhavizari.com/sitemap.xml

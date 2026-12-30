@@ -1,0 +1,335 @@
+{
+ "avatar-1": {
+  "lqip": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAADQBACdASoUABQAPt1YpU0opKMiMBgMARAbiWUAtsgQ7+/2UvXtd7xBqV83kdauoAD+8qui5dMg73SAanlHqB3QJeOfmrjYRy9KW9WjGWSai3Am6kELv8+jj5VpmOhX87A4eKEakYzxAhiD20AAAA==",
+  "aspect": 1.0,
+  "srcset": [
+   {
+    "w": 128,
+    "src": "media/avatar-1-128.webp"
+   },
+   {
+    "w": 256,
+    "src": "media/avatar-1-256.webp"
+   }
+  ],
+  "src": "media/avatar-1-256.webp"
+ },
+ "avatar-2": {
+  "lqip": "data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAACwBACdASoUABQAPt1oq1CopaOiqAgBEBuJZwDBzBDWjRRvTCWFG9D3M/QzyBPAAP7w0p3mG4nmBYaVczfuIxvVABAhZdZBYF9M7FE7kUP01Ad6H5who6edZBzXPe+P2NwM1WxjjKEbQwVjgPyAAA==",
+  "aspect": 1.0,
+  "srcset": [
+   {
+    "w": 128,
+    "src": "media/avatar-2-128.webp"
+   },
+   {
+    "w": 256,
+    "src": "media/avatar-2-256.webp"
+   }
+  ],
+  "src": "media/avatar-2-256.webp"
+ },
+ "avatar-3": {
+  "lqip": "data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAAAwBACdASoUABQAPt1kqU+opaOiKAqpEBuJZwDOOBEuZud2E0jPLEvREAAA/t3XuSQ4O0yNl+V15ITD3BxBNARq/dkGRi10WI9ZWdFrgOM/Sw0HoGXWNsyfiIpJwRPUoAAAAA==",
+  "aspect": 1.0,
+  "srcset": [
+   {
+    "w": 128,
+    "src": "media/avatar-3-128.webp"
+   },
+   {
+    "w": 256,
+    "src": "media/avatar-3-256.webp"
+   }
+  ],
+  "src": "media/avatar-3-256.webp"
+ },
+ "profile": {
+  "lqip": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAADwAwCdASoLABQAPt1apkyopSOiMAgBEBuJZQAAW+hibKIYFk2d0GAAAP7w0JUnX5+MmIpbJs5RDUug6OqhCd+itAqlFCzhF8BZuoDwnoeQ18AMctZjTFaVjETCmLUN640wtvEA9nQktVi+AAA=",
+  "aspect": 0.5581,
+  "srcset": [
+   {
+    "w": 480,
+    "src": "media/profile-480.webp"
+   },
+   {
+    "w": 768,
+    "src": "media/profile-768.webp"
+   }
+  ],
+  "src": "media/profile-768.webp"
+ },
+ "og-image": {
+  "src": "media/og-image.webp",
+  "aspect": 1.9048
+ },
+ "cover-kiln": {
+  "src": "media/covers/kiln.svg",
+  "svg": true,
+  "aspect": 1.7778
+ },
+ "cover-vibe": {
+  "src": "media/covers/vibe.svg",
+  "svg": true,
+  "aspect": 1.7778
+ },
+ "cover-bottling": {
+  "src": "media/covers/bottling.svg",
+  "svg": true,
+  "aspect": 1.7778
+ },
+ "cover-safeguard": {
+  "src": "media/covers/safeguard.svg",
+  "svg": true,
+  "aspect": 1.7778
+ },
+ "cover-gateway": {
+  "src": "media/covers/gateway.svg",
+  "svg": true,
+  "aspect": 1.7778
+ },
+ "cover-smartmeter": {
+  "src": "media/covers/smartmeter.svg",
+  "svg": true,
+  "aspect": 1.7778
+ },
+ "cover-agrimesh": {
+  "src": "media/covers/agrimesh.svg",
+  "svg": true,
+  "aspect": 1.7778
+ },
+ "cover-motorctl": {
+  "src": "media/covers/motorctl.svg",
+  "svg": true,
+  "aspect": 1.7778
+ },
+ "cover-coldchain": {
+  "src": "media/covers/coldchain.svg",
+  "svg": true,
+  "aspect": 1.7778
+ },
+ "cover-hmipanel": {
+  "src": "media/covers/hmipanel.svg",
+  "svg": true,
+  "aspect": 1.7778
+ },
+ "cover-fleetops": {
+  "src": "media/covers/fleetops.svg",
+  "svg": true,
+  "aspect": 1.7778
+ },
+ "cover-calibrator": {
+  "src": "media/covers/calibrator.svg",
+  "svg": true,
+  "aspect": 1.7778
+ },
+ "cover-fieldapp": {
+  "src": "media/covers/fieldapp.svg",
+  "svg": true,
+  "aspect": 1.7778
+ },
+ "cover-twin": {
+  "src": "media/covers/twin.svg",
+  "svg": true,
+  "aspect": 1.7778
+ },
+ "cover-mescore": {
+  "src": "media/covers/mescore.svg",
+  "svg": true,
+  "aspect": 1.7778
+ },
+ "cover-cliforge": {
+  "src": "media/covers/cliforge.svg",
+  "svg": true,
+  "aspect": 1.7778
+ },
+ "cover-arservice": {
+  "src": "media/covers/arservice.svg",
+  "svg": true,
+  "aspect": 1.7778
+ },
+ "cover-shopfloor": {
+  "src": "media/covers/shopfloor.svg",
+  "svg": true,
+  "aspect": 1.7778
+ },
+ "cover-simgame": {
+  "src": "media/covers/simgame.svg",
+  "svg": true,
+  "aspect": 1.7778
+ },
+ "cover-partsdb": {
+  "src": "media/covers/partsdb.svg",
+  "svg": true,
+  "aspect": 1.7778
+ },
+ "cover-defectvision": {
+  "src": "media/covers/defectvision.svg",
+  "svg": true,
+  "aspect": 1.7778
+ },
+ "cover-predmaint": {
+  "src": "media/covers/predmaint.svg",
+  "svg": true,
+  "aspect": 1.7778
+ },
+ "cover-tinyanomaly": {
+  "src": "media/covers/tinyanomaly.svg",
+  "svg": true,
+  "aspect": 1.7778
+ },
+ "cover-docsassist": {
+  "src": "media/covers/docsassist.svg",
+  "svg": true,
+  "aspect": 1.7778
+ },
+ "cover-yieldopt": {
+  "src": "media/covers/yieldopt.svg",
+  "svg": true,
+  "aspect": 1.7778
+ },
+ "cover-countvision": {
+  "src": "media/covers/countvision.svg",
+  "svg": true,
+  "aspect": 1.7778
+ },
+ "cover-n8nops": {
+  "src": "media/covers/n8nops.svg",
+  "svg": true,
+  "aspect": 1.7778
+ },
+ "cover-forecast": {
+  "src": "media/covers/forecast.svg",
+  "svg": true,
+  "aspect": 1.7778
+ },
+ "cover-voicecmd": {
+  "src": "media/covers/voicecmd.svg",
+  "svg": true,
+  "aspect": 1.7778
+ },
+ "cover-qcagent": {
+  "src": "media/covers/qcagent.svg",
+  "svg": true,
+  "aspect": 1.7778
+ },
+ "cover-tsdb": {
+  "src": "media/covers/tsdb.svg",
+  "svg": true,
+  "aspect": 1.7778
+ },
+ "cover-k8sedge": {
+  "src": "media/covers/k8sedge.svg",
+  "svg": true,
+  "aspect": 1.7778
+ },
+ "cover-otapipe": {
+  "src": "media/covers/otapipe.svg",
+  "svg": true,
+  "aspect": 1.7778
+ },
+ "cover-observ": {
+  "src": "media/covers/observ.svg",
+  "svg": true,
+  "aspect": 1.7778
+ },
+ "cover-iotsec": {
+  "src": "media/covers/iotsec.svg",
+  "svg": true,
+  "aspect": 1.7778
+ },
+ "cover-hiltest": {
+  "src": "media/covers/hiltest.svg",
+  "svg": true,
+  "aspect": 1.7778
+ },
+ "cover-modbuslib": {
+  "src": "media/covers/modbuslib.svg",
+  "svg": true,
+  "aspect": 1.7778
+ },
+ "cover-docsascode": {
+  "src": "media/covers/docsascode.svg",
+  "svg": true,
+  "aspect": 1.7778
+ },
+ "cover-costcut": {
+  "src": "media/covers/costcut.svg",
+  "svg": true,
+  "aspect": 1.7778
+ },
+ "cover-compliance": {
+  "src": "media/covers/compliance.svg",
+  "svg": true,
+  "aspect": 1.7778
+ },
+ "cover-atelier": {
+  "src": "media/covers/atelier.svg",
+  "svg": true,
+  "aspect": 1.7778
+ },
+ "cover-kinetik": {
+  "src": "media/covers/kinetik.svg",
+  "svg": true,
+  "aspect": 1.7778
+ },
+ "cover-harbor": {
+  "src": "media/covers/harbor.svg",
+  "svg": true,
+  "aspect": 1.7778
+ },
+ "cover-inclusive": {
+  "src": "media/covers/inclusive.svg",
+  "svg": true,
+  "aspect": 1.7778
+ },
+ "cover-designsys": {
+  "src": "media/covers/designsys.svg",
+  "svg": true,
+  "aspect": 1.7778
+ },
+ "cover-aiseo": {
+  "src": "media/covers/aiseo.svg",
+  "svg": true,
+  "aspect": 1.7778
+ },
+ "cover-bilingual": {
+  "src": "media/covers/bilingual.svg",
+  "svg": true,
+  "aspect": 1.7778
+ },
+ "cover-realtime": {
+  "src": "media/covers/realtime.svg",
+  "svg": true,
+  "aspect": 1.7778
+ },
+ "cover-studiofolio": {
+  "src": "media/covers/studiofolio.svg",
+  "svg": true,
+  "aspect": 1.7778
+ },
+ "cover-cmsflow": {
+  "src": "media/covers/cmsflow.svg",
+  "svg": true,
+  "aspect": 1.7778
+ },
+ "avatar-me": {
+  "lqip": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAAAwBQCdASoUABQAPtlYpEyoJSOiN/VYAQAbCUAY5NAANOrxI6a/JgQip1ZTym80T5E8mAD+8M+uaZL2835IIfDIkEVDr3TJh93vC3PKLrQivdtMUGRY+v2rwvng9OKYFpN9hm/C1foIOg41BuRfbj5UvCZSEdoeKwAAAA==",
+  "aspect": 1.0,
+  "srcset": [
+   {
+    "w": 72,
+    "src": "media/avatar-me-72.webp"
+   },
+   {
+    "w": 144,
+    "src": "media/avatar-me-144.webp"
+   },
+   {
+    "w": 256,
+    "src": "media/avatar-me-256.webp"
+   }
+  ],
+  "src": "media/avatar-me-256.webp"
+ }
+}

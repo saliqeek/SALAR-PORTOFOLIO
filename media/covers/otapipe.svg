@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#080a12"/><stop offset="1" stop-color="#05060b"/></linearGradient>
+<linearGradient id="ac" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#4c8dff"/></linearGradient>
+<linearGradient id="ac2" x1="0" y1="1" x2="1" y2="0">
+<stop offset="0" stop-color="#4c8dff"/><stop offset="1" stop-color="#34d399"/></linearGradient>
+<radialGradient id="glow" cx="50%" cy="50%" r="50%">
+<stop offset="0" stop-color="#22d3ee" stop-opacity=".30"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient>
+<filter id="sf" x="-40%" y="-40%" width="180%" height="180%">
+<feGaussianBlur stdDeviation="9"/></filter>
+<pattern id="gr" width="48" height="48" patternUnits="userSpaceOnUse">
+<path d="M48 0H0v48" fill="none" stroke="#ffffff" stroke-opacity=".05" stroke-width="1"/></pattern>
+</defs>
+<linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#22d3ee" stop-opacity="0"/>
+<stop offset="0.5" stop-color="#22d3ee" stop-opacity=".55"/>
+<stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+<animateTransform attributeName="gradientTransform" type="translate"
+  values="-1 0; 1 0; -1 0" dur="7s" repeatCount="indefinite"/>
+</linearGradient>
+<style>
+/* Motion is opt-in per cover and always respects the reader's preference. */
+@keyframes pulse { 0%,100% { opacity:.35 } 50% { opacity:1 } }
+@keyframes drift { 0%,100% { transform:translateY(0) } 50% { transform:translateY(-6px) } }
+@keyframes dash  { to { stroke-dashoffset:0 } }
+@keyframes blink { 0%,45% { opacity:1 } 50%,95% { opacity:.25 } 100% { opacity:1 } }
+.pulse { animation: pulse 2.6s ease-in-out infinite }
+.drift { animation: drift 5s ease-in-out infinite }
+.blink { animation: blink 3.2s steps(1) infinite }
+.draw  { stroke-dasharray: 2200; stroke-dashoffset: 2200; animation: dash 3.2s ease-out forwards }
+.d1 { animation-delay:.15s } .d2 { animation-delay:.3s } .d3 { animation-delay:.45s }
+.d4 { animation-delay:.6s } .d5 { animation-delay:.75s } .d6 { animation-delay:.9s }
+@media (prefers-reduced-motion: reduce) {
+  .pulse,.drift,.blink,.draw { animation: none }
+  .draw { stroke-dashoffset: 0 }
+}
+</style>
+<rect width="1200" height="675" fill="url(#bg)"/>
+<rect width="1200" height="675" fill="url(#gr)"/>
+<ellipse cx="600" cy="390" rx="520" ry="330" fill="url(#glow)"/>
+<rect width="1200" height="675" fill="url(#sweep)" opacity=".22"/>
+<text x="140" y="210" fill="#7d879e" font-family="monospace" font-size="14">CANARY</text>
+<rect x="270" y="188" width="700" height="30" rx="15" fill="#10131c"/>
+<rect x="270" y="188" width="35" height="30" rx="15" fill="#f5a524" fill-opacity=".7"><animate attributeName="width" values="0;35" dur="1.2s" fill="freeze"/></rect>
+<text x="990" y="210" fill="#f5a524" font-family="monospace" font-size="14">900</text>
+<text x="140" y="310" fill="#7d879e" font-family="monospace" font-size="14">5%</text>
+<rect x="270" y="288" width="700" height="30" rx="15" fill="#10131c"/>
+<rect x="270" y="288" width="126" height="30" rx="15" fill="#4c8dff" fill-opacity=".7"><animate attributeName="width" values="0;126" dur="1.6s" fill="freeze"/></rect>
+<text x="990" y="310" fill="#4c8dff" font-family="monospace" font-size="14">3,242</text>
+<text x="140" y="410" fill="#7d879e" font-family="monospace" font-size="14">25%</text>
+<rect x="270" y="388" width="700" height="30" rx="15" fill="#10131c"/>
+<rect x="270" y="388" width="315" height="30" rx="15" fill="#4c8dff" fill-opacity=".7"><animate attributeName="width" values="0;315" dur="2.0s" fill="freeze"/></rect>
+<text x="990" y="410" fill="#4c8dff" font-family="monospace" font-size="14">8,105</text>
+<text x="140" y="510" fill="#7d879e" font-family="monospace" font-size="14">100%</text>
+<rect x="270" y="488" width="700" height="30" rx="15" fill="#10131c"/>
+<rect x="270" y="488" width="700" height="30" rx="15" fill="#34d399" fill-opacity=".7"><animate attributeName="width" values="0;700" dur="2.4s" fill="freeze"/></rect>
+<text x="990" y="510" fill="#34d399" font-family="monospace" font-size="14">18,012</text>
+<rect x="270" y="560" width="700" height="2" fill="#1e2330"/>
+<text x="140" y="612" fill="#7d879e" font-family="monospace" font-size="14">SIGNED OTA · AUTO-ROLLBACK · 0 BRICKED</text>
+</svg>

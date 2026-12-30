@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#080a12"/><stop offset="1" stop-color="#05060b"/></linearGradient>
+<linearGradient id="ac" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#4c8dff"/><stop offset="1" stop-color="#f5a524"/></linearGradient>
+<linearGradient id="ac2" x1="0" y1="1" x2="1" y2="0">
+<stop offset="0" stop-color="#f5a524"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
+<radialGradient id="glow" cx="50%" cy="50%" r="50%">
+<stop offset="0" stop-color="#4c8dff" stop-opacity=".30"/><stop offset="1" stop-color="#4c8dff" stop-opacity="0"/></radialGradient>
+<filter id="sf" x="-40%" y="-40%" width="180%" height="180%">
+<feGaussianBlur stdDeviation="9"/></filter>
+<pattern id="gr" width="48" height="48" patternUnits="userSpaceOnUse">
+<path d="M48 0H0v48" fill="none" stroke="#ffffff" stroke-opacity=".05" stroke-width="1"/></pattern>
+</defs>
+<linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#4c8dff" stop-opacity="0"/>
+<stop offset="0.5" stop-color="#4c8dff" stop-opacity=".55"/>
+<stop offset="1" stop-color="#4c8dff" stop-opacity="0"/>
+<animateTransform attributeName="gradientTransform" type="translate"
+  values="-1 0; 1 0; -1 0" dur="7s" repeatCount="indefinite"/>
+</linearGradient>
+<style>
+/* Motion is opt-in per cover and always respects the reader's preference. */
+@keyframes pulse { 0%,100% { opacity:.35 } 50% { opacity:1 } }
+@keyframes drift { 0%,100% { transform:translateY(0) } 50% { transform:translateY(-6px) } }
+@keyframes dash  { to { stroke-dashoffset:0 } }
+@keyframes blink { 0%,45% { opacity:1 } 50%,95% { opacity:.25 } 100% { opacity:1 } }
+.pulse { animation: pulse 2.6s ease-in-out infinite }
+.drift { animation: drift 5s ease-in-out infinite }
+.blink { animation: blink 3.2s steps(1) infinite }
+.draw  { stroke-dasharray: 2200; stroke-dashoffset: 2200; animation: dash 3.2s ease-out forwards }
+.d1 { animation-delay:.15s } .d2 { animation-delay:.3s } .d3 { animation-delay:.45s }
+.d4 { animation-delay:.6s } .d5 { animation-delay:.75s } .d6 { animation-delay:.9s }
+@media (prefers-reduced-motion: reduce) {
+  .pulse,.drift,.blink,.draw { animation: none }
+  .draw { stroke-dashoffset: 0 }
+}
+</style>
+<rect width="1200" height="675" fill="url(#bg)"/>
+<rect width="1200" height="675" fill="url(#gr)"/>
+<ellipse cx="690" cy="390" rx="520" ry="330" fill="url(#glow)"/>
+<rect width="1200" height="675" fill="url(#sweep)" opacity=".22"/>
+<rect x="140" y="250" width="920" height="150" fill="#34d399" fill-opacity=".07"/>
+<line x1="140" y1="250" x2="1060" y2="250" stroke="#34d399" stroke-opacity=".5" stroke-dasharray="6 5"/>
+<line x1="140" y1="400" x2="1060" y2="400" stroke="#34d399" stroke-opacity=".5" stroke-dasharray="6 5"/>
+<text x="1070" y="255" fill="#34d399" font-family="monospace" font-size="13">+8°C</text>
+<text x="1070" y="405" fill="#34d399" font-family="monospace" font-size="13">+2°C</text>
+<polyline class="draw" points="140,325 146,331 152,336 157,341 163,346 169,349 174,351 180,353 186,354 192,353 198,353 203,352 209,351 215,350 220,349 226,349 232,350 238,351 244,352 249,354 255,356 261,358 266,359 272,360 278,360 284,360 290,358 295,355 301,351 307,347 312,342 318,336 324,330 330,325 336,320 341,315 347,312 353,309 358,307 364,306 370,305 376,305 382,305 387,305 393,306 399,305 404,304 410,303 416,301 422,299 428,296 433,293 439,291 445,288 450,286 456,285 462,285 468,286 474,288 479,291 485,294 491,299 496,304 502,309 508,314 514,319 520,324 525,327 531,330 537,333 542,334 548,335 554,335 560,336 566,336 571,336 577,337 583,339 588,341 594,343 600,346 606,350 612,354 617,358 623,361 629,364 634,366 640,367 646,368 652,367 658,365 663,362 669,358 675,354 680,349 686,345 692,340 698,241 704,247 709,253 715,259 721,265 726,271 732,277 738,283 744,289 750,295 755,301 761,321 767,318 772,315 778,311 784,307 790,302 796,298 801,293 807,289 813,286 818,284 824,283 830,282 836,283 842,285 847,288 853,291 859,295 864,299 870,302 876,306 882,309 888,311 893,312 899,313 905,314 910,314 916,315 922,315 928,316 934,317 939,319 945,321 951,325 956,329 962,334 968,339 974,344 980,349 985,354 991,358 997,362 1002,364 1008,365 1014,365 1020,364 1026,363 1031,360 1037,358 1043,355 1048,352 1054,349" fill="none" stroke="url(#ac)" stroke-width="2.2"/>
+<circle class="pulse" cx="700" cy="235" r="9" fill="#f5a524"/>
+<text x="716" y="222" fill="#f5a524" font-family="monospace" font-size="13">EXCURSION LOGGED</text>
+<text x="140" y="520" fill="#7d879e" font-family="monospace" font-size="14">90-DAY LOG · GxP AUDIT TRAIL · NFC READOUT</text>
+</svg>

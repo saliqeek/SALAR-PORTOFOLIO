@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#080a12"/><stop offset="1" stop-color="#05060b"/></linearGradient>
+<linearGradient id="ac" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#f472b6"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
+<linearGradient id="ac2" x1="0" y1="1" x2="1" y2="0">
+<stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#4c8dff"/></linearGradient>
+<radialGradient id="glow" cx="50%" cy="50%" r="50%">
+<stop offset="0" stop-color="#f472b6" stop-opacity=".30"/><stop offset="1" stop-color="#f472b6" stop-opacity="0"/></radialGradient>
+<filter id="sf" x="-40%" y="-40%" width="180%" height="180%">
+<feGaussianBlur stdDeviation="9"/></filter>
+<pattern id="gr" width="48" height="48" patternUnits="userSpaceOnUse">
+<path d="M48 0H0v48" fill="none" stroke="#ffffff" stroke-opacity=".05" stroke-width="1"/></pattern>
+</defs>
+<linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#f472b6" stop-opacity="0"/>
+<stop offset="0.5" stop-color="#f472b6" stop-opacity=".55"/>
+<stop offset="1" stop-color="#f472b6" stop-opacity="0"/>
+<animateTransform attributeName="gradientTransform" type="translate"
+  values="-1 0; 1 0; -1 0" dur="7s" repeatCount="indefinite"/>
+</linearGradient>
+<style>
+/* Motion is opt-in per cover and always respects the reader's preference. */
+@keyframes pulse { 0%,100% { opacity:.35 } 50% { opacity:1 } }
+@keyframes drift { 0%,100% { transform:translateY(0) } 50% { transform:translateY(-6px) } }
+@keyframes dash  { to { stroke-dashoffset:0 } }
+@keyframes blink { 0%,45% { opacity:1 } 50%,95% { opacity:.25 } 100% { opacity:1 } }
+.pulse { animation: pulse 2.6s ease-in-out infinite }
+.drift { animation: drift 5s ease-in-out infinite }
+.blink { animation: blink 3.2s steps(1) infinite }
+.draw  { stroke-dasharray: 2200; stroke-dashoffset: 2200; animation: dash 3.2s ease-out forwards }
+.d1 { animation-delay:.15s } .d2 { animation-delay:.3s } .d3 { animation-delay:.45s }
+.d4 { animation-delay:.6s } .d5 { animation-delay:.75s } .d6 { animation-delay:.9s }
+@media (prefers-reduced-motion: reduce) {
+  .pulse,.drift,.blink,.draw { animation: none }
+  .draw { stroke-dashoffset: 0 }
+}
+</style>
+<rect width="1200" height="675" fill="url(#bg)"/>
+<rect width="1200" height="675" fill="url(#gr)"/>
+<ellipse cx="690" cy="330" rx="520" ry="330" fill="url(#glow)"/>
+<rect width="1200" height="675" fill="url(#sweep)" opacity=".22"/>
+<rect x="120" y="130" width="640" height="430" rx="16" fill="#0a0c13" stroke="#34d399" stroke-opacity=".28" stroke-width="1.5"/>
+<text x="150" y="168" fill="#7d879e" font-family="monospace" font-size="14">FOCUS ORDER · KEYBOARD ONLY</text>
+<rect x="160" y="200" width="155" height="42" rx="9" fill="#10131c" stroke="#7d879e" stroke-opacity=".3" stroke-width="1.2"/>
+<text x="174" y="227" fill="#b7bfd2" font-family="monospace" font-size="14">Skip to content</text>
+<circle cx="142" cy="221" r="11" fill="#34d399" fill-opacity=".16" stroke="#34d399" stroke-opacity=".55"/>
+<text x="142" y="226" fill="#34d399" font-family="monospace" font-size="12" text-anchor="middle">1</text>
+<rect x="160" y="262" width="146" height="42" rx="9" fill="#10131c" stroke="#7d879e" stroke-opacity=".3" stroke-width="1.2"/>
+<text x="174" y="289" fill="#b7bfd2" font-family="monospace" font-size="14">Nav · Accounts</text>
+<circle cx="142" cy="283" r="11" fill="#34d399" fill-opacity=".16" stroke="#34d399" stroke-opacity=".55"/>
+<text x="142" y="288" fill="#34d399" font-family="monospace" font-size="12" text-anchor="middle">2</text>
+<path class="draw d1" d="M238 242 C 160 260, 160 244, 233 262" fill="none" stroke="#34d399" stroke-opacity=".4" stroke-dasharray="600"/>
+<rect x="340" y="262" width="155" height="42" rx="9" fill="#10131c" stroke="#7d879e" stroke-opacity=".3" stroke-width="1.2"/>
+<text x="354" y="289" fill="#b7bfd2" font-family="monospace" font-size="14">Nav · Transfers</text>
+<circle cx="322" cy="283" r="11" fill="#34d399" fill-opacity=".16" stroke="#34d399" stroke-opacity=".55"/>
+<text x="322" y="288" fill="#34d399" font-family="monospace" font-size="12" text-anchor="middle">3</text>
+<path class="draw d2" d="M233 304 C 160 322, 340 244, 418 262" fill="none" stroke="#34d399" stroke-opacity=".4" stroke-dasharray="600"/>
+<rect x="160" y="330" width="129" height="42" rx="9" fill="#10131c" stroke="#7d879e" stroke-opacity=".3" stroke-width="1.2"/>
+<text x="174" y="357" fill="#b7bfd2" font-family="monospace" font-size="14">Balance card</text>
+<circle cx="142" cy="351" r="11" fill="#34d399" fill-opacity=".16" stroke="#34d399" stroke-opacity=".55"/>
+<text x="142" y="356" fill="#34d399" font-family="monospace" font-size="12" text-anchor="middle">4</text>
+<path class="draw d3" d="M418 304 C 340 322, 160 312, 225 330" fill="none" stroke="#34d399" stroke-opacity=".4" stroke-dasharray="600"/>
+<rect x="160" y="400" width="129" height="42" rx="9" fill="#10131c" stroke="#34d399" stroke-opacity=".9" stroke-width="2.5"/>
+<rect class="pulse" x="155" y="395" width="139" height="52" rx="12" fill="none" stroke="#34d399" stroke-width="2.5"/>
+<text x="174" y="427" fill="#eef1f8" font-family="monospace" font-size="14">Amount field</text>
+<circle cx="142" cy="421" r="11" fill="#34d399" fill-opacity=".16" stroke="#34d399" stroke-opacity=".55"/>
+<text x="142" y="426" fill="#34d399" font-family="monospace" font-size="12" text-anchor="middle">5</text>
+<path class="draw d4" d="M225 372 C 160 390, 160 382, 225 400" fill="none" stroke="#34d399" stroke-opacity=".4" stroke-dasharray="600"/>
+<rect x="160" y="470" width="164" height="42" rx="9" fill="#10131c" stroke="#7d879e" stroke-opacity=".3" stroke-width="1.2"/>
+<text x="174" y="497" fill="#b7bfd2" font-family="monospace" font-size="14">Confirm transfer</text>
+<circle cx="142" cy="491" r="11" fill="#34d399" fill-opacity=".16" stroke="#34d399" stroke-opacity=".55"/>
+<text x="142" y="496" fill="#34d399" font-family="monospace" font-size="12" text-anchor="middle">6</text>
+<path class="draw d5" d="M225 442 C 160 460, 160 452, 242 470" fill="none" stroke="#34d399" stroke-opacity=".4" stroke-dasharray="600"/>
+<rect x="800" y="130" width="280" height="430" rx="16" fill="#0a0c13" stroke="#22d3ee" stroke-opacity=".3" stroke-width="1.5"/>
+<text x="830" y="168" fill="#7d879e" font-family="monospace" font-size="14">CONTRAST AUDIT</text>
+<text x="830" y="216" fill="#b7bfd2" font-family="monospace" font-size="14">Body / bg</text>
+<text x="1052" y="216" fill="#34d399" font-family="monospace" font-size="16" text-anchor="end">8.4:1</text>
+<line x1="830" y1="232" x2="1052" y2="232" stroke="#1e2330"/>
+<text x="830" y="272" fill="#b7bfd2" font-family="monospace" font-size="14">Label / bg</text>
+<text x="1052" y="272" fill="#34d399" font-family="monospace" font-size="16" text-anchor="end">6.1:1</text>
+<line x1="830" y1="288" x2="1052" y2="288" stroke="#1e2330"/>
+<text x="830" y="328" fill="#b7bfd2" font-family="monospace" font-size="14">Link / bg</text>
+<text x="1052" y="328" fill="#34d399" font-family="monospace" font-size="16" text-anchor="end">5.2:1</text>
+<line x1="830" y1="344" x2="1052" y2="344" stroke="#1e2330"/>
+<text x="830" y="384" fill="#b7bfd2" font-family="monospace" font-size="14">Focus ring</text>
+<text x="1052" y="384" fill="#34d399" font-family="monospace" font-size="16" text-anchor="end">4.9:1</text>
+<line x1="830" y1="400" x2="1052" y2="400" stroke="#1e2330"/>
+<text x="830" y="440" fill="#b7bfd2" font-family="monospace" font-size="14">Disabled</text>
+<text x="1052" y="440" fill="#7d879e" font-family="monospace" font-size="16" text-anchor="end">3.1:1</text>
+<line x1="830" y1="456" x2="1052" y2="456" stroke="#1e2330"/>
+<text x="830" y="524" fill="#34d399" font-family="monospace" font-size="22">WCAG 2.2 AA</text>
+<text x="120" y="600" fill="#f472b6" font-family="monospace" font-size="15">EN 301 549 · 0 CRITICAL AXE ISSUES · SCREEN-READER PASS</text>
+</svg>

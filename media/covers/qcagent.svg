@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#080a12"/><stop offset="1" stop-color="#05060b"/></linearGradient>
+<linearGradient id="ac" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#d946ef"/></linearGradient>
+<linearGradient id="ac2" x1="0" y1="1" x2="1" y2="0">
+<stop offset="0" stop-color="#d946ef"/><stop offset="1" stop-color="#4c8dff"/></linearGradient>
+<radialGradient id="glow" cx="50%" cy="50%" r="50%">
+<stop offset="0" stop-color="#8b5cf6" stop-opacity=".30"/><stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/></radialGradient>
+<filter id="sf" x="-40%" y="-40%" width="180%" height="180%">
+<feGaussianBlur stdDeviation="9"/></filter>
+<pattern id="gr" width="48" height="48" patternUnits="userSpaceOnUse">
+<path d="M48 0H0v48" fill="none" stroke="#ffffff" stroke-opacity=".05" stroke-width="1"/></pattern>
+</defs>
+<linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0" stop-color="#8b5cf6" stop-opacity="0"/>
+<stop offset="0.5" stop-color="#8b5cf6" stop-opacity=".55"/>
+<stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/>
+<animateTransform attributeName="gradientTransform" type="translate"
+  values="-1 0; 1 0; -1 0" dur="7s" repeatCount="indefinite"/>
+</linearGradient>
+<style>
+/* Motion is opt-in per cover and always respects the reader's preference. */
+@keyframes pulse { 0%,100% { opacity:.35 } 50% { opacity:1 } }
+@keyframes drift { 0%,100% { transform:translateY(0) } 50% { transform:translateY(-6px) } }
+@keyframes dash  { to { stroke-dashoffset:0 } }
+@keyframes blink { 0%,45% { opacity:1 } 50%,95% { opacity:.25 } 100% { opacity:1 } }
+.pulse { animation: pulse 2.6s ease-in-out infinite }
+.drift { animation: drift 5s ease-in-out infinite }
+.blink { animation: blink 3.2s steps(1) infinite }
+.draw  { stroke-dasharray: 2200; stroke-dashoffset: 2200; animation: dash 3.2s ease-out forwards }
+.d1 { animation-delay:.15s } .d2 { animation-delay:.3s } .d3 { animation-delay:.45s }
+.d4 { animation-delay:.6s } .d5 { animation-delay:.75s } .d6 { animation-delay:.9s }
+@media (prefers-reduced-motion: reduce) {
+  .pulse,.drift,.blink,.draw { animation: none }
+  .draw { stroke-dashoffset: 0 }
+}
+</style>
+<rect width="1200" height="675" fill="url(#bg)"/>
+<rect width="1200" height="675" fill="url(#gr)"/>
+<ellipse cx="780" cy="390" rx="520" ry="330" fill="url(#glow)"/>
+<rect width="1200" height="675" fill="url(#sweep)" opacity=".22"/>
+<rect x="130" y="170" width="180" height="54" rx="8" fill="#0a0c13" stroke="#4c8dff" stroke-opacity=".35"/>
+<text x="150" y="203" fill="#7d879e" font-family="monospace" font-size="12">TEST 01 · PASS</text>
+<path class="draw d1" d="M310 197 C 400 197, 420 340, 500 340" fill="none" stroke="#8b5cf6" stroke-opacity=".35"/>
+<rect x="130" y="244" width="180" height="54" rx="8" fill="#0a0c13" stroke="#4c8dff" stroke-opacity=".35"/>
+<text x="150" y="277" fill="#7d879e" font-family="monospace" font-size="12">TEST 02 · PASS</text>
+<path class="draw d2" d="M310 271 C 400 271, 420 340, 500 340" fill="none" stroke="#8b5cf6" stroke-opacity=".35"/>
+<rect x="130" y="318" width="180" height="54" rx="8" fill="#0a0c13" stroke="#4c8dff" stroke-opacity=".35"/>
+<text x="150" y="351" fill="#7d879e" font-family="monospace" font-size="12">TEST 03 · PASS</text>
+<path class="draw d3" d="M310 345 C 400 345, 420 340, 500 340" fill="none" stroke="#8b5cf6" stroke-opacity=".35"/>
+<rect x="130" y="392" width="180" height="54" rx="8" fill="#0a0c13" stroke="#4c8dff" stroke-opacity=".35"/>
+<text x="150" y="425" fill="#7d879e" font-family="monospace" font-size="12">TEST 04 · PASS</text>
+<path class="draw d4" d="M310 419 C 400 419, 420 340, 500 340" fill="none" stroke="#8b5cf6" stroke-opacity=".35"/>
+<rect x="130" y="466" width="180" height="54" rx="8" fill="#0a0c13" stroke="#4c8dff" stroke-opacity=".35"/>
+<text x="150" y="499" fill="#7d879e" font-family="monospace" font-size="12">TEST 05 · PASS</text>
+<path class="draw d5" d="M310 493 C 400 493, 420 340, 500 340" fill="none" stroke="#8b5cf6" stroke-opacity=".35"/>
+<rect x="500" y="285" width="170" height="110" rx="12" fill="#10131c" stroke="#d946ef" stroke-opacity=".55"/>
+<text x="585" y="330" fill="#d946ef" font-family="monospace" font-size="13" text-anchor="middle">AGENT</text>
+<text x="585" y="356" fill="#7d879e" font-family="monospace" font-size="11" text-anchor="middle">compile · verify</text>
+<path d="M670 340 L740 340" stroke="#8b5cf6" stroke-opacity=".5" stroke-width="2"/>
+<rect x="750" y="150" width="320" height="390" rx="12" fill="#0a0c13" stroke="#34d399" stroke-opacity=".45"/>
+<text x="778" y="192" fill="#34d399" font-family="monospace" font-size="14">COMPLIANCE REPORT</text>
+<rect x="778" y="216" width="232" height="8" rx="4" fill="#1e2330"/>
+<rect x="778" y="246" width="222" height="8" rx="4" fill="#1e2330"/>
+<rect x="778" y="276" width="203" height="8" rx="4" fill="#1e2330"/>
+<rect x="778" y="306" width="178" height="8" rx="4" fill="#1e2330"/>
+<rect x="778" y="336" width="190" height="8" rx="4" fill="#1e2330"/>
+<rect x="778" y="366" width="228" height="8" rx="4" fill="#1e2330"/>
+<rect x="778" y="396" width="252" height="8" rx="4" fill="#1e2330"/>
+<rect x="778" y="426" width="163" height="8" rx="4" fill="#1e2330"/>
+<rect x="778" y="456" width="174" height="8" rx="4" fill="#1e2330"/>
+<rect x="778" y="492" width="120" height="30" rx="6" fill="#34d399" fill-opacity=".18" stroke="#34d399" stroke-opacity=".5"/>
+<text x="838" y="512" fill="#34d399" font-family="monospace" font-size="12" text-anchor="middle">SIGNED</text>
+<text x="130" y="600" fill="#7d879e" font-family="monospace" font-size="14">2 DAYS → 20 MINUTES · ISO FORMAT</text>
+</svg>
