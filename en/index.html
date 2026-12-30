@@ -134,7 +134,7 @@
   --ink: #eef1f8;
   --ink-2: #b7bfd2;
   --ink-3: #7d879e;
-  --ink-4: #545d72;
+  --ink-4: #77819a;
 
   /* — brand spectrum */
   --blue: #4c8dff;
@@ -201,7 +201,7 @@ html[data-theme='light'] {
   --ink: #080a12;
   --ink-2: #39405a;
   --ink-3: #626b85;
-  --ink-4: #8b93a8;
+  --ink-4: #666f84;
   --blue: #2563eb;
   --violet: #7c3aed;
   --cyan: #0891b2;
@@ -324,7 +324,7 @@ ul, ol { list-style: none; }
 .sec-num {
   position: absolute; top: clamp(40px, 5vw, 72px); right: var(--gutter);
   font-family: var(--mono); font-size: .7rem; letter-spacing: .3em;
-  color: var(--ink-4); opacity: .55;
+  color: var(--ink-4);
 }
 
 /* Back link in the header of secondary pages. Unlike .nav-links it must
@@ -882,7 +882,7 @@ body[data-ready] .hero h1 .line > span.mask-in {
   font-family: var(--mono); font-size: .78rem; font-weight: 700; letter-spacing: 0;
   transform: translateZ(28px);
 }
-.skill-card h4 { margin-top: 16px; transform: translateZ(18px); font-size: 1rem; }
+.skill-card h3 { margin-top: 16px; transform: translateZ(18px); font-size: 1rem; font-weight: 650; letter-spacing: -.015em; }
 .skill-card .lvl { font-family: var(--mono); font-size: .66rem; color: var(--ink-4); transform: translateZ(14px); }
 .skill-card .bar { height: 2px; background: var(--surface-3); border-radius: 2px; margin-top: 14px; overflow: hidden; }
 .skill-card .bar i { display: block; height: 100%; width: 0; background: var(--grad-brand); transition: width 1.3s var(--ease); }
@@ -1106,13 +1106,14 @@ html[data-theme='light'] .proj-media::after {
   -webkit-mask-composite: xor; mask-composite: exclude;
   opacity: 0; transition: opacity .45s var(--ease); pointer-events: none;
 }
-.domain:hover, .domain:focus-visible {
+.domain:hover, .domain:focus-within {
   border-color: transparent;
   box-shadow: 0 40px 90px -30px color-mix(in srgb, var(--acc) 55%, transparent),
               0 0 0 1px color-mix(in srgb, var(--acc) 25%, transparent);
 }
-.domain:hover::after, .domain:focus-visible::after { opacity: 1; }
-.domain:hover::before { opacity: .9; }
+.domain:hover::after, .domain:focus-within::after { opacity: 1; }
+.domain:hover::before, .domain:focus-within::before { opacity: .9; }
+.domain:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
 
 /* depth layers — parallax driven by --px / --py from the pointer */
 .dom-layer { position: relative; transform-style: preserve-3d; }
@@ -1146,8 +1147,8 @@ html[data-theme='light'] .proj-media::after {
   letter-spacing: .12em; }
 .dom-count b { color: var(--acc); font-size: 1.5rem; font-weight: 700;
   margin-inline-end: 6px; letter-spacing: 0; }
-.dom-go { display: flex; align-items: center; gap: 9px; font-size: .84rem;
-  font-weight: 500; color: var(--acc); }
+.dom-go { display: inline-flex; align-items: center; gap: 9px; font-size: .84rem;
+  font-weight: 500; color: var(--acc); padding: 4px 0; border-radius: 6px; }
 .dom-go svg { width: 15px; height: 15px; transition: transform .4s var(--ease); }
 .domain:hover .dom-go svg { transform: translateX(5px); }
 html[dir='rtl'] .domain:hover .dom-go svg { transform: translateX(-5px) scaleX(-1); }
@@ -1707,7 +1708,7 @@ html[dir='rtl'] .tbl th, html[dir='rtl'] .tbl td { text-align: right; }
   background: var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .foot-grid { display: grid; grid-template-columns: 1.6fr repeat(3, 1fr); gap: var(--s6); padding-block: clamp(40px, 5vw, 64px); }
-.foot-col h5 { font-family: var(--mono); font-size: .58rem; letter-spacing: .2em; text-transform: uppercase;
+.foot-col h3 { font-family: var(--mono); font-size: .58rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
   color: var(--ink-4); margin-bottom: 16px; }
 .foot-col a { display: block; font-size: .865rem; color: var(--ink-3); padding: 5px 0; transition: color var(--d-fast); }
 .foot-col a:hover { color: var(--ink); }
@@ -2134,7 +2135,7 @@ body.cursor-live .cursor-ring.hide { opacity: 0; }
 
     <div class="journey" data-reveal>
       <h3 class="h3" style="margin-bottom:var(--s4)">The journey so far</h3>
-      <div class="journey-rail" id="journeyRail"></div>
+      <div class="journey-rail" id="journeyRail" role="region" aria-label="Career timeline" tabindex="0"></div>
     </div>
   </div>
 </section>
@@ -2249,7 +2250,7 @@ body.cursor-live .cursor-ring.hide { opacity: 0; }
           </h3>
           <a href="https://github.com/salarhavizari" target="_blank" rel="noopener noreferrer" class="tag tag--blue">@salarhavizari</a>
         </div>
-        <div class="heat" id="heat" role="img" aria-label="GitHub contribution heatmap for the last year"></div>
+        <div class="heat" id="heat" role="img" tabindex="0" aria-label="GitHub contribution heatmap for the last year"></div>
         <div class="heat-legend">
           <span>Less</span>
           <i style="background:var(--surface-3)"></i><i data-l="1"></i><i data-l="2"></i><i data-l="3"></i><i data-l="4"></i>
@@ -2445,7 +2446,7 @@ body.cursor-live .cursor-ring.hide { opacity: 0; }
           </button>
           <div class="form-note">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>
-            <span>Rate limited, CSRF protected and validated server-side. Your details are never shared or sold.</span>
+            <span>Your message opens in your email app and goes straight to my inbox. Your details are never shared or sold.</span>
           </div>
         </form>
       </div>
@@ -2481,7 +2482,7 @@ body.cursor-live .cursor-ring.hide { opacity: 0; }
           Embedded systems engineer and full-stack developer.
           From board design and firmware through to the data pipeline and the interface.
         </p>
-        <h5 style="margin-top:26px">Newsletter</h5>
+        <h3 style="margin-top:26px">Newsletter</h3>
         <p class="small" style="margin-top:-8px">Occasional essays on engineering. No spam, ever.</p>
         <form class="newsletter" id="newsForm">
           <input type="email" placeholder="your@email.com" aria-label="Email address for newsletter" required>
@@ -2489,17 +2490,17 @@ body.cursor-live .cursor-ring.hide { opacity: 0; }
         </form>
       </div>
       <div class="foot-col">
-        <h5>Explore</h5>
+        <h3>Explore</h3>
         <a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a>
         <a href="#work">Work</a><a href="#github">Open source</a>
       </div>
       <div class="foot-col">
-        <h5>Resources</h5>
+        <h3>Resources</h3>
         <a href="#blog">Writing</a><a href="#services">Services</a><a href="#voices">Testimonials</a>
         <a href="#" id="footResume">Résumé (PDF)</a><a href="admin/">Admin panel</a>
       </div>
       <div class="foot-col">
-        <h5>Connect</h5>
+        <h3>Connect</h3>
         <a href="https://github.com/salarhavizari" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://linkedin.com/in/salarhavizari" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a href="https://twitter.com/salarhavizari" target="_blank" rel="noopener noreferrer">X / Twitter</a>
@@ -2511,7 +2512,7 @@ body.cursor-live .cursor-ring.hide { opacity: 0; }
       <span>© <span id="year"></span> Salar Havizari. Designed and built from scratch.</span>
       <span class="lh">
         <span class="pulse-dot"></span> All systems operational
-        <span style="margin-inline-start:14px;opacity:.6">Press <kbd>⌘K</kbd> anywhere</span>
+        <span style="margin-inline-start:14px">Press <kbd>⌘K</kbd> anywhere</span>
       </span>
     </div>
   </div>
@@ -2671,14 +2672,17 @@ body.cursor-live .cursor-ring.hide { opacity: 0; }
   'skip':'Skip to main content',
   'toast.copied':'Email copied to clipboard','toast.slot':'Slot held','toast.slot2':". Confirm via the form and I'll send a calendar invite.",
   'toast.sent':'Thanks','toast.sent2':"— I'll reply within one business day.",
-  'toast.sub':'Subscribed. Double opt-in confirmation is on its way.',
+  'toast.sub':'Opening your email app to subscribe…',
+  'toast.mail':'Opening your email app with your message — press send there.',
   'toast.admin':'Signed in as demo admin — role: OWNER','toast.out':'Signed out',
   'toast.resume':'Opening print-optimised résumé — choose “Save as PDF”.',
   'toast.blog':'Full article pages are generated from MDX in the Next.js build.',
   'toast.lang':'Language switched to English · LTR layout restored',
   'toast.egg':'🎮 Konami unlocked — hire mode engaged. Salar is definitely available.',
   'toast.logo':'Built from scratch: 0 UI libraries · 1 designer · 1 engineer · ∞ espresso',
-  'sent':'Message sent','sending':'Sending…',
+  'sent':'Email ready','sending':'Preparing…',
+  'form.subject':'Project enquiry','form.name':'Name','form.email':'Email','form.company':'Company','form.budget':'Budget','form.type':'Project type',
+  'news.subject':'Newsletter subscription','news.body':'Please add this address to the newsletter:',
   'admin.new':'New','admin.write':'Write post','admin.add':'Add role',
   'admin.overview':'Overview','admin.traffic':'Traffic — last 14 days','admin.live':'Live',
   'admin.unread':'2 unread',
@@ -5943,7 +5947,8 @@ const UI_FA = {
   'toast.slot2': 'برای تأیید فرم را تکمیل کنید تا دعوت‌نامهٔ تقویم ارسال شود.',
   'toast.sent': 'ممنون',
   'toast.sent2': '— ظرف یک روز کاری پاسخ می‌دهم.',
-  'toast.sub': 'عضویت انجام شد. ایمیل تأیید در راه است.',
+  'toast.sub': 'در حال باز کردن برنامهٔ ایمیل برای عضویت…',
+  'toast.mail': 'برنامهٔ ایمیل باز می‌شود؛ پیام را همان‌جا بفرستید.',
   'toast.admin': 'وارد شدید به‌عنوان مدیر نمایشی — نقش: مالک',
   'toast.out': 'خارج شدید',
   'toast.resume': 'در حال باز کردن رزومهٔ چاپی — گزینهٔ «ذخیره به‌صورت PDF» را انتخاب کنید.',
@@ -5952,8 +5957,10 @@ const UI_FA = {
   'toast.egg': '🎮 کد کونامی فعال شد — حالت استخدام روشن. سالار قطعاً در دسترس است.',
   'toast.logo': 'ساخته‌شده از صفر: بدون هیچ کتابخانهٔ رابط کاربری · یک طراح · یک مهندس · بی‌نهایت اسپرسو',
 
-  'sent': 'پیام ارسال شد',
-  'sending': 'در حال ارسال…',
+  'sent': 'ایمیل آماده شد',
+  'sending': 'در حال آماده‌سازی…',
+  'form.subject': 'درخواست پروژه', 'form.name': 'نام', 'form.email': 'ایمیل', 'form.company': 'شرکت', 'form.budget': 'بودجه', 'form.type': 'نوع پروژه',
+  'news.subject': 'عضویت در خبرنامه', 'news.body': 'لطفاً این نشانی را به خبرنامه اضافه کنید:',
   'admin.new': 'جدید', 'admin.write': 'نوشتن مطلب', 'admin.add': 'افزودن نقش',
   'admin.overview': 'نمای کلی', 'admin.traffic': 'ترافیک — ۱۴ روز اخیر', 'admin.live': 'زنده',
   'admin.unread': '۲ خوانده‌نشده',
@@ -6787,7 +6794,7 @@ function renderSkills() {
           <span class="lvl">${s.lvl}%</span>
         </div>
         <span class="yrs">${s.yrs}y</span>
-        <h4>${esc(s.n)}</h4>
+        <h3>${esc(s.n)}</h3>
         <p class="small" style="margin-top:6px;font-size:.78rem;line-height:1.5">${esc(s.note)}</p>
         <div class="bar"><i data-w="${s.lvl}"></i></div>
       </article>`).join('');
@@ -6903,8 +6910,7 @@ function renderProjects() {
       const items = DATA.projects.filter(p => p.cat === d.cat);
       const spec = items[0];
       return `
-      <button class="domain" data-d="${esc(d.id)}" style="--acc:${d.accent}"
-              aria-expanded="false" aria-controls="domPanel">
+      <article class="domain" data-d="${esc(d.id)}" style="--acc:${d.accent}">
         ${spec ? `<span class="dom-spec"><img src="${img(spec.img)}" alt="" loading="eager" decoding="async" width="1200" height="675"></span>` : ''}
         <span class="dom-layer">
           <span class="dom-head">
@@ -6920,10 +6926,10 @@ function renderProjects() {
           </span>
           <span class="dom-foot">
             <span class="dom-count"><b>${nfmt(items.length)}</b>${esc(T('work.projects'))}</span>
-            <span class="dom-go">${esc(T('work.explore'))}${ico('arrow', 2.2)}</span>
+            <button type="button" class="dom-go" aria-expanded="false" aria-controls="domPanel">${esc(T('work.explore'))}${ico('arrow', 2.2)}</button>
           </span>
         </span>
-      </button>`;
+      </article>`;
     }).join('');
     bindParallax();
   }
@@ -7001,7 +7007,7 @@ function renderProjects() {
   function closePanel() {
     grid.classList.remove('on');
     grid.innerHTML = '';
-    $$('.domain', filters).forEach(b => b.setAttribute('aria-expanded', 'false'));
+    $$('.domain .dom-go', filters).forEach(b => b.setAttribute('aria-expanded', 'false'));
     filters.style.display = '';
     $('#work').scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' });
   }
@@ -7010,8 +7016,10 @@ function renderProjects() {
     if (e.target.closest('.dom-ref')) return;      // reference links open normally
     const b = e.target.closest('.domain'); if (!b) return;
     openDomain = b.dataset.d;
-    $$('.domain', filters).forEach(x =>
-      x.setAttribute('aria-expanded', String(x === b)));
+    $$('.domain', filters).forEach(x => {
+      const go = x.querySelector('.dom-go');
+      if (go) go.setAttribute('aria-expanded', String(x === b));
+    });
     paintPanel();
     requestAnimationFrame(() =>
       grid.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' }));
@@ -7322,6 +7330,12 @@ function renderTestimonials() {
 /* ════════════════════════════════════════════════════ CONTACT */
 function renderContact() {
   if (!$('#contactForm')) return;
+  /* Renderers run again after every locale swap. Binding the listeners a
+     second time would make each submit fire twice — and with a form that
+     resets itself, the second pass would re-validate empty fields and paint
+     errors over a form that just succeeded. Bind once. */
+  if ($('#contactForm').dataset.bound) return;
+  $('#contactForm').dataset.bound = '1';
   const slots = ['Mon 10:00', 'Mon 15:00', 'Tue 11:00', 'Wed 09:30', 'Wed 16:00', 'Thu 14:00'];
   $('#slots').innerHTML = slots.map((s, i) => {
     const [d, t] = s.split(' ');
@@ -7346,21 +7360,41 @@ function renderContact() {
     if (msg.value.trim().length < 12) { setBad(msg, true); ok = false; } else setBad(msg, false);
     if (!ok) { form.querySelector('.field.bad .input, .field.bad .textarea')?.focus(); return; }
 
+    /* This is a static site: there is no server to accept the form. Open the
+       visitor's mail app with the message prefilled, so the enquiry really
+       reaches the inbox instead of vanishing into a fake success state. */
+    const to = (DATA.identity && DATA.identity.email) || 'hello@salarhavizari.com';
+    const company = $('#fCompany'), budget = $('#fBudget'), type = $('#fType');
+    const subject = `${T('form.subject')} — ${name.value.trim()}`;
+    const body = [
+      `${T('form.name')}: ${name.value.trim()}`,
+      `${T('form.email')}: ${email.value.trim()}`,
+      company && company.value.trim() ? `${T('form.company')}: ${company.value.trim()}` : '',
+      budget && budget.value ? `${T('form.budget')}: ${budget.value}` : '',
+      type && type.value ? `${T('form.type')}: ${type.value}` : '',
+      '',
+      msg.value.trim(),
+    ].filter(Boolean).join('\n');
+    const href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
     const btn = $('#submitBtn');
     const orig = btn.innerHTML;
     btn.disabled = true;
-    btn.innerHTML = '<span class="typing" style="padding:0"><i></i><i></i><i></i></span> ' + esc(T('sending'));
-    setTimeout(() => {
-      btn.innerHTML = `${ico('check', 2.5)} ${esc(T('sent'))}`;
-      toast(`${T('toast.sent')} ${esc(name.value.trim().split(' ')[0])} ${T('toast.sent2')}`);
-      form.reset();
-      setTimeout(() => { btn.disabled = false; btn.innerHTML = orig; }, 2600);
-    }, 1250);
+    btn.innerHTML = `${ico('check', 2.5)} ${esc(T('sent'))}`;
+    toast(T('toast.mail'));
+    window.location.href = href;
+    form.reset();
+    setTimeout(() => { btn.disabled = false; btn.innerHTML = orig; }, 2600);
   });
 
   $('#newsForm').addEventListener('submit', e => {
     e.preventDefault();
+    const input = e.target.querySelector('input[type="email"]');
+    const addr = input ? input.value.trim() : '';
+    const to = (DATA.identity && DATA.identity.email) || 'hello@salarhavizari.com';
+    const href = `mailto:${to}?subject=${encodeURIComponent(T('news.subject'))}&body=${encodeURIComponent(T('news.body') + '\n' + addr)}`;
     toast(T('toast.sub'));
+    window.location.href = href;
     e.target.reset();
   });
 }
@@ -7991,14 +8025,17 @@ const EN_UI = {
   'skip':'Skip to main content',
   'toast.copied':'Email copied to clipboard','toast.slot':'Slot held','toast.slot2':". Confirm via the form and I'll send a calendar invite.",
   'toast.sent':'Thanks','toast.sent2':"— I'll reply within one business day.",
-  'toast.sub':'Subscribed. Double opt-in confirmation is on its way.',
+  'toast.sub':'Opening your email app to subscribe…',
+  'toast.mail':'Opening your email app with your message — press send there.',
   'toast.admin':'Signed in as demo admin — role: OWNER','toast.out':'Signed out',
   'toast.resume':'Opening print-optimised résumé — choose “Save as PDF”.',
   'toast.blog':'Full article pages are generated from MDX in the Next.js build.',
   'toast.lang':'Language switched to English · LTR layout restored',
   'toast.egg':'🎮 Konami unlocked — hire mode engaged. Salar is definitely available.',
   'toast.logo':'Built from scratch: 0 UI libraries · 1 designer · 1 engineer · ∞ espresso',
-  'sent':'Message sent','sending':'Sending…',
+  'sent':'Email ready','sending':'Preparing…',
+  'form.subject':'Project enquiry','form.name':'Name','form.email':'Email','form.company':'Company','form.budget':'Budget','form.type':'Project type',
+  'news.subject':'Newsletter subscription','news.body':'Please add this address to the newsletter:',
   'admin.new':'New','admin.write':'Write post','admin.add':'Add role',
   'admin.overview':'Overview','admin.traffic':'Traffic — last 14 days','admin.live':'Live',
   'admin.unread':'2 unread',

@@ -229,7 +229,7 @@ function renderSkills() {
           <span class="lvl">${s.lvl}%</span>
         </div>
         <span class="yrs">${s.yrs}y</span>
-        <h4>${esc(s.n)}</h4>
+        <h3>${esc(s.n)}</h3>
         <p class="small" style="margin-top:6px;font-size:.78rem;line-height:1.5">${esc(s.note)}</p>
         <div class="bar"><i data-w="${s.lvl}"></i></div>
       </article>`).join('');
@@ -345,8 +345,7 @@ function renderProjects() {
       const items = DATA.projects.filter(p => p.cat === d.cat);
       const spec = items[0];
       return `
-      <button class="domain" data-d="${esc(d.id)}" style="--acc:${d.accent}"
-              aria-expanded="false" aria-controls="domPanel">
+      <article class="domain" data-d="${esc(d.id)}" style="--acc:${d.accent}">
         ${spec ? `<span class="dom-spec"><img src="${img(spec.img)}" alt="" loading="eager" decoding="async" width="1200" height="675"></span>` : ''}
         <span class="dom-layer">
           <span class="dom-head">
@@ -362,10 +361,10 @@ function renderProjects() {
           </span>
           <span class="dom-foot">
             <span class="dom-count"><b>${nfmt(items.length)}</b>${esc(T('work.projects'))}</span>
-            <span class="dom-go">${esc(T('work.explore'))}${ico('arrow', 2.2)}</span>
+            <button type="button" class="dom-go" aria-expanded="false" aria-controls="domPanel">${esc(T('work.explore'))}${ico('arrow', 2.2)}</button>
           </span>
         </span>
-      </button>`;
+      </article>`;
     }).join('');
     bindParallax();
   }
@@ -443,7 +442,7 @@ function renderProjects() {
   function closePanel() {
     grid.classList.remove('on');
     grid.innerHTML = '';
-    $$('.domain', filters).forEach(b => b.setAttribute('aria-expanded', 'false'));
+    $$('.domain .dom-go', filters).forEach(b => b.setAttribute('aria-expanded', 'false'));
     filters.style.display = '';
     $('#work').scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' });
   }
@@ -452,8 +451,10 @@ function renderProjects() {
     if (e.target.closest('.dom-ref')) return;      // reference links open normally
     const b = e.target.closest('.domain'); if (!b) return;
     openDomain = b.dataset.d;
-    $$('.domain', filters).forEach(x =>
-      x.setAttribute('aria-expanded', String(x === b)));
+    $$('.domain', filters).forEach(x => {
+      const go = x.querySelector('.dom-go');
+      if (go) go.setAttribute('aria-expanded', String(x === b));
+    });
     paintPanel();
     requestAnimationFrame(() =>
       grid.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' }));
@@ -764,6 +765,12 @@ function renderTestimonials() {
 /* ════════════════════════════════════════════════════ CONTACT */
 function renderContact() {
   if (!$('#contactForm')) return;
+  /* Renderers run again after every locale swap. Binding the listeners a
+     second time would make each submit fire twice — and with a form that
+     resets itself, the second pass would re-validate empty fields and paint
+     errors over a form that just succeeded. Bind once. */
+  if ($('#contactForm').dataset.bound) return;
+  $('#contactForm').dataset.bound = '1';
   const slots = ['Mon 10:00', 'Mon 15:00', 'Tue 11:00', 'Wed 09:30', 'Wed 16:00', 'Thu 14:00'];
   $('#slots').innerHTML = slots.map((s, i) => {
     const [d, t] = s.split(' ');
@@ -788,21 +795,41 @@ function renderContact() {
     if (msg.value.trim().length < 12) { setBad(msg, true); ok = false; } else setBad(msg, false);
     if (!ok) { form.querySelector('.field.bad .input, .field.bad .textarea')?.focus(); return; }
 
+    /* This is a static site: there is no server to accept the form. Open the
+       visitor's mail app with the message prefilled, so the enquiry really
+       reaches the inbox instead of vanishing into a fake success state. */
+    const to = (DATA.identity && DATA.identity.email) || 'hello@salarhavizari.com';
+    const company = $('#fCompany'), budget = $('#fBudget'), type = $('#fType');
+    const subject = `${T('form.subject')} — ${name.value.trim()}`;
+    const body = [
+      `${T('form.name')}: ${name.value.trim()}`,
+      `${T('form.email')}: ${email.value.trim()}`,
+      company && company.value.trim() ? `${T('form.company')}: ${company.value.trim()}` : '',
+      budget && budget.value ? `${T('form.budget')}: ${budget.value}` : '',
+      type && type.value ? `${T('form.type')}: ${type.value}` : '',
+      '',
+      msg.value.trim(),
+    ].filter(Boolean).join('\n');
+    const href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
     const btn = $('#submitBtn');
     const orig = btn.innerHTML;
     btn.disabled = true;
-    btn.innerHTML = '<span class="typing" style="padding:0"><i></i><i></i><i></i></span> ' + esc(T('sending'));
-    setTimeout(() => {
-      btn.innerHTML = `${ico('check', 2.5)} ${esc(T('sent'))}`;
-      toast(`${T('toast.sent')} ${esc(name.value.trim().split(' ')[0])} ${T('toast.sent2')}`);
-      form.reset();
-      setTimeout(() => { btn.disabled = false; btn.innerHTML = orig; }, 2600);
-    }, 1250);
+    btn.innerHTML = `${ico('check', 2.5)} ${esc(T('sent'))}`;
+    toast(T('toast.mail'));
+    window.location.href = href;
+    form.reset();
+    setTimeout(() => { btn.disabled = false; btn.innerHTML = orig; }, 2600);
   });
 
   $('#newsForm').addEventListener('submit', e => {
     e.preventDefault();
+    const input = e.target.querySelector('input[type="email"]');
+    const addr = input ? input.value.trim() : '';
+    const to = (DATA.identity && DATA.identity.email) || 'hello@salarhavizari.com';
+    const href = `mailto:${to}?subject=${encodeURIComponent(T('news.subject'))}&body=${encodeURIComponent(T('news.body') + '\n' + addr)}`;
     toast(T('toast.sub'));
+    window.location.href = href;
     e.target.reset();
   });
 }

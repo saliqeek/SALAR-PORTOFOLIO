@@ -20,7 +20,7 @@
   --ink: #eef1f8;
   --ink-2: #b7bfd2;
   --ink-3: #7d879e;
-  --ink-4: #545d72;
+  --ink-4: #77819a;
 
   /* — brand spectrum */
   --blue: #4c8dff;
@@ -87,7 +87,7 @@ html[data-theme='light'] {
   --ink: #080a12;
   --ink-2: #39405a;
   --ink-3: #626b85;
-  --ink-4: #8b93a8;
+  --ink-4: #666f84;
   --blue: #2563eb;
   --violet: #7c3aed;
   --cyan: #0891b2;
@@ -210,7 +210,7 @@ ul, ol { list-style: none; }
 .sec-num {
   position: absolute; top: clamp(40px, 5vw, 72px); right: var(--gutter);
   font-family: var(--mono); font-size: .7rem; letter-spacing: .3em;
-  color: var(--ink-4); opacity: .55;
+  color: var(--ink-4);
 }
 
 /* Back link in the header of secondary pages. Unlike .nav-links it must
@@ -768,7 +768,7 @@ body[data-ready] .hero h1 .line > span.mask-in {
   font-family: var(--mono); font-size: .78rem; font-weight: 700; letter-spacing: 0;
   transform: translateZ(28px);
 }
-.skill-card h4 { margin-top: 16px; transform: translateZ(18px); font-size: 1rem; }
+.skill-card h3 { margin-top: 16px; transform: translateZ(18px); font-size: 1rem; font-weight: 650; letter-spacing: -.015em; }
 .skill-card .lvl { font-family: var(--mono); font-size: .66rem; color: var(--ink-4); transform: translateZ(14px); }
 .skill-card .bar { height: 2px; background: var(--surface-3); border-radius: 2px; margin-top: 14px; overflow: hidden; }
 .skill-card .bar i { display: block; height: 100%; width: 0; background: var(--grad-brand); transition: width 1.3s var(--ease); }
@@ -992,13 +992,14 @@ html[data-theme='light'] .proj-media::after {
   -webkit-mask-composite: xor; mask-composite: exclude;
   opacity: 0; transition: opacity .45s var(--ease); pointer-events: none;
 }
-.domain:hover, .domain:focus-visible {
+.domain:hover, .domain:focus-within {
   border-color: transparent;
   box-shadow: 0 40px 90px -30px color-mix(in srgb, var(--acc) 55%, transparent),
               0 0 0 1px color-mix(in srgb, var(--acc) 25%, transparent);
 }
-.domain:hover::after, .domain:focus-visible::after { opacity: 1; }
-.domain:hover::before { opacity: .9; }
+.domain:hover::after, .domain:focus-within::after { opacity: 1; }
+.domain:hover::before, .domain:focus-within::before { opacity: .9; }
+.domain:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
 
 /* depth layers — parallax driven by --px / --py from the pointer */
 .dom-layer { position: relative; transform-style: preserve-3d; }
@@ -1032,8 +1033,8 @@ html[data-theme='light'] .proj-media::after {
   letter-spacing: .12em; }
 .dom-count b { color: var(--acc); font-size: 1.5rem; font-weight: 700;
   margin-inline-end: 6px; letter-spacing: 0; }
-.dom-go { display: flex; align-items: center; gap: 9px; font-size: .84rem;
-  font-weight: 500; color: var(--acc); }
+.dom-go { display: inline-flex; align-items: center; gap: 9px; font-size: .84rem;
+  font-weight: 500; color: var(--acc); padding: 4px 0; border-radius: 6px; }
 .dom-go svg { width: 15px; height: 15px; transition: transform .4s var(--ease); }
 .domain:hover .dom-go svg { transform: translateX(5px); }
 html[dir='rtl'] .domain:hover .dom-go svg { transform: translateX(-5px) scaleX(-1); }
@@ -1593,7 +1594,7 @@ html[dir='rtl'] .tbl th, html[dir='rtl'] .tbl td { text-align: right; }
   background: var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent;
 }
 .foot-grid { display: grid; grid-template-columns: 1.6fr repeat(3, 1fr); gap: var(--s6); padding-block: clamp(40px, 5vw, 64px); }
-.foot-col h5 { font-family: var(--mono); font-size: .58rem; letter-spacing: .2em; text-transform: uppercase;
+.foot-col h3 { font-family: var(--mono); font-size: .58rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase;
   color: var(--ink-4); margin-bottom: 16px; }
 .foot-col a { display: block; font-size: .865rem; color: var(--ink-3); padding: 5px 0; transition: color var(--d-fast); }
 .foot-col a:hover { color: var(--ink); }

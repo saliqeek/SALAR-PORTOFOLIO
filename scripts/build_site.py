@@ -120,6 +120,7 @@ EN_HTML = {
     "جستجوی پروژه‌ها": "Search projects",
     "۰۷ / متن‌باز": "07 / OPEN SOURCE",
     "نمودار مشارکت": "Contribution graph",
+    "خط زمانی مسیر حرفه‌ای": "Career timeline",
     "نقشهٔ حرارتی مشارکت‌های گیت‌هاب در یک سال گذشته":
         "GitHub contribution heatmap for the last year",
     "کمتر": "Less",
@@ -291,8 +292,8 @@ EN_BLOCKS = [
              sales process — just a conversation about whether this is a good fit.</p>"""),
     ("""<p class="small" style="margin-bottom:12px">۳۰ دقیقه، بدون تعهد. زمانی را که مناسبتان است انتخاب کنید.</p>""",
      """<p class="small" style="margin-bottom:12px">30 minutes, no obligation. Pick a slot that suits you.</p>"""),
-    ("""<span>دارای محدودیت نرخ، محافظت CSRF و اعتبارسنجی سمت سرور. اطلاعات شما هرگز به اشتراک گذاشته یا فروخته نمی‌شود.</span>""",
-     """<span>Rate limited, CSRF protected and validated server-side. Your details are never shared or sold.</span>"""),
+    ("""<span>پیام شما در برنامهٔ ایمیل باز می‌شود و مستقیم به صندوق ورودی من می‌رسد. اطلاعات شما هرگز به اشتراک گذاشته یا فروخته نمی‌شود.</span>""",
+     """<span>Your message opens in your email app and goes straight to my inbox. Your details are never shared or sold.</span>"""),
     ("""<div class="huge" style="margin-bottom:var(--s5)">گفتگو کنیم.</div>""",
      """<div class="huge" style="margin-bottom:var(--s5)">Let's talk.</div>"""),
     ("""          مهندس سیستم‌های نهفته و توسعه‌دهندهٔ فول‌استک.

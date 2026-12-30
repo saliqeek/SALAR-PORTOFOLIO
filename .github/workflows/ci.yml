@@ -16,8 +16,15 @@ jobs:
       - name: Build Cloudflare output
         run: node scripts/build_cloudflare.mjs
 
+      # Install jsdom in its own throwaway folder and copy it in. Running
+      # `npm install` inside the repo resolves package.json's whole Next.js
+      # tree, which fails on a peer conflict unrelated to the static site.
       - name: Install test dependency (jsdom)
-        run: npm install jsdom --no-save --no-package-lock --ignore-scripts
+        run: |
+          mkdir -p "$RUNNER_TEMP/jsd" && cd "$RUNNER_TEMP/jsd"
+          npm init -y >/dev/null
+          npm install jsdom --no-audit --no-fund --ignore-scripts
+          cp -r node_modules "$GITHUB_WORKSPACE/node_modules"
 
       - name: Verify Persian page
         run: node scripts/test_site.mjs

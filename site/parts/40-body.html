@@ -194,7 +194,7 @@
 
     <div class="journey" data-reveal>
       <h3 class="h3" style="margin-bottom:var(--s4)">مسیری که تا اینجا آمده‌ام</h3>
-      <div class="journey-rail" id="journeyRail"></div>
+      <div class="journey-rail" id="journeyRail" role="region" aria-label="خط زمانی مسیر حرفه‌ای" tabindex="0"></div>
     </div>
   </div>
 </section>
@@ -309,7 +309,7 @@
           </h3>
           <a href="https://github.com/salarhavizari" target="_blank" rel="noopener noreferrer" class="tag tag--blue">@salarhavizari</a>
         </div>
-        <div class="heat" id="heat" role="img" aria-label="نقشهٔ حرارتی مشارکت‌های گیت‌هاب در یک سال گذشته"></div>
+        <div class="heat" id="heat" role="img" tabindex="0" aria-label="نقشهٔ حرارتی مشارکت‌های گیت‌هاب در یک سال گذشته"></div>
         <div class="heat-legend">
           <span>کمتر</span>
           <i style="background:var(--surface-3)"></i><i data-l="1"></i><i data-l="2"></i><i data-l="3"></i><i data-l="4"></i>
@@ -505,7 +505,7 @@
           </button>
           <div class="form-note">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg>
-            <span>دارای محدودیت نرخ، محافظت CSRF و اعتبارسنجی سمت سرور. اطلاعات شما هرگز به اشتراک گذاشته یا فروخته نمی‌شود.</span>
+            <span>پیام شما در برنامهٔ ایمیل باز می‌شود و مستقیم به صندوق ورودی من می‌رسد. اطلاعات شما هرگز به اشتراک گذاشته یا فروخته نمی‌شود.</span>
           </div>
         </form>
       </div>
@@ -541,7 +541,7 @@
           مهندس سیستم‌های نهفته و توسعه‌دهندهٔ فول‌استک.
           از طراحی برد و فرم‌ویر تا خط لولهٔ داده و رابط کاربری.
         </p>
-        <h5 style="margin-top:26px">خبرنامه</h5>
+        <h3 style="margin-top:26px">خبرنامه</h3>
         <p class="small" style="margin-top:-8px">نوشته‌هایی گاه‌به‌گاه دربارهٔ مهندسی. بدون هرزنامه.</p>
         <form class="newsletter" id="newsForm">
           <input type="email" placeholder="your@email.com" aria-label="ایمیل برای خبرنامه" required>
@@ -549,17 +549,17 @@
         </form>
       </div>
       <div class="foot-col">
-        <h5>کاوش</h5>
+        <h3>کاوش</h3>
         <a href="#about">درباره</a><a href="#skills">مهارت‌ها</a><a href="#experience">تجربه</a>
         <a href="#work">نمونه‌کارها</a><a href="#github">متن‌باز</a>
       </div>
       <div class="foot-col">
-        <h5>منابع</h5>
+        <h3>منابع</h3>
         <a href="#blog">نوشته‌ها</a><a href="#services">خدمات</a><a href="#voices">نظرات</a>
         <a href="#" id="footResume">رزومه (PDF)</a><a href="admin/">پنل مدیریت</a>
       </div>
       <div class="foot-col">
-        <h5>ارتباط</h5>
+        <h3>ارتباط</h3>
         <a href="https://github.com/salarhavizari" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a href="https://linkedin.com/in/salarhavizari" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a href="https://twitter.com/salarhavizari" target="_blank" rel="noopener noreferrer">X / Twitter</a>
@@ -571,7 +571,7 @@
       <span>© <span id="year"></span> سالار حویزری. طراحی و ساخته‌شده از صفر.</span>
       <span class="lh">
         <span class="pulse-dot"></span> همهٔ سیستم‌ها عملیاتی
-        <span style="margin-inline-start:14px;opacity:.6">در هر جای سایت <kbd>⌘K</kbd> را بزنید</span>
+        <span style="margin-inline-start:14px">در هر جای سایت <kbd>⌘K</kbd> را بزنید</span>
       </span>
     </div>
   </div>
