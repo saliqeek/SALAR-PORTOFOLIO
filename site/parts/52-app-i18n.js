@@ -21,50 +21,76 @@ const VOID_EL = document.createElement('div');
 const $w = (sel, root) => $(sel, root) || VOID_EL;
 
 const EN_UI = {
-  'nav.about':'About','nav.skills':'Skills','nav.hybrid':'Hybrid Core','nav.experience':'Experience','nav.leadership':'Leadership','nav.work':'Work',
-  'nav.opensource':'Open Source','nav.writing':'Writing','nav.services':'Services','nav.contact':'Contact',
-  'nav.search':'Search','nav.cta':"Let's talk",'nav.theme':'Toggle colour theme','nav.menu':'Open menu',
+  'nav.about':'About','nav.skills':'Skills','nav.hybrid':'Product core','nav.experience':'Experience','nav.leadership':'Leadership','nav.work':'Work',
+  'nav.opensource':'Open Source','nav.writing':'Writing','nav.services':'Services & pricing','nav.contact':'Contact',
+  'nav.more':'More','nav.search':'Search','nav.cta':"Let's talk",'nav.theme':'Toggle colour theme','nav.menu':'Open menu',
   'hero.role':'I am a',
-  'hero.lede':'I design the board, write the firmware, commission it on the line, and build the dashboard a plant manager makes the morning call from. One person, the whole chain — because systems rarely fail inside the modules. They fail in the seams between them.',
+  'hero.lede':'From problem discovery and solution design to architecture, programming and launch — I build websites, Android and iOS applications and complete software products. On larger projects I bring in specialists and lead the technical direction.',
   'hero.work':'View My Work','hero.resume':'Download Résumé','hero.contact':'Contact Me',
-  'hero.l1':'From silicon','hero.l2':'to','hero.l3':'screen.','hero.scroll':'Scroll',
-  'hero.chip1':'Lighthouse','hero.chip2':'Open source','hero.chip3':'Production',
-  'hero.chip1v':'100 / 100','hero.chip2v':'6.1k stars','hero.chip3v':'99.99% uptime',
-  'hero.loc':'Istanbul, Türkiye · GMT+3',
-  'sec.about':'About','sec.skills':'Capabilities','sec.hybrid':'Hybrid core','sec.experience':'Experience','sec.leadership':'Technical leadership','sec.work':'Selected work',
-  'sec.opensource':'Open source','sec.writing':'Writing','sec.services':'Services',
+  'hero.services':'Services & pricing',
+  'hero.l1':'From idea','hero.l2':'to website, app','hero.l3':'and digital product.','hero.scroll':'Scroll',
+  'hero.chip1':'Websites & web apps','hero.chip2':'Mobile applications','hero.chip3':'Idea to launch',
+  'hero.chip1v':'Web','hero.chip2v':'Android · iOS','hero.chip3v':'End-to-end',
+  'hero.loc':'Remote · International',
+  'sec.about':'About','sec.skills':'Capabilities','sec.hybrid':'Product core','sec.experience':'Experience','sec.leadership':'Technical leadership','sec.work':'Selected work',
+  'sec.opensource':'Open source','sec.writing':'Writing','sec.services':'Services & pricing',
   'sec.testimonials':'Testimonials','sec.admin':'Admin','sec.contact':'Contact',
-  'about.h':'One stack, <span class="serif-accent brand-text">no handoff</span>.',
-  'about.p':'Most projects break where hardware is handed over to software. I build both sides, so that handover point never has to exist.',
+  'about.h':'One person, <span class="serif-accent brand-text">from idea to launch</span>.',
+  'about.p':'I start with the problem and carry the project through design, architecture, programming and launch — websites, mobile applications and business software that people actually use.',
+  'about.journeyEyebrow':'Career path',
   'about.journey':'The journey so far',
+  'about.journeyP':'From age eight to today — each stage added a layer to the work: electronics, software, product, automation and artificial intelligence.',
   'skills.h':'A deliberate technology <span class="serif-accent brand-text">ecosystem</span>.',
-  'skills.p':'Not a list of everything I have touched — the tools I reach for, why I reach for them, and how long I have been sharpening each one.',
-  'hyb.h':'The data path: <span class="serif-accent brand-text">sensor to browser</span>.',
-  'hyb.p':'Most teams know one end of this chain. I build both — and most problems happen exactly where the two meet.',
-  'pal.hybD':'Industrial edge to cloud',
-  'pal.leadD':'Architecture, delivery, docs and quality',
+  'skills.p':'Not a list of everything I have touched — the tools I rely on and the areas where I work in depth. Additional languages and tools follow below, inside this same section.',
+  'skill.yrs':'{n}y',
+  'proj.cat.Websites & Web Applications':'Websites & Web Applications','proj.cat.Android Applications':'Android Applications',
+  'tool.eyebrow':'Skills', 'tool.h':'Additional languages & tools',
+  'tool.note':'Used occasionally or at working level — the main stack is in the cards above.',
+  'tool.count':'items',
+  'hyb.h':'A complete digital product: <span class="serif-accent brand-text">many layers, one system</span>.',
+  'hyb.p':'Websites, mobile apps, desktop software, APIs and admin panels together make one product. I design every layer together so the services, the data and the user experience stay consistent.',
+  'pal.hybD':'Web, mobile, backend and AI',
+  'pal.leadD':'Architecture, team leadership, delivery, documentation and quality',
   'ld.h':'Decisions that are <span class="serif-accent brand-text">expensive to reverse</span>.',
-  'ld.p':'The hard part of multi-disciplinary projects is not the code — it is keeping decisions, documentation and quality aligned while firmware, web and models all move at once.',
-  'xp.h':'Eight years, <span class="serif-accent brand-text">four roles</span>.',
-  'work.h':'Projects, with <span class="serif-accent brand-text">numbers attached</span>.',
-  'work.p':'Fifty projects across five domains — from kiln controllers to headless storefronts. Open any card for the problem, the decisions and the outcome.',
+  'ld.p':'The hard part of a large project is not the code — it is choosing the right specialists and keeping decisions, documentation and quality aligned while web, mobile and backend move at once.',
+  'xp.h':'From age eight, <span class="serif-accent brand-text">to complete products</span>.',
+  'work.h':'Selected <span class="serif-accent brand-text">work</span>.',
+  'work.p':'A list of real, public work: websites, applications and robotics — with real names, images and links. Confidential projects are mentioned without details.',
+  'work.conf':'Also: several NFT projects, financial and cryptocurrency trading software, and factory automation systems — not published publicly because of client confidentiality.',
+  'work.confCta':'See services & pricing',
+  'work.ph':'Reserved project slot — name, image and link are added when confirmed',
+  'work.phBadge':'Details coming soon',
+  'work.view':'View project',
   'work.search':'Search projects, tech, results…','work.all':'All','work.coverAlt':'project diagram','work.projects':'projects','work.explore':'Explore',
-  'work.back':'Back to domains','work.results':'Search results','work.caseCursor':'Case study',
+  'work.back':'Back to domains','work.results':'Search results','work.caseCursor':'View project',
   'work.domainsAria':'Project domains',
   'work.none1':'No projects match that search.',
-  'work.none2':'Try “AI”, “Next.js”, “open source” or clear the filter.',
+  'work.none2':'Try “website”, “Android” or “dashboard”, or clear the search.',
   'gh.h':'Public <span class="serif-accent brand-text">code</span>.',
-  'gh.p':'Live from the GitHub API — contributions, repositories and what I shipped this week.',
+  'gh.p':'Selected public repositories on GitHub. This is one part of my work — many commercial projects are private.',
   'gh.graph':'Contribution graph','gh.langs':'Language breakdown','gh.activity':'Latest activity',
-  'gh.pinned':'Pinned repositories','gh.sorted':'Sorted by stars','gh.less':'Less','gh.more':'More',
-  'blog.h':'<span class="serif-accent brand-text">Post-mortems</span>.',
-  'blog.p':'Failure analysis, architecture trade-offs, and the estimates I got wrong. With code and numbers.',
+  'gh.pinned':'Public repositories','gh.sorted':'Sorted by stars','gh.less':'Less','gh.more':'More',
+  'gh.livenote':'Data is read live from GitHub when the page opens.',
+  'gh.profile':'View GitHub profile',
+  'gh.liveOn':'Online — live GitHub data','gh.liveOff':'Offline mode — cached list',
+  'gh.statRepos':'Public repositories','gh.statStars':'Stars','gh.statFollowers':'Followers','gh.statUpdated':'Last update',
+  'gh.langsTitle':'Language breakdown (by repository)','gh.stars':'stars','gh.updated':'Updated',
+  'gh.publicRepo':'Public repository','gh.profileH':'GitHub profile',
+  'blog.h':'<span class="serif-accent brand-text">Notes</span> on building software.',
+  'blog.p':'Practical notes on software engineering, mobile apps, AI and business software. Click any card to read the full text.',
+  'blog.read':'Read note',
   'blog.min':'min',
-  'svc.h':'Engagement <span class="serif-accent brand-text">models</span>.',
-  'svc.p':'Scope and price stated up front. If the work is outside my domain, you hear it in the first call.',
-  'svc.enquire':'Enquire','svc.flag':'MOST REQUESTED',
-  'tst.h':'References from <span class="serif-accent brand-text">past engagements</span>.',
+  'svc.h':'What I can <span class="serif-accent brand-text">build for you</span>.',
+  'svc.p':'From a single website to a complete software product. Each service card shows its indicative cost band, and the final number is agreed after the scope is reviewed, before work starts.',
+  'svc.price':'Indicative cost band','svc.priceNote':'The final number is agreed after the scope is reviewed.',
+  'svc.ctaP':'To start, pick the service you need or describe the problem in the contact form; the first call sets the exact scope and cost.',
+  'svc.enquire':'Discuss this service','svc.flag':'Main focus',
+  'svc.idea':'Have an idea or a challenge? Let’s build it.',
+  'svc.ideap':'Describe it in your own words — you do not need to know which technology it needs.',
+  'svc.talk':'Let’s talk',
+  'tst.h':'<span class="serif-accent brand-text">References</span> and recommendations.',
   'tst.prev':'Previous testimonial','tst.next':'Next testimonial',
+  'tst.empty':'References from past clients and colleagues will be published here with their permission. You can ask for references in the first conversation.',
   'adm.h':'The engine <span class="serif-accent brand-text">room</span>.',
   'adm.p':'Everything on this site is content-managed. Here is the dashboard behind it — role-based auth, live analytics, full CRUD. Sign in to explore the demo.',
   'adm.locked':'Protected area',
@@ -73,12 +99,12 @@ const EN_UI = {
   'adm.dash':'Dashboard','adm.projects':'Projects','adm.blog':'Blog','adm.exp':'Experience',
   'adm.msgs':'Messages','adm.settings':'Settings','adm.role':'Role: OWNER',
   'ct.h':"Send the <span class=\"serif-accent brand-text\">problem statement</span>.",
-  'ct.p':'Describe the technical problem, the constraints and the timeline. Reply within one business day.',
-  'ct.avail':'Currently available',
-  'ct.availp':'Two slots open for Q4 2026. First call is 30 minutes, free, technical: we establish whether the problem is tractable and whether I am the right person for it.',
-  'ct.email':'Email','ct.loc':'Location','ct.locv':'Istanbul, Türkiye · Remote worldwide',
-  'ct.resp':'Response time','ct.respv':'Within 24 hours · GMT+3',
-  'ct.book':'Book a discovery call','ct.bookp':'30 minutes, no obligation. Pick a slot that suits you.',
+  'ct.p':'Describe the problem or idea, the limits and the timing. I read every message.',
+  'ct.avail':'Start a project',
+  'ct.availp':'Send your idea or problem statement. A first call is a short conversation about whether this is a good fit.',
+  'ct.email':'Email','ct.loc':'Location','ct.locv':'Remote · International',
+  'ct.resp':'Response time','ct.respv':'Depends on the project',
+  'ct.book':'Arrange a first call','ct.bookp':'Write in the form or by email, and we will agree on a time that suits both sides.',
   'ct.elsewhere':'Elsewhere',
   'ct.name':'Name','ct.emaillbl':'Email','ct.company':'Company','ct.budget':'Budget range',
   'ct.need':'What do you need?','ct.details':'Project details','ct.optional':'Optional',
@@ -87,29 +113,30 @@ const EN_UI = {
   'ct.send':'Send message',
   'ct.errName':'Please tell me your name.','ct.errEmail':'Please enter a valid email address.',
   'ct.errMsg':'A few sentences would really help.',
-  'ct.note':'Rate limited, CSRF protected and validated server-side. Your details are never shared or sold.',
+  'ct.note':'This form opens your email app with the message ready to send. Your details are not stored on this site.',
   'ct.b0':'Not sure yet','ct.b1':'€5k – €15k','ct.b2':'€15k – €50k','ct.b3':'€50k – €150k','ct.b4':'€150k+',
-  'ct.t0':'Product development','ct.t1':'Software architecture','ct.t2':'AI / LLM engineering',
-  'ct.t3':'Performance audit','ct.t4':'Consulting / advisory','ct.t5':'Something else',
-  'foot.avail':'Available Q4 2026','foot.huge':"Let's start.",'foot.start':'Start a project',
-  'foot.about':'Embedded systems engineer and full-stack developer. From board design and firmware through to the data pipeline and the interface.',
-  'foot.news':'Newsletter','foot.newsp':'Technical notes, a few times a year. No spam, one-click unsubscribe.','foot.join':'Join',
+  'ct.t0':'Website or web application','ct.t1':'Mobile application','ct.t2':'Business / management software',
+  'ct.t3':'AI or automation','ct.t4':'Desktop software','ct.t5':'Something else',
+  'foot.avail':'Have an idea or a problem?','foot.huge':"Let's start.",'foot.start':'Start a project',
+  'foot.about':'Technology entrepreneur and digital product builder. I turn ideas and real problems into websites, mobile applications and complete digital products.',
+  'foot.news':'Newsletter','foot.newsp':'Occasional technical notes. Subscribe by email; no spam.','foot.join':'Join',
   'foot.explore':'Explore','foot.res':'Resources','foot.connect':'Connect',
   'foot.resume':'Résumé (PDF)','foot.admin':'Admin panel',
   'foot.rights':'No UI framework, no template.','foot.ops':'All systems operational','foot.press':'Press',
-  'ai.fab':'Ask AI','ai.title':'Portfolio Assistant','ai.st':"Trained on Salar's work",
+  'ai.fab':'Ask AI','ai.title':'Portfolio Assistant','ai.st':'Answers from this site',
   'ai.ph':'Ask about experience, projects, stack…',
-  'ai.greet':"Hello — I'm Salar's portfolio assistant.<br><br>Ask me anything about his experience, projects or availability. I have read every case study on this site.",
+  'ai.greet':"Hello — I'm the assistant for this site.<br><br>My answers come from a short, fixed list on this page, and everything runs in your browser. Ask about technologies, projects, experience or how to get in touch.",
   'ai.s1':'Tell me about this developer','ai.s2':'What technologies does he use?',
-  'ai.s3':'Show me his best projects','ai.s4':'Is he available for hire?','ai.close':'Close assistant',
+  'ai.s3':'Show me his work','ai.s4':'Can I start a project with him?','ai.close':'Close assistant',
   'cmdk.ph':'Search sections, projects, actions…',
   'cmdk.nav':'Navigate','cmdk.act':'Actions','cmdk.cs':'Case Studies','cmdk.wr':'Writing',
   'cmdk.move':'navigate','cmdk.select':'select','cmdk.close':'close','cmdk.none':'No results for',
   'pal.home':'Home','pal.homeD':'Return to the top',
   'pal.aboutD':'Story, journey and philosophy','pal.skillsD':'Technology ecosystem',
-  'pal.expD':'Professional timeline','pal.workD':'Selected projects and case studies',
-  'pal.ghD':'Live open source activity','pal.blogD':'Engineering essays',
-  'pal.svcD':'How we can work together','pal.tstD':'What clients say',
+  'pal.expD':'Professional timeline',  'pal.workD':'Websites and Android applications',
+  'pal.ghD':'Public repositories on GitHub',
+  'pal.blogD':'Engineering notes',
+  'pal.svcD':'Services, cost bands and frequently asked questions','pal.tstD':'References and recommendations',
   'pal.ctD':'Start a conversation',
   'pal.theme':'Toggle theme','pal.themeD':'Switch between dark and light',
   'pal.lang':'تغییر به فارسی','pal.langD':'Switch language to Persian · RTL',
@@ -119,14 +146,14 @@ const EN_UI = {
   'pal.admin':'Open admin panel','pal.adminD':'CMS dashboard demo',
   'skip':'Skip to main content',
   'toast.copied':'Email copied to clipboard','toast.slot':'Slot held','toast.slot2':". Confirm via the form and I'll send a calendar invite.",
-  'toast.sent':'Thanks','toast.sent2':"— I'll reply within one business day.",
+  'toast.sent':'Thanks','toast.sent2':'— your message is ready to send.',
   'toast.sub':'Opening your email app to subscribe…',
   'toast.mail':'Opening your email app with your message — press send there.',
   'toast.admin':'Signed in as demo admin — role: OWNER','toast.out':'Signed out',
   'toast.resume':'Opening print-optimised résumé — choose “Save as PDF”.',
-  'toast.blog':'Full article pages are generated from MDX in the Next.js build.',
+  'toast.blog':'Note opened.',
   'toast.lang':'Language switched to English · LTR layout restored',
-  'toast.egg':'🎮 Konami unlocked — hire mode engaged. Salar is definitely available.',
+  'toast.egg':'🎮 Konami unlocked — hire mode engaged.',
   'toast.logo':'Built from scratch: 0 UI libraries · 1 designer · 1 engineer · ∞ espresso',
   'sent':'Email ready','sending':'Preparing…',
   'form.subject':'Project enquiry','form.name':'Name','form.email':'Email','form.company':'Company','form.budget':'Budget','form.type':'Project type',
@@ -189,24 +216,15 @@ function applyLocale(loc, { announce = true } = {}) {
 
   // wordmark follows the locale; the /SH monogram stays latin
   $$('.logo-txt').forEach(el => {
-    el.innerHTML = (loc === 'fa' ? 'سالار حویزری' : 'Salar&nbsp;Havizari') +
+    el.innerHTML = (loc === 'fa' ? 'سالار حاویزری' : 'Salar&nbsp;Havizari') +
       (el.closest('.nav') ? '<i> / SH</i>' : '');
   });
   document.title = loc === 'fa'
-    ? 'سالار حویزری — توسعه‌دهندهٔ فول‌استک و معمار نرم‌افزار'
-    : 'Salar Havizari — Full Stack Developer & Software Architect';
+    ? 'سالار حاویزری — کارآفرین فناوری و سازندهٔ محصولات دیجیتال'
+    : 'Salar Havizari — Technology Entrepreneur & Digital Product Builder';
 
-  const navItems = [
-    ['nav.about', '#about'], ['nav.skills', '#skills'], ['nav.experience', '#experience'],
-    ['nav.work', '#work'], ['nav.opensource', '#github'], ['nav.writing', '#blog'],
-    ['nav.services', '#services'], ['nav.contact', '#contact'],
-  ];
-  $w('#navLinks').innerHTML = navItems.map(([k, h]) =>
-    `<a class="nav-link" href="${h}">${T(k)}</a>`).join('');
-  $w('#drawer').innerHTML = navItems.map(([k, h], i) =>
-    `<a href="${h}"><span>${T(k)}</span><i>0${i + 1}</i></a>`).join('') +
-    `<div style="display:flex;gap:10px;margin-top:28px">
-       <a href="#contact" class="btn btn--glow" style="flex:1">${T('nav.cta')}</a></div>`;
+  /* Shared with 51-app-b.js: primary links plus one "More" dropdown. */
+  if (window.__renderSiteNav) window.__renderSiteNav(T);
 
   $w('#cmdBtn').querySelector('span').textContent = T('nav.search');
   $w('#navCta').textContent = T('nav.cta');
@@ -230,6 +248,7 @@ function applyLocale(loc, { announce = true } = {}) {
   if (acts[0]) acts[0].childNodes[0].textContent = T('hero.work') + ' ';
   if (acts[1]) acts[1].lastChild.textContent = ' ' + T('hero.resume');
   if (acts[2]) acts[2].lastChild.textContent = ' ' + T('hero.contact');
+  if (acts[3]) acts[3].childNodes[0].textContent = T('hero.services') + ' ';
   $w('.scroll-cue span').textContent = T('hero.scroll');
   const chips = $$('.float-chip');
   [['hero.chip1v','hero.chip1'],['hero.chip2v','hero.chip2'],['hero.chip3v','hero.chip3']]
@@ -268,25 +287,43 @@ function applyLocale(loc, { announce = true } = {}) {
     '#services': 'sec.services', '#voices': 'sec.testimonials', '#admin': 'sec.admin',
     '#contact': 'sec.contact',
   };
-  Object.entries(secNums).forEach(([sel, key], i) => {
+  let secNo = 0;
+  Object.entries(secNums).forEach(([sel, key]) => {
     const n = $(sel)?.querySelector('.sec-num');
-    if (n) n.textContent = `${String(i + 1).padStart(2, '0')} / ${T(key).toUpperCase()}`;
+    if (!n) return;
+    // Number the sections that exist, in document order. Counting the full
+    // map included #admin (absent from the main page) and shifted every
+    // later section up by one. fa keeps its Persian digits and the short
+    // labels baked into the Persian page, instead of the longer UI keys.
+    secNo += 1;
+    const no = String(secNo).padStart(2, '0');
+    const faNo = no.replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+    const FA_LABELS = {
+      '#about': 'درباره', '#skills': 'مهارت‌ها', '#hybrid': 'هستهٔ محصول',
+      '#experience': 'تجربه', '#leadership': 'رهبری', '#work': 'نمونه‌کارها',
+      '#github': 'متن‌باز', '#blog': 'نوشته‌ها', '#services': 'خدمات',
+      '#voices': 'نظرات', '#admin': 'مدیریت', '#contact': 'تماس',
+    };
+    const EN_LABELS = {
+      '#about': 'ABOUT', '#skills': 'SKILLS', '#hybrid': 'PRODUCT CORE',
+      '#experience': 'EXPERIENCE', '#leadership': 'LEADERSHIP', '#work': 'WORK',
+      '#github': 'OPEN SOURCE', '#blog': 'WRITING', '#services': 'SERVICES',
+      '#voices': 'VOICES', '#admin': 'CMS', '#contact': 'CONTACT',
+    };
+    n.textContent = loc === 'fa'
+      ? `${faNo} / ${FA_LABELS[sel] || T(key)}`
+      : `${no} / ${EN_LABELS[sel] || T(key).toUpperCase()}`;
   });
 
   $w('.journey h3').textContent = T('about.journey');
+  $w('.journey-head .eyebrow b').textContent = T('about.journeyEyebrow');
+  $w('.journey-head .small').textContent = T('about.journeyP');
   $w('#projSearch').placeholder = T('work.search');
   $w('#projSearch').setAttribute('aria-label', T('work.search'));
 
   /* ── github panel chrome */
-  const ghHeads = $$('#github .panel-head h3');
-  if (ghHeads[0]) ghHeads[0].lastChild.textContent = ' ' + T('gh.graph');
-  if (ghHeads[1]) ghHeads[1].textContent = T('gh.langs');
-  if (ghHeads[2]) ghHeads[2].textContent = T('gh.activity');
-  if (ghHeads[3]) ghHeads[3].textContent = T('gh.pinned');
-  const sorted = $w('#github .panel-head .small'); if (sorted) sorted.textContent = T('gh.sorted');
-  const leg = $$('.heat-legend span');
-  if (leg[0]) leg[0].textContent = T('gh.less');
-  if (leg[1]) leg[1].textContent = T('gh.more');
+  const ghProfileH = $w('#ghProfileH'); if (ghProfileH) ghProfileH.lastChild.textContent = ' ' + T('gh.profileH');
+  const ghReposH = $w('#ghReposH'); if (ghReposH) ghReposH.textContent = T('gh.pinned');
 
   /* ── admin chrome */
   $w('#adminGate h3').textContent = T('adm.locked');

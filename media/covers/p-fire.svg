@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#080a12"/><stop offset="1" stop-color="#05060b"/></linearGradient>
+<radialGradient id="gl" cx="72%" cy="45%" r="55%"><stop offset="0" stop-color="#f97316" stop-opacity=".30"/><stop offset="1" stop-color="#f97316" stop-opacity="0"/></radialGradient>
+<radialGradient id="gl2" cx="10%" cy="95%" r="55%"><stop offset="0" stop-color="#ef4444" stop-opacity=".18"/><stop offset="1" stop-color="#ef4444" stop-opacity="0"/></radialGradient>
+<pattern id="gr" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0v48" fill="none" stroke="#ffffff" stroke-opacity=".05" stroke-width="1"/></pattern>
+<linearGradient id="ln" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f97316"/><stop offset="1" stop-color="#ef4444"/></linearGradient>
+</defs>
+<rect width="1200" height="675" fill="url(#bg)"/>
+<rect width="1200" height="675" fill="url(#gr)"/>
+<rect width="1200" height="675" fill="url(#gl)"/>
+<rect width="1200" height="675" fill="url(#gl2)"/>
+<rect x="64" y="62" width="5" height="22" rx="2.5" fill="url(#ln)"/>
+<text x="82" y="79" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="15" letter-spacing="3" fill="#93a0b8">ROBOTICS · ELECTRONICS + MECHANICS</text>
+<text x="64" y="566" font-family="'Segoe UI', 'Inter', system-ui, sans-serif" font-size="72" font-weight="700" letter-spacing="-2" fill="#f3f6fc">FIREFIGHTER BOT</text>
+<rect x="64" y="596" width="120" height="4" rx="2" fill="url(#ln)"/>
+<g transform="translate(600 350)" fill="none" stroke-width="3"><path d="M0 -130 C70 -60 95 -10 60 50 C40 95 15 115 0 125 C-15 115 -40 95 -60 50 C-95 -10 -70 -60 0 -130 Z" stroke="#f97316"/><path d="M0 -40 C35 0 40 35 20 65 C10 82 5 90 0 96 C-5 90 -10 82 -20 65 C-40 35 -35 0 0 -40 Z" stroke="#ef4444"/><path d="M-150 120 H150" stroke="#ef4444" opacity=".5" stroke-width="2"/></g>
+</svg>

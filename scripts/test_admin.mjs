@@ -39,7 +39,7 @@ const stubCtx = new Proxy({}, { get: () => () => stubCtx });
 const dom = new JSDOM(html, {
   runScripts: 'dangerously',
   pretendToBeVisual: true,
-  url: `https://salarhavizari.com/${LOCALE === 'en' ? 'en/' : ''}admin/`,
+  url: `https://hvprofile.loc.cc/${LOCALE === 'en' ? 'en/' : ''}admin/`,
   virtualConsole: vc,
   // Same browser-API shims as test_site.mjs: jsdom implements none of these
   // and the bundle uses all of them.
@@ -135,7 +135,7 @@ ok('every view renders content', rendered === views.length, `${rendered}/${views
 fire($$('#adminNav button')[1]);
 await new Promise(r => setTimeout(r, 80));
 ok('projects view lists real projects',
-   /Physical-AI Fleet|ناوگان هوش فیزیکی|RISC-V/.test($('#adminMain').textContent));
+   /Personal portfolio website|وب‌سایت شخصی و نمونه‌کار|Tabriz Metro|مترو تبریز/.test($('#adminMain').textContent));
 
 fire($('#adminOut'));
 await new Promise(r => setTimeout(r, 300));

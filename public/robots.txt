@@ -11,4 +11,4 @@ Allow: /
 User-agent: PerplexityBot
 Allow: /
 
-Sitemap: https://salarhavizari.com/sitemap.xml
+Sitemap: https://hvprofile.loc.cc/sitemap.xml

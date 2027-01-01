@@ -15,7 +15,7 @@ import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = os.path.join(ROOT, "site", "parts")
-BASE_URL = "https://salarhavizari.com"
+BASE_URL = "https://hvprofile.loc.cc"
 
 
 def read(name):
@@ -30,6 +30,7 @@ head_tpl = read("30-head.html")
 body_tpl = read("40-body.html")
 app_a = read("50-app-a.js")
 app_b = read("51-app-b.js")
+app_colors = read("55-tool-colors.js")
 app_i18n = read("52-app-i18n.js")
 admin_body_tpl = read("60-admin-body.html")
 admin_head_tpl = read("61-admin-head.html")
@@ -65,9 +66,9 @@ EN_UI_SRC = extract_obj(app_i18n, "EN_UI")
 EN_HTML = {
     "رفتن به محتوای اصلی": "Skip to main content",
     "در حال بارگذاری": "Loading site",
-    "توسعه‌دهندهٔ فول‌استک · معمار نرم‌افزار": "Full Stack Developer · Software Architect",
+    "کارآفرین فناوری · سازندهٔ محصولات دیجیتال": "Technology Entrepreneur · Digital Product Builder",
     "در حال آماده‌سازی": "Initialising",
-    "سالار حویزری — خانه": "Salar Havizari — home",
+    "سالار حاویزری — خانه": "Salar Havizari — home",
     "خانه": "Home",
     "باز کردن پالت دستورها": "Open command palette",
     "جستجو": "Search",
@@ -76,21 +77,23 @@ EN_HTML = {
     "گفتگو کنیم": "Let's talk",
     "باز کردن منو": "Open menu",
     "ناوبری اصلی": "Primary",
-    "پذیرش پروژه‌های منتخب — سه‌ماههٔ چهارم ۲۰۲۶": "Available for select projects — Q4 2026",
-    "از سیلیکون": "From silicon",
-    "تا صفحهٔ": "to",
-    "نمایش.": "screen.",
+    "کارآفرین فناوری و سازندهٔ محصولات دیجیتال": "Technology Entrepreneur & Digital Product Builder",
+    "از ایده تا": "From idea",
+    "وب‌سایت، اپلیکیشن": "to website, app",
+    "و محصول دیجیتال.": "and digital product.",
     "من یک": "I am a",
     "کاوش": "Explore",
     "مشاهدهٔ نمونه‌کارها": "View My Work",
+    "خدمات و قیمت‌ها": "Services & pricing",
     "دانلود": "Download",
     "دانلود رزومه": "Download Résumé",
     "سلام بگویید": "Say hello",
     "تماس با من": "Contact Me",
-    "پرترهٔ سالار حویزری، توسعه‌دهندهٔ فول‌استک و معمار نرم‌افزار":
-        "Portrait of Salar Havizari, full stack developer and software architect",
-    "سالار حویزری": "Salar Havizari",
-    "استانبول، ترکیه · GMT+3": "Istanbul, Türkiye · GMT+3",
+    "پرترهٔ سالار حاویزری، کارآفرین فناوری و سازندهٔ محصولات دیجیتال":
+        "Portrait of Salar Havizari, technology entrepreneur and digital product builder",
+    "پرترهٔ سالار حاویزری": "Portrait of Salar Havizari",
+    "سالار حاویزری": "Salar Havizari",
+    "دورکاری · بین‌المللی": "Remote · International",
     "۱۰۰ / ۱۰۰": "100 / 100",
     "لایت‌هاوس": "Lighthouse",
     "۶٫۱ هزار ستاره": "6.1k stars",
@@ -101,13 +104,17 @@ EN_HTML = {
     "۰۱ / درباره": "01 / ABOUT",
     "درباره": "About",
     "بخش‌های درباره": "About sections",
+    "درباره در یک نگاه": "About at a glance",
+    "مسیر حرفه‌ای": "Career path",
     "مسیری که تا اینجا آمده‌ام": "The journey so far",
     "۰۲ / مهارت‌ها": "02 / SKILLS",
     "توانمندی‌ها": "Capabilities",
     "دسته‌بندی مهارت‌ها": "Skill categories",
     "حوزه‌های تخصصی": "Skill domains",
+    "۰۳ / هستهٔ محصول": "03 / PRODUCT CORE",
     "۰۳ / هستهٔ ترکیبی": "03 / HYBRID CORE",
     "۰۴ / تجربه": "04 / EXPERIENCE",
+    "هستهٔ محصول": "Product core",
     "هستهٔ ترکیبی": "Hybrid Core",
     "رهبری فنی": "Technical leadership",
     "رهبری": "Leadership",
@@ -116,19 +123,12 @@ EN_HTML = {
     "۰۶ / نمونه‌کارها": "06 / WORK",
     "نمونه‌کارهای منتخب": "Selected work",
     "حوزه‌های پروژه": "Project domains",
-    "جستجو در پروژه‌ها، فناوری‌ها، نتایج…": "Search projects, tech, results…",
+    "جستجو در پروژه‌ها و فناوری‌ها…": "Search projects and technologies…",
     "جستجوی پروژه‌ها": "Search projects",
     "۰۷ / متن‌باز": "07 / OPEN SOURCE",
-    "نمودار مشارکت": "Contribution graph",
+    "پروفایل گیت‌هاب": "GitHub profile",
     "خط زمانی مسیر حرفه‌ای": "Career timeline",
-    "نقشهٔ حرارتی مشارکت‌های گیت‌هاب در یک سال گذشته":
-        "GitHub contribution heatmap for the last year",
-    "کمتر": "Less",
-    "بیشتر": "More",
-    "تفکیک زبان‌ها": "Language breakdown",
-    "آخرین فعالیت": "Latest activity",
-    "مخازن برگزیده": "Pinned repositories",
-    "مرتب‌شده بر اساس ستاره": "Sorted by stars",
+    "مخازن عمومی": "Public repositories",
     "۰۸ / نوشته‌ها": "08 / WRITING",
     "نوشته‌ها": "Writing",
     "۰۹ / خدمات": "09 / SERVICES",
@@ -146,16 +146,22 @@ EN_HTML = {
     "نقش: مالک": "Role: OWNER",
     "بخش‌های مدیریت": "Admin sections",
     "خروج": "Sign out",
-    "۱۲ / تماس": "12 / CONTACT",
+    "۱۱ / تماس": "11 / CONTACT",
     "تماس": "Contact",
-    "در حال حاضر در دسترس": "Currently available",
+    "در حال حاضر در دسترس": "Open to work",
     "کپی": "Copy",
     "ایمیل": "Email",
     "موقعیت": "Location",
-    "استانبول، ترکیه · دورکاری در سراسر جهان": "Istanbul, Türkiye · Remote worldwide",
+    "دورکاری در سراسر جهان": "Remote worldwide",
     "زمان پاسخ‌گویی": "Response time",
-    "ظرف ۲۴ ساعت · GMT+3": "Within 24 hours · GMT+3",
+    "زمان پاسخ": "Response time",
+    "بسته به پروژه · GMT+3": "Varies by project · GMT+3",
+    "بسته به پروژه": "Depends on the project",
     "رزرو تماس اولیه": "Book a discovery call",
+    "هماهنگی تماس اولیه": "Arrange a first call",
+    "در دسترس": "Available",
+    "شروع کنیم.": "Let's start.",
+    "data-cursor=\"شروع\"": "data-cursor=\"Start\"",
     "جاهای دیگر": "Elsewhere",
     "نام": "Name",
     "نام و نام خانوادگی": "Ada Lovelace",
@@ -183,9 +189,8 @@ EN_HTML = {
     "این را خالی بگذارید": "Leave this empty",
     "ارسال": "Send",
     "ارسال پیام": "Send message",
-    "در دسترس از سه‌ماههٔ چهارم ۲۰۲۶": "Available Q4 2026",
-    "شروع": "Start",
     "شروع یک پروژه": "Start a project",
+    "ایده یا مسئله‌ای دارید؟": "Have an idea or a problem?",
     "خبرنامه": "Newsletter",
     "ایمیل برای خبرنامه": "Email address for newsletter",
     "عضویت": "Join",
@@ -200,7 +205,7 @@ EN_HTML = {
     "پرسش از هوش مصنوعی": "Ask AI",
     "باز کردن دستیار هوش مصنوعی": "Open AI assistant",
     "دستیار نمونه‌کارها": "Portfolio Assistant",
-    "آموزش‌دیده بر کارهای سالار": "Trained on Salar's work",
+    "پاسخ از محتوای همین سایت": "Answers from this site",
     "بستن دستیار": "Close assistant",
     "دربارهٔ تجربه، پروژه‌ها، فناوری‌ها بپرسید…": "Ask about experience, projects, stack…",
     "پرسش از دستیار": "Ask the assistant",
@@ -212,66 +217,74 @@ EN_HTML = {
     "بستن": "close",
     "سیستم نمونه‌کارها": "Portfolio OS",
     "مطالعهٔ موردی": "Case study",
+    "زبان‌ها و ابزارهای تکمیلی": "Additional languages & tools",
 }
 
 # multi-line prose blocks (kept separate so indentation is preserved verbatim)
 EN_BLOCKS = [
-    ("""          مدار را طراحی می‌کنم، فرم‌ویرش را می‌نویسم، به خط تولید می‌نشانمش
-          و داشبوردی می‌سازم که مدیر کارخانه صبح اول وقت از آن تصمیم بگیرد.
-          یک نفر، تمام زنجیره — چون شکست‌ها در دلِ ماژول‌ها رخ نمی‌دهند،
-          در درزِ میان آن‌ها رخ می‌دهند.""",
-     """          I design the board, write the firmware, commission it on the line,
-          and build the dashboard a plant manager makes the morning call from.
-          One person, the whole chain — because systems rarely fail inside the
-          modules. They fail in the seams between them."""),
-    ("""یک پشته، <span class="serif-accent brand-text">بدون نقطهٔ تحویل</span>.""",
-     """One stack, <span class="serif-accent brand-text">no handoff</span>."""),
-    ("""        بیشتر پروژه‌ها جایی می‌شکنند که سخت‌افزار به نرم‌افزار تحویل داده می‌شود.
-        من هر دو طرف را می‌سازم تا آن نقطهٔ تحویل اصلاً وجود نداشته باشد.""",
-     """        Most projects break where hardware is handed over to software. I build both
-        sides, so that handover point never has to exist."""),
+    ("""          از تحلیل نیاز و طراحی راهکار تا معماری، برنامه‌نویسی و اجرا؛
+          وب‌سایت، اپلیکیشن اندروید و iOS و محصولات نرم‌افزاری کامل می‌سازم.
+          برای پروژه‌های بزرگ‌تر، متخصصان و تیم را انتخاب می‌کنم
+          و راهبری فنی را بر عهده می‌گیرم.""",
+     """          From problem discovery and solution design to architecture, programming and launch —
+          I build websites, Android and iOS applications and complete software products.
+          On larger projects I bring in specialists and lead the technical direction."""),
+    ("""یک نفر، <span class="serif-accent brand-text">از ایده تا اجرا</span>.""",
+     """One person, <span class="serif-accent brand-text">from idea to launch</span>."""),
+    ("""        پروژه را از شناخت مسئله شروع می‌کنم و تا طراحی، معماری، برنامه‌نویسی و اجرا پیش می‌برم —
+        وب‌سایت، اپلیکیشن موبایل و نرم‌افزارهای کسب‌وکاری که واقعاً استفاده می‌شوند.
+        نگاه من به محصول کامل است: برد، سنسور، کد و کاربر را با هم می‌بینم.""",
+     """        I start with the problem and carry the project through design, architecture,
+        programming and launch — websites, mobile applications and business software that people actually use.
+        I see the whole product: board, sensor, code and user together."""),
+    ("""از هشت‌سالگی تا امروز؛ هر مرحله یک لایه به کار اضافه کرده — الکترونیک، نرم‌افزار، محصول، اتوماسیون و هوش مصنوعی.""",
+     """From age eight to today — each stage added a layer to the work: electronics, software, product, automation and artificial intelligence."""),
     ("""یک <span class="serif-accent brand-text">زیست‌بوم</span> فناوری سنجیده.""",
      """A deliberate technology <span class="serif-accent brand-text">ecosystem</span>."""),
-    ("""        فهرستی از هر چیزی که به آن دست زده‌ام نیست — ابزارهایی است که سراغشان می‌روم،
-        دلیلش، و اینکه چند سال است هرکدام را تیز می‌کنم.""",
-     """        Not a list of everything I have touched — the tools I reach for, why I reach for them,
-        and how long I have been sharpening each one."""),
+    ("""        فهرستی از هر چیزی که به آن دست زده‌ام نیست — ابزارهایی است که به آن‌ها تکیه می‌کنم
+        و حوزه‌هایی که در آن‌ها عمیق کار می‌کنم. زبان‌ها و ابزارهای تکمیلی در ادامهٔ همین بخش آمده‌اند.""",
+     """        Not a list of everything I have touched — the tools I rely on and the areas where I work
+        in depth. Additional languages and tools follow below, inside this same section."""),
     ("""تصمیم‌هایی که <span class="serif-accent brand-text">برگشتشان گران</span> است.""",
      """Decisions that are <span class="serif-accent brand-text">expensive to reverse</span>."""),
-    ("""        بخش سختِ پروژه‌های چندرشته‌ای، کدش نیست — هماهنگ نگه‌داشتن تصمیم‌ها،
-        مستندات و کیفیت است، وقتی فرم‌ویر و وب و مدل هم‌زمان جلو می‌روند.""",
-     """        The hard part of multi-disciplinary projects is not the code — it is keeping
-        decisions, documentation and quality aligned while firmware, web and models all move at once."""),
-    ("""مسیر داده: <span class="serif-accent brand-text">سنسور تا مرورگر</span>.""",
-     """The data path: <span class="serif-accent brand-text">sensor to browser</span>."""),
-    ("""        بیشتر تیم‌ها یک سرِ این زنجیره را می‌شناسند. من هر دو سر را می‌سازم —
-        و بیشترِ مشکلات دقیقاً همان‌جا اتفاق می‌افتد که این دو به هم می‌رسند.""",
-     """        Most teams know one end of this chain. I build both — and most problems
-        happen exactly where the two meet."""),
-    ("""هشت سال، <span class="serif-accent brand-text">چهار نقش</span>.""",
-     """Eight years, <span class="serif-accent brand-text">four roles</span>."""),
-    ("""پروژه‌ها، با <span class="serif-accent brand-text">عدد و مدرک</span>.""",
-     """Projects, with <span class="serif-accent brand-text">numbers attached</span>."""),
-    ("""        پنجاه پروژه در پنج حوزه — از کنترلر کوره تا فروشگاه هدلس.
-        برای دیدن مسئله، تصمیم‌ها و نتیجه، روی هر کارت بزنید.""",
-     """        Fifty projects across five domains — from kiln controllers to headless storefronts.
-        Open any card for the problem, the decisions and the outcome."""),
+    ("""        بخش سختِ پروژه‌های بزرگ، کدش نیست — انتخاب درست متخصصان و هماهنگ نگه‌داشتن
+        تصمیم‌ها، مستندات و کیفیت است، وقتی وب و موبایل و بک‌اند هم‌زمان جلو می‌روند.""",
+     """        The hard part of a large project is not the code — it is choosing the right specialists
+        and keeping decisions, documentation and quality aligned while web, mobile and backend move at once."""),
+    ("""محصول دیجیتال کامل: <span class="serif-accent brand-text">چند لایه، یک سیستم</span>.""",
+     """A complete digital product: <span class="serif-accent brand-text">many layers, one system</span>."""),
+    ("""        وب‌سایت، اپ موبایل، دسکتاپ، API و پنل مدیریت با هم یک محصول می‌سازند.
+        من همهٔ این لایه‌ها را با هم طراحی می‌کنم تا سرویس‌ها، داده و تجربهٔ کاربر یکپارچه بمانند.""",
+     """        Websites, mobile apps, desktop software, APIs and admin panels together make one product.
+        I design every layer together so the services, the data and the user experience stay consistent."""),
+    ("""از هشت‌سالگی، <span class="serif-accent brand-text">تا محصولات کامل</span>.""",
+     """From age eight, <span class="serif-accent brand-text">to complete products</span>."""),
+    ("""نمونه‌کارهای <span class="serif-accent brand-text">منتخب</span>.""",
+     """Selected <span class="serif-accent brand-text">work</span>."""),
+    ("""        فهرستی از کارهای واقعی و قابل نمایش: وب‌سایت‌ها، اپلیکیشن‌ها و رباتیک — با نام، تصویر و لینک واقعی.
+        پروژه‌های محرمانه بدون جزئیات ذکر شده‌اند.""",
+     """        A list of real, public work: websites, applications and robotics — with real names, images and links.
+        Confidential projects are mentioned without details."""),
     ("""کد <span class="serif-accent brand-text">عمومی</span>.""",
      """Public <span class="serif-accent brand-text">code</span>."""),
-    ("""        به‌صورت زنده از API گیت‌هاب — مشارکت‌ها، مخازن و آنچه این هفته منتشر کرده‌ام.""",
-     """        Live from the GitHub API — contributions, repositories and what I shipped this week."""),
-    ("""گزارش‌های <span class="serif-accent brand-text">پس از حادثه</span>.""",
-     """<span class="serif-accent brand-text">Post-mortems</span>."""),
-    ("""        تحلیل خرابی‌ها، مصالحه‌های معماری و مواردی که اشتباه تخمین زدم. با کد و عدد.""",
-     """        Failure analysis, architecture trade-offs, and the estimates I got wrong. With code and numbers."""),
-    ("""مدل‌های <span class="serif-accent brand-text">همکاری</span>.""",
-     """Engagement <span class="serif-accent brand-text">models</span>."""),
-    ("""        دامنه و قیمت از پیش مشخص. اگر پروژه در تخصص من نباشد،
-        همان جلسهٔ اول می‌گویم.""",
-     """        Scope and price stated up front. If the work is outside my domain,
-        you hear it in the first call."""),
-    ("""ارجاع از <span class="serif-accent brand-text">همکاران قبلی</span>.""",
-     """References from <span class="serif-accent brand-text">past engagements</span>."""),
+    ("""        مخزن‌های عمومی انتخاب‌شده در گیت‌هاب. این فقط یک بخش از کار من است —
+        بسیاری از پروژه‌های تجاری خصوصی‌اند.""",
+     """        Selected public repositories on GitHub. This is one part of my work —
+        many commercial projects are private."""),
+    ("""یادداشت‌هایی دربارهٔ <span class="serif-accent brand-text">ساخت نرم‌افزار</span>.""",
+     """<span class="serif-accent brand-text">Notes</span> on building software."""),
+    ("""        یادداشت‌های کاربردی دربارهٔ مهندسی نرم‌افزار، اپلیکیشن موبایل، هوش مصنوعی و نرم‌افزار کسب‌وکار.
+        روی هر کارت بزنید و متن کامل را بخوانید.""",
+     """        Practical notes on software engineering, mobile apps, AI and business software.
+        Click any card to read the full text."""),
+    ("""چه چیزی برای شما <span class="serif-accent brand-text">می‌سازم</span>.""",
+     """What I can <span class="serif-accent brand-text">build for you</span>."""),
+    ("""        از یک وب‌سایت ساده تا یک محصول نرم‌افزاری کامل. بازهٔ راهنمای هزینهٔ هر خدمت روی کارت آن آمده
+        و عدد نهایی پس از بررسی دامنه، پیش از شروع کار، تعیین می‌شود.""",
+     """        From a single website to a complete software product. Each service card shows its indicative cost band,
+        and the final number is agreed after the scope is reviewed, before work starts."""),
+    ("""<span class="serif-accent brand-text">معرف‌ها</span> و توصیه‌نامه‌ها.""",
+     """<span class="serif-accent brand-text">References</span> and recommendations."""),
     ("""اتاق <span class="serif-accent brand-text">موتورخانه</span>.""",
      """The engine <span class="serif-accent brand-text">room</span>."""),
     ("""        تمام محتوای این سایت از طریق سیستم مدیریت محتوا اداره می‌شود. این هم داشبورد پشت آن —
@@ -284,33 +297,31 @@ EN_BLOCKS = [
           no credentials are transmitted."""),
     ("""شرح مسئله را <span class="serif-accent brand-text">بفرستید</span>.""",
      """Send the <span class="serif-accent brand-text">problem statement</span>."""),
-    ("""        مسئلهٔ فنی، محدودیت‌ها و زمان‌بندی را بنویسید. پاسخ ظرف یک روز کاری.""",
-     """        Describe the technical problem, the constraints and the timeline. Reply within one business day."""),
-    ("""          <p>پذیرش دو همکاری جدید برای سه‌ماههٔ چهارم ۲۰۲۶. تماس‌های اولیه رایگان است و هیچ
-             فرایند فروشی در کار نیست — فقط گفتگویی دربارهٔ اینکه آیا این همکاری مناسب است یا نه.</p>""",
-     """          <p>Taking on two new engagements for Q4 2026. Discovery calls are free and there is no
-             sales process — just a conversation about whether this is a good fit.</p>"""),
-    ("""<p class="small" style="margin-bottom:12px">۳۰ دقیقه، بدون تعهد. زمانی را که مناسبتان است انتخاب کنید.</p>""",
-     """<p class="small" style="margin-bottom:12px">30 minutes, no obligation. Pick a slot that suits you.</p>"""),
-    ("""<span>پیام شما در برنامهٔ ایمیل باز می‌شود و مستقیم به صندوق ورودی من می‌رسد. اطلاعات شما هرگز به اشتراک گذاشته یا فروخته نمی‌شود.</span>""",
-     """<span>Your message opens in your email app and goes straight to my inbox. Your details are never shared or sold.</span>"""),
+    ("""        مسئله یا ایده، محدودیت‌ها و زمان‌بندی را بنویسید. همهٔ پیام‌ها را می‌خوانم.""",
+     """        Describe the problem or idea, the limits and the timing. I read every message."""),
+    ("""          <p>ایده یا شرح مسئله را بفرستید. تماس اولیه گفت‌وگویی کوتاه است دربارهٔ اینکه این کار مناسب هست یا نه.</p>""",
+     """          <p>Send your idea or problem statement. A first call is a short conversation about whether this is a good fit.</p>"""),
+    ("""<p class="small" style="margin-bottom:12px">در فرم بنویسید یا ایمیل بزنید تا زمانی مناسب هر دو طرف تعیین شود.</p>""",
+     """<p class="small" style="margin-bottom:12px">Write in the form or by email, and we will agree on a time that suits both sides.</p>"""),
+    ("""<span>این فرم برنامهٔ ایمیل شما را با پیام آماده باز می‌کند. اطلاعات شما در این سایت ذخیره نمی‌شود.</span>""",
+     """<span>This form opens your email app with the message ready to send. Your details are not stored on this site.</span>"""),
     ("""<div class="huge" style="margin-bottom:var(--s5)">گفتگو کنیم.</div>""",
      """<div class="huge" style="margin-bottom:var(--s5)">Let's talk.</div>"""),
-    ("""          مهندس سیستم‌های نهفته و توسعه‌دهندهٔ فول‌استک.
-          از طراحی برد و فرم‌ویر تا خط لولهٔ داده و رابط کاربری.""",
-     """          Embedded systems engineer and full-stack developer.
-          From board design and firmware through to the data pipeline and the interface."""),
-    ("""<p class="small" style="margin-top:-8px">نوشته‌هایی گاه‌به‌گاه دربارهٔ مهندسی. بدون هرزنامه.</p>""",
-     """<p class="small" style="margin-top:-8px">Occasional essays on engineering. No spam, ever.</p>"""),
+    ("""          کارآفرین فناوری و سازندهٔ محصولات دیجیتال.
+          ایده‌ها و مسائل واقعی را به وب‌سایت، اپلیکیشن موبایل و محصولات دیجیتال کامل تبدیل می‌کنم.""",
+     """          Technology entrepreneur and digital product builder.
+          I turn ideas and real problems into websites, mobile applications and complete digital products."""),
+    ("""<p class="small" style="margin-top:-8px">یادداشت‌های فنی، چند بار در سال. اشتراک از طریق ایمیل؛ بدون هرزنامه.</p>""",
+     """<p class="small" style="margin-top:-8px">Occasional technical notes. Subscribe by email; no spam.</p>"""),
     ("""<a href="#about">درباره</a><a href="#skills">مهارت‌ها</a><a href="#experience">تجربه</a>""",
      """<a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a>"""),
     ("""<a href="#work">نمونه‌کارها</a><a href="#github">متن‌باز</a>""",
      """<a href="#work">Work</a><a href="#github">Open source</a>"""),
     ("""<a href="#blog">نوشته‌ها</a><a href="#services">خدمات</a><a href="#voices">نظرات</a>""",
-     """<a href="#blog">Writing</a><a href="#services">Services</a><a href="#voices">Testimonials</a>"""),
+     """<a href="#blog">Writing</a><a href="#services">Services & pricing</a><a href="#voices">Testimonials</a>"""),
     ("""<a href="#" id="footResume">رزومه (PDF)</a><a href="#admin">پنل مدیریت</a>""",
      """<a href="#" id="footResume">Résumé (PDF)</a><a href="#admin">Admin panel</a>"""),
-    ("""سالار حویزری. طراحی و ساخته‌شده از صفر.""",
+    ("""سالار حاویزری. طراحی و ساخته‌شده از صفر.""",
      """Salar Havizari. Designed and built from scratch."""),
     ("""در هر جای سایت <kbd>⌘K</kbd> را بزنید""", """Press <kbd>⌘K</kbd> anywhere"""),
 ]
@@ -329,77 +340,67 @@ def to_english(body: str) -> str:
 # ────────────────────────────────────────────────────────────── EN <head>
 EN_HEAD_SUBS = [
     ('<html lang="fa" dir="rtl" data-theme="dark">', '<html lang="en" dir="ltr" data-theme="dark">'),
-    ("<title>سالار حویزری — توسعه‌دهندهٔ فول‌استک و معمار نرم‌افزار</title>",
-     "<title>Salar Havizari — Full Stack Developer &amp; Software Architect</title>"),
-    ('content="سالار حویزری — مهندس سیستم‌های نهفته و توسعه‌دهندهٔ فول‌استک، مستقر در استانبول. طراحی برد و فرم‌ویر (STM32، ESP32، RISC-V)، اتوماسیون صنعتی (PLC، Modbus، OPC UA)، و لایهٔ نرم‌افزاری روی آن‌ها (Next.js، TypeScript، PostgreSQL، هوش مصنوعی لبه)."',
-     'content="Salar Havizari — embedded systems engineer and full-stack developer based in Istanbul. Board and firmware design (STM32, ESP32, RISC-V), industrial automation (PLC, Modbus, OPC UA), and the software layer on top (Next.js, TypeScript, PostgreSQL, edge AI)."'),
-    ('<meta name="author" content="سالار حویزری">', '<meta name="author" content="Salar Havizari">'),
-    ('content="سالار حویزری, توسعه‌دهنده فول‌استک, معمار نرم‌افزار, برنامه‌نویس React, Next.js, TypeScript, Node.js, سیستم‌های توزیع‌شده, مهندس هوش مصنوعی, برنامه‌نویس استانبول, مشاور معماری نرم‌افزار, طراحی وب, Salar Havizari, full stack developer"',
-     'content="Salar Havizari, full stack developer, software architect, creative technologist, React developer, Next.js, TypeScript, Node.js, distributed systems, AI engineer, Istanbul developer, freelance software architect"'),
-    ('<link rel="canonical" href="https://salarhavizari.com/">',
-     '<link rel="canonical" href="https://salarhavizari.com/en">'),
-    ('<meta property="og:site_name" content="سالار حویزری">',
+    ("<title>سالار حاویزری — کارآفرین فناوری و سازندهٔ محصولات دیجیتال</title>",
+     "<title>Salar Havizari — Technology Entrepreneur &amp; Digital Product Builder</title>"),
+    ('content="سالار حاویزری — کارآفرین فناوری و سازندهٔ محصولات دیجیتال. وب‌سایت، اپلیکیشن اندروید و iOS، نرم‌افزار ویندوز، سیستم‌های کسب‌وکار و هوش مصنوعی — از ایده تا اجرا."',
+     'content="Salar Havizari — technology entrepreneur and digital product builder. Websites, Android and iOS applications, Windows software, business systems and AI — from idea to launch."'),
+    ('<meta name="author" content="سالار حاویزری">', '<meta name="author" content="Salar Havizari">'),
+    ('content="سالار حاویزری, کارآفرین فناوری, توسعه‌دهنده نرم‌افزار, طراحی وب‌سایت, توسعه وب, اپلیکیشن اندروید, اپلیکیشن iOS, نرم‌افزار سفارشی, سیستم مدیریت کسب‌وکار, CRM, هوش مصنوعی, اتوماسیون, Salar Havizari, software engineer, web developer, mobile app developer"',
+     'content="Salar Havizari, technology entrepreneur, software engineer, web developer, mobile app developer, Android, iOS, custom software, business management systems, CRM, AI, automation"'),
+    ('<link rel="canonical" href="https://hvprofile.loc.cc/">',
+     '<link rel="canonical" href="https://hvprofile.loc.cc/en">'),
+    ('<meta property="og:site_name" content="سالار حاویزری">',
      '<meta property="og:site_name" content="Salar Havizari">'),
-    ('<meta property="og:title" content="سالار حویزری — توسعه‌دهندهٔ فول‌استک و معمار نرم‌افزار">',
-     '<meta property="og:title" content="Salar Havizari — Full Stack Developer &amp; Software Architect">'),
-    ('<meta property="og:description" content="مهندس سیستم‌های نهفته و توسعه‌دهندهٔ فول‌استک. از طراحی مدار و فرم‌ویر تا خط لولهٔ داده و داشبورد عملیاتی.">',
-     '<meta property="og:description" content="Embedded systems engineer and full-stack developer. From circuit and firmware design through to the data pipeline and the operations dashboard.">'),
-    ('<meta property="og:url" content="https://salarhavizari.com/">',
-     '<meta property="og:url" content="https://salarhavizari.com/en">'),
-    ('<meta property="og:image" content="https://salarhavizari.com/og-image-fa.jpg">',
-     '<meta property="og:image" content="https://salarhavizari.com/og-image.jpg">'),
-    ('<meta property="og:image:alt" content="سالار حویزری — توسعه‌دهندهٔ فول‌استک و معمار نرم‌افزار">',
-     '<meta property="og:image:alt" content="Salar Havizari — Full Stack Developer and Software Architect">'),
+    ('<meta property="og:title" content="سالار حاویزری — کارآفرین فناوری و سازندهٔ محصولات دیجیتال">',
+     '<meta property="og:title" content="Salar Havizari — Technology Entrepreneur &amp; Digital Product Builder">'),
+    ('<meta property="og:description" content="ایده‌ها و مسائل واقعی را به وب‌سایت، اپلیکیشن موبایل و محصولات نرم‌افزاری کامل تبدیل می‌کنم — از تحلیل نیاز و طراحی راهکار تا معماری، برنامه‌نویسی و اجرا.">',
+     '<meta property="og:description" content="I turn ideas and real problems into websites, mobile applications and complete digital products — from analysis and solution design to architecture, programming and launch.">'),
+    ('<meta property="og:url" content="https://hvprofile.loc.cc/">',
+     '<meta property="og:url" content="https://hvprofile.loc.cc/en">'),
+    ('<meta property="og:image" content="https://hvprofile.loc.cc/og-image-fa.jpg">',
+     '<meta property="og:image" content="https://hvprofile.loc.cc/og-image.jpg">'),
+    ('<meta property="og:image:alt" content="سالار حاویزری — کارآفرین فناوری و سازندهٔ محصولات دیجیتال">',
+     '<meta property="og:image:alt" content="Salar Havizari — Technology Entrepreneur and Digital Product Builder">'),
     ('<meta property="og:locale" content="fa_IR">', '<meta property="og:locale" content="en_US">'),
     ('<meta property="og:locale:alternate" content="en_US">',
      '<meta property="og:locale:alternate" content="fa_IR">'),
     ('<meta property="profile:first_name" content="سالار">',
      '<meta property="profile:first_name" content="Salar">'),
-    ('<meta property="profile:last_name" content="حویزری">',
+    ('<meta property="profile:last_name" content="حاویزری">',
      '<meta property="profile:last_name" content="Havizari">'),
-    ('<meta name="twitter:title" content="سالار حویزری — توسعه‌دهندهٔ فول‌استک و معمار نرم‌افزار">',
-     '<meta name="twitter:title" content="Salar Havizari — Full Stack Developer &amp; Software Architect">'),
-    ('<meta name="twitter:description" content="از طراحی برد و فرم‌ویر تا داشبورد عملیاتی. هشت سال، هر دو سرِ زنجیره.">',
-     '<meta name="twitter:description" content="From board and firmware design to the operations dashboard. Eight years, both ends of the chain.">'),
-    ('<meta name="twitter:image" content="https://salarhavizari.com/og-image-fa.jpg">',
-     '<meta name="twitter:image" content="https://salarhavizari.com/og-image.jpg">'),
+    ('<meta name="twitter:title" content="سالار حاویزری — کارآفرین فناوری و سازندهٔ محصولات دیجیتال">',
+     '<meta name="twitter:title" content="Salar Havizari — Technology Entrepreneur &amp; Digital Product Builder">'),
+    ('<meta name="twitter:description" content="وب‌سایت، اپلیکیشن موبایل و محصولات دیجیتال کامل — از ایده تا اجرا.">',
+     '<meta name="twitter:description" content="Websites, mobile applications and complete digital products — from idea to launch.">'),
+    ('<meta name="twitter:image" content="https://hvprofile.loc.cc/og-image-fa.jpg">',
+     '<meta name="twitter:image" content="https://hvprofile.loc.cc/og-image.jpg">'),
     ('<link rel="apple-touch-icon" href="/og-image-fa.jpg">',
      '<link rel="apple-touch-icon" href="/og-image.jpg">'),
 ]
 
 EN_JSONLD = [
-    ('"name": "سالار حویزری",\n      "alternateName": "Salar Havizari",',
-     '"name": "Salar Havizari",\n      "alternateName": "سالار حویزری",'),
+    ('"name": "سالار حاویزری",\n      "alternateName": "Salar Havizari",',
+     '"name": "Salar Havizari",\n      "alternateName": "سالار حاویزری",'),
     ('"givenName": "سالار",', '"givenName": "Salar",'),
-    ('"familyName": "حویزری",', '"familyName": "Havizari",'),
-    ('"url": "https://salarhavizari.com/",\n      "image": "https://salarhavizari.com/og-image-fa.jpg",',
-     '"url": "https://salarhavizari.com/en",\n      "image": "https://salarhavizari.com/og-image.jpg",'),
-    ('"jobTitle": ["مهندس سیستم‌های نهفته", "مهندس اتوماسیون صنعتی", "توسعه‌دهندهٔ فول‌استک"],',
-     '"jobTitle": ["Embedded Systems Engineer", "Industrial Automation Engineer", "Full Stack Developer"],'),
-    ('"description": "مهندس سیستم‌های نهفته و اتوماسیون صنعتی، و توسعه‌دهندهٔ فول‌استک. هشت سال کار روی سخت‌افزار، فرم‌ویر و نرم‌افزاری که روی آن‌ها اجرا می‌شود.",',
-     '"description": "Embedded systems and industrial automation engineer, and full-stack developer. Eight years across hardware, firmware and the software that runs on top of it.",'),
-    ('"addressLocality": "استانبول"', '"addressLocality": "Istanbul"'),
-    ('"knowsAbout": ["سیستم‌های نهفته","STM32","ESP32","RISC-V","FreeRTOS","اتوماسیون صنعتی","PLC","Modbus","OPC UA","طراحی PCB","Next.js","TypeScript","PostgreSQL","هوش مصنوعی لبه","TinyML","دسترس‌پذیری"],',
-     '"knowsAbout": ["Embedded Systems","STM32","ESP32","RISC-V","FreeRTOS","Industrial Automation","PLC","Modbus","OPC UA","PCB Design","Next.js","TypeScript","PostgreSQL","Edge AI","TinyML","Accessibility"],'),
-    ('"knowsLanguage": ["fa","en","tr"],', '"knowsLanguage": ["en","fa","tr"],'),
-    ('"name": "مهندسی کامپیوتر"', '"name": "Computer Engineering"'),
-    ('"url": "https://salarhavizari.com/",\n      "name": "سالار حویزری",',
-     '"url": "https://salarhavizari.com/en",\n      "name": "Salar Havizari",'),
-    ('"description": "نمونه‌کارهای سالار حویزری — سیستم‌های نهفته، اتوماسیون صنعتی و توسعهٔ فول‌استک.",',
-     '"description": "Portfolio of Salar Havizari — embedded systems, industrial automation and full-stack development.",'),
-    ('"inLanguage": ["fa","en"],', '"inLanguage": ["en","fa"],'),
-    ('"name": "سالار حویزری — مهندسی و معماری نرم‌افزار",',
-     '"name": "Salar Havizari — Software Engineering & Architecture",'),
-    ('"serviceType": ["توسعهٔ وب","معماری نرم‌افزار","راهکارهای هوش مصنوعی","مشاورهٔ فنی","طراحی رابط و تجربهٔ کاربری"],',
-     '"serviceType": ["Web Development","Software Architecture","AI Solutions","Technical Consulting","UI/UX Design"],'),
-    ('"name": "خانه", "item": "https://salarhavizari.com/" }',
-     '"name": "Home", "item": "https://salarhavizari.com/en" }'),
-    ('"name": "نمونه‌کارها", "item": "https://salarhavizari.com/#work" }',
-     '"name": "Work", "item": "https://salarhavizari.com/en#work" }'),
-    ('"name": "نوشته‌ها", "item": "https://salarhavizari.com/#blog" }',
-     '"name": "Writing", "item": "https://salarhavizari.com/en#blog" }'),
-    ('"name": "تماس", "item": "https://salarhavizari.com/#contact" }',
-     '"name": "Contact", "item": "https://salarhavizari.com/en#contact" }'),
+    ('"familyName": "حاویزری",', '"familyName": "Havizari",'),
+    ('"url": "https://hvprofile.loc.cc/",\n      "image": "https://hvprofile.loc.cc/og-image-fa.jpg",',
+     '"url": "https://hvprofile.loc.cc/en",\n      "image": "https://hvprofile.loc.cc/og-image.jpg",'),
+    ('"jobTitle": "کارآفرین فناوری و سازندهٔ محصولات دیجیتال",',
+     '"jobTitle": "Technology Entrepreneur & Digital Product Builder",'),
+    ('"description": "ایده‌ها و مسائل واقعی را به وب‌سایت، اپلیکیشن موبایل و محصولات نرم‌افزاری کامل تبدیل می‌کنم؛ از تحلیل نیاز و طراحی راهکار تا معماری، برنامه‌نویسی و اجرا.",',
+     '"description": "I turn ideas and real problems into websites, mobile applications and complete software products — from analysis and solution design to architecture, programming and launch.",'),
+    ('"knowsLanguage": ["fa","en"]', '"knowsLanguage": ["en","fa"]'),
+    ('"url": "https://hvprofile.loc.cc/",\n      "name": "سالار حاویزری",',
+     '"url": "https://hvprofile.loc.cc/en",\n      "name": "Salar Havizari",'),
+    ('"inLanguage": ["fa","en"]', '"inLanguage": ["en","fa"]'),
+    ('"name": "خانه", "item": "https://hvprofile.loc.cc/" }',
+     '"name": "Home", "item": "https://hvprofile.loc.cc/en" }'),
+    ('"name": "نمونه‌کارها", "item": "https://hvprofile.loc.cc/#work" }',
+     '"name": "Work", "item": "https://hvprofile.loc.cc/en#work" }'),
+    ('"name": "نوشته‌ها", "item": "https://hvprofile.loc.cc/#blog" }',
+     '"name": "Writing", "item": "https://hvprofile.loc.cc/en#blog" }'),
+    ('"name": "تماس", "item": "https://hvprofile.loc.cc/#contact" }',
+     '"name": "Contact", "item": "https://hvprofile.loc.cc/en#contact" }'),
 ]
 
 
@@ -422,6 +423,8 @@ def build(locale: str) -> str:
     # asset paths: the EN page lives one directory down
     prefix = "" if is_fa else "../"
     profile_src = prefix + manifest["profile"]["srcset"][-1]["src"]
+    # the older portrait, shown at the top of the About side column
+    alt_profile_src = prefix + manifest["portrait-alt"]["srcset"][-1]["src"]
     # The header avatar is a small circular crop. Prefer a dedicated
     # 'avatar-me' asset when one exists; otherwise fall back to the smallest
     # portrait variant so the nav never ships a 768px image for a 34px slot.
@@ -439,6 +442,7 @@ def build(locale: str) -> str:
                 v["src"] = prefix + v["src"]
 
     head = head.replace("__CSS__", css)
+    body = body.replace("MEDIA_PROFILE_ALT", alt_profile_src)
     head = head.replace("MEDIA_PROFILE", profile_src)
     body = body.replace("MEDIA_PROFILE", profile_src)
     body = body.replace("MEDIA_AVATAR", avatar_src)
@@ -446,12 +450,13 @@ def build(locale: str) -> str:
     boot = (
         f"const EN_UI_EARLY = {EN_UI_SRC};"
         f"window.__LOCALE__='{locale}';"
+        f"window.__BASE__='{prefix}';"
         f"window.__ALT_URL__='{'en/' if is_fa else '../'}';"
         + "window.__MEDIA__=" + json.dumps(m, separators=(",", ":")) + ";"
     )
 
     body = body.replace("__DATA__", boot + "\n" + data_js + "\n" + data_fa)
-    body = body.replace("__APP__", app_a + "\n" + app_b + "\n" + app_i18n)
+    body = body.replace("__APP__", app_a + "\n" + app_colors + "\n" + app_b + "\n" + app_i18n)
     return head + body
 
 
@@ -520,25 +525,25 @@ def verify(html: str, locale: str, path: str):
 # into the document.
 EN_ADMIN_SUBS = [
     ('<html lang="fa" dir="rtl"', '<html lang="en" dir="ltr"'),
-    ("<title>اتاق موتورخانه — پنل مدیریت | سالار حویزری</title>",
+    ("<title>اتاق موتورخانه — پنل مدیریت | سالار حاویزری</title>",
      "<title>The Engine Room — Admin Panel | Salar Havizari</title>"),
     ('content="نسخهٔ نمایشی پنل مدیریت محتوای این سایت: احراز هویت مبتنی بر نقش، تحلیل ترافیک و مدیریت پروژه‌ها، مقالات و پیام‌ها."',
      'content="Demo of the content management panel behind this site: role-based auth, traffic analytics, and management of projects, posts and messages."'),
-    ('<link rel="canonical" href="https://salarhavizari.com/admin/">',
-     '<link rel="canonical" href="https://salarhavizari.com/en/admin/">'),
+    ('<link rel="canonical" href="https://hvprofile.loc.cc/admin/">',
+     '<link rel="canonical" href="https://hvprofile.loc.cc/en/admin/">'),
     ('content="اتاق موتورخانه — پنل مدیریت"', 'content="The Engine Room — Admin Panel"'),
     ('content="نسخهٔ نمایشی داشبورد مدیریت محتوا."', 'content="Demo of the content management dashboard."'),
-    ('<meta property="og:url" content="https://salarhavizari.com/admin/">',
-     '<meta property="og:url" content="https://salarhavizari.com/en/admin/">'),
+    ('<meta property="og:url" content="https://hvprofile.loc.cc/admin/">',
+     '<meta property="og:url" content="https://hvprofile.loc.cc/en/admin/">'),
     ('<meta property="og:locale" content="fa_IR">', '<meta property="og:locale" content="en_US">'),
-    ('<meta property="og:site_name" content="سالار حویزری">',
+    ('<meta property="og:site_name" content="سالار حاویزری">',
      '<meta property="og:site_name" content="Salar Havizari">'),
     ('<i class="nav-avatar-dot" title="در دسترس"></i>',
      '<i class="nav-avatar-dot" title="Available"></i>'),
     ('<a class="skip-link" href="#main">پرش به محتوا</a>', '<a class="skip-link" href="#main">Skip to content</a>'),
-    ('data-cursor="بازگشت" aria-label="سالار حویزری — بازگشت به سایت"',
+    ('data-cursor="بازگشت" aria-label="سالار حاویزری — بازگشت به سایت"',
      'data-cursor="Back" aria-label="Salar Havizari — back to site"'),
-    ('<span class="logo-txt">سالار حویزری<i> / SH</i></span>',
+    ('<span class="logo-txt">سالار حاویزری<i> / SH</i></span>',
      '<span class="logo-txt">Salar Havizari<i> / SH</i></span>'),
     ('<span>بازگشت به سایت</span>', '<span>Back to site</span>'),
     ('data-cursor="پوسته" aria-label="تغییر پوستهٔ رنگی"', 'data-cursor="Theme" aria-label="Toggle colour theme"'),
@@ -560,7 +565,7 @@ EN_ADMIN_SUBS = [
           no credentials are transmitted."""),
     ('data-cursor="ورود">', 'data-cursor="Sign in">'),
     ('          ورود به‌عنوان مدیر نمایشی', '          Sign in as demo admin'),
-    ('<div><div class="nm">سالار حویزری</div><div class="rl">نقش: مالک</div></div>',
+    ('<div><div class="nm">سالار حاویزری</div><div class="rl">نقش: مالک</div></div>',
      '<div><div class="nm">Salar Havizari</div><div class="rl">Role: Owner</div></div>'),
     ('<nav class="admin-nav" id="adminNav" aria-label="بخش‌های مدیریت"></nav>',
      '<nav class="admin-nav" id="adminNav" aria-label="Admin sections"></nav>'),
@@ -568,7 +573,7 @@ EN_ADMIN_SUBS = [
      'style="width:100%;margin-top:var(--s5)">Sign out</button>'),
     ('<a href="../" class="link-underline">بازگشت به نمونه‌کارها</a>',
      '<a href="../" class="link-underline">Back to the portfolio</a>'),
-    ('سالار حویزری. تمام حقوق محفوظ است. بدون فریم‌ورک رابط کاربری، بدون قالب آماده.',
+    ('سالار حاویزری. تمام حقوق محفوظ است. بدون فریم‌ورک رابط کاربری، بدون قالب آماده.',
      'Salar Havizari. All rights reserved. No UI framework, no template.'),
     ('<i class="pulse-dot" aria-hidden="true"></i> همهٔ سیستم‌ها عملیاتی',
      '<i class="pulse-dot" aria-hidden="true"></i> All systems operational'),
@@ -619,12 +624,13 @@ def build_admin(locale: str) -> str:
     boot = (
         f"const EN_UI_EARLY = {EN_UI_SRC};"
         f"window.__LOCALE__='{locale}';"
+        f"window.__BASE__='{prefix}';"
         f"window.__ALT_URL__='{'../en/admin/' if is_fa else '../../admin/'}';"
         f"window.__PAGE__='admin';"
         + "window.__MEDIA__=" + json.dumps(m, separators=(",", ":")) + ";"
     )
     body = body.replace("__DATA__", boot + "\n" + data_js + "\n" + data_fa)
-    body = body.replace("__APP__", app_a + "\n" + app_b + "\n" + app_i18n)
+    body = body.replace("__APP__", app_a + "\n" + app_colors + "\n" + app_b + "\n" + app_i18n)
     return head + body
 
 

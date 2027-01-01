@@ -9,12 +9,17 @@ const { $, $$, clamp, RM, TOUCH, esc, ico, img, srcset, lqip, isSvg,
 
 /* 52-app-i18n.js installs window.__T. Until then, resolve against the page's
    own string table so nothing ever renders a raw key like "blog.min". */
-const T = k => {
-  if (window.__T) return window.__T(k);
-  const loc = window.__LOCALE__ || document.documentElement.lang || 'fa';
-  if (loc === 'fa' && typeof UI_FA !== 'undefined' && UI_FA[k] != null) return UI_FA[k];
-  if (typeof EN_UI_EARLY !== 'undefined' && EN_UI_EARLY[k] != null) return EN_UI_EARLY[k];
-  return k;
+const T = (k, vars) => {
+  let v;
+  if (window.__T) v = window.__T(k);
+  else {
+    const loc = window.__LOCALE__ || document.documentElement.lang || 'fa';
+    v = (loc === 'fa' && typeof UI_FA !== 'undefined' && UI_FA[k] != null) ? UI_FA[k]
+      : (typeof EN_UI_EARLY !== 'undefined' && EN_UI_EARLY[k] != null) ? EN_UI_EARLY[k]
+      : k;
+  }
+  if (vars) for (const key in vars) v = v.split('{' + key + '}').join(vars[key]);
+  return v;
 };
 
 /* Counts computed at runtime (project totals, result counts) are plain Latin
@@ -29,25 +34,104 @@ const nfmt = n => {
     : String(n);
 };
 
+/* Project categories are stored in English so both locales share one key.
+   Display them through the string table; the data attribute keeps the key. */
+const pcat = c => { const k = 'proj.cat.' + c; const v = T(k); return v === k ? c : v; };
+
 /* keys, not literals — resolved per locale (52-app-i18n.js re-renders on switch) */
-const NAV_ITEMS = [
-  ['nav.about', '#about'], ['nav.skills', '#skills'], ['nav.hybrid', '#hybrid'], ['nav.experience', '#experience'], ['nav.leadership', '#leadership'],
-  ['nav.work', '#work'], ['nav.opensource', '#github'], ['nav.writing', '#blog'],
-  ['nav.services', '#services'], ['nav.contact', '#contact'],
+const NAV_PRIMARY = [
+  ['nav.about', '#about'], ['nav.skills', '#skills'], ['nav.experience', '#experience'],
+  ['nav.work', '#work'], ['nav.services', '#services'],
 ];
+const NAV_MORE = [
+  ['nav.hybrid', '#hybrid'], ['nav.leadership', '#leadership'], ['nav.opensource', '#github'],
+  ['nav.writing', '#blog'], ['sec.testimonials', '#voices'],
+];
+/* Every section link in document order — used by the mobile drawer and the
+   scroll spy, so nothing is reachable from one place and missing in another. */
+const NAV_ALL = [
+  ['nav.about', '#about'], ['nav.skills', '#skills'], ['nav.hybrid', '#hybrid'],
+  ['nav.experience', '#experience'], ['nav.leadership', '#leadership'], ['nav.work', '#work'],
+  ['nav.opensource', '#github'], ['nav.writing', '#blog'], ['nav.services', '#services'],
+  ['sec.testimonials', '#voices'], ['nav.contact', '#contact'],
+];
+
+const ASSET_BASE = window.__BASE__ || '';
+const skillLogo = slug => `${ASSET_BASE}media/skill-icons/${slug}.svg`;
+const logoTile = (slug, cls) =>
+  `<i class="${cls}" aria-hidden="true" style="-webkit-mask-image:url('${skillLogo(slug)}');mask-image:url('${skillLogo(slug)}')"></i>`;
+
+/* Short label for tools that have no brand logo */
+const TOOL_MONO = { 'PowerShell': 'PS', 'MATLAB': 'ML', 'SQL Server': 'SQL', 'Assembly': 'ASM', 'Prolog': 'PL', 'COBOL': 'CO' };
+
+/* Extra tools carry a logo where the product has one; the rest stay text. */
+const TOOL_LOGOS = {
+  'Ruby': 'ruby', 'Scala': 'scala', 'R': 'r', 'Lua': 'lua', 'Perl': 'perl', 'Bash': 'gnubash',
+  'Objective-C': 'apple', 'Solidity': 'solidity', 'Elixir': 'elixir', 'Erlang': 'erlang',
+  'Julia': 'julia', 'Haskell': 'haskell', 'F#': 'fsharp', 'OCaml': 'ocaml', 'Clojure': 'clojure',
+  'Zig': 'zig', 'V': 'v', 'Crystal': 'crystal', 'Fortran': 'fortran', 'Groovy': 'apachegroovy',
+  'Delphi': 'delphi', 'Vue': 'vuedotjs', 'Angular': 'angular', 'Svelte': 'svelte', 'Astro': 'astro',
+  'Express': 'express', 'NestJS': 'nestjs', 'ASP.NET': 'dotnet', 'GraphQL': 'graphql',
+  'React Native': 'react', 'Electron': 'electron', 'Qt': 'qt', 'TensorFlow': 'tensorflow',
+  'PyTorch': 'pytorch', 'AWS': 'amazonwebservices', 'Firebase': 'firebase', 'Supabase': 'supabase',
+  'MariaDB': 'mariadb', 'Kubernetes': 'kubernetes', 'GitHub Actions': 'githubactions',
+  'Cloudflare': 'cloudflare', 'PowerShell': 'powershell', 'MATLAB': 'matlab',
+  'SQL Server': 'microsoftsqlserver', 'COBOL': 'cobol', 'Prolog': 'prolog',
+  'Assembly': 'nasm', 'Object Pascal': 'delphi',
+};
 
 /* ══════════════════════════════════════════════════ NAV + DRAWER */
 /* Secondary pages (e.g. /admin/) ship a reduced header with no section nav
    and no mobile drawer. Guard rather than assume the elements exist. */
-if ($('#navLinks')) $('#navLinks').innerHTML = NAV_ITEMS.map(([k, h]) =>
-  `<a class="nav-link" href="${h}">${esc(T(k))}</a>`).join('');
+window.__renderSiteNav = (t) => {
+  const links = $('#navLinks');
+  if (links) {
+    links.innerHTML =
+      NAV_PRIMARY.map(([k, h]) => `<a class="nav-link" href="${h}">${esc(t(k))}</a>`).join('') +
+      `<div class="nav-more">
+         <button class="nav-link nav-more-btn" type="button" aria-haspopup="true" aria-expanded="false">
+           ${esc(t('nav.more'))}
+           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+         </button>
+         <div class="nav-drop" role="menu">
+           ${NAV_MORE.map(([k, h]) =>
+             `<a class="nav-drop-link" role="menuitem" href="${h}"><span>${esc(t(k))}</span><i aria-hidden="true"></i></a>`).join('')}
+         </div>
+       </div>`;
+  }
+  const dr = $('#drawer');
+  if (dr) {
+    dr.innerHTML = NAV_ALL.map(([k, h], i) =>
+      `<a href="${h}"><span>${esc(t(k))}</span><i>${String(i + 1).padStart(2, '0')}</i></a>`).join('') +
+      `<div style="display:flex;gap:10px;margin-top:28px">
+         <a href="#contact" class="btn btn--glow" style="flex:1">${esc(t('nav.cta'))}</a>
+       </div>`;
+  }
+};
+if ($('#navLinks')) window.__renderSiteNav(T);
 
-if ($('#drawer')) $('#drawer').innerHTML = NAV_ITEMS.map(([k, h], i) =>
-  `<a href="${h}"><span>${esc(T(k))}</span><i>0${i + 1}</i></a>`).join('') +
-  `<div style="display:flex;gap:10px;margin-top:28px">
-     <a href="#contact" class="btn btn--glow" style="flex:1">${esc(T('nav.cta'))}</a>
-   </div>`;
-
+/* "More" dropdown: hover opens it on desktop (CSS), click toggles it for
+   keyboard and touch. Delegated listeners survive every locale re-render. */
+const closeNavMore = () => {
+  $$('.nav-more.open').forEach(m => {
+    m.classList.remove('open');
+    const b = m.querySelector('.nav-more-btn'); if (b) b.setAttribute('aria-expanded', 'false');
+  });
+};
+document.addEventListener('click', e => {
+  const btn = e.target.closest('.nav-more-btn');
+  if (btn) {
+    const more = btn.closest('.nav-more');
+    const open = !more.classList.contains('open');
+    closeNavMore();
+    more.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open);
+    return;
+  }
+  if (!e.target.closest('.nav-drop-link')) closeNavMore();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeNavMore(); });
+document.addEventListener('focusin', e => { if (!e.target.closest('.nav-more')) closeNavMore(); });
 /* The mobile drawer only exists on pages with the full section nav. */
 const burger = $('#burger'), drawer = $('#drawer');
 if (burger && drawer) {
@@ -70,10 +154,12 @@ const spy = new IntersectionObserver(entries => {
   entries.forEach(e => {
     if (!e.isIntersecting) return;
     const id = '#' + e.target.id;
-    $$('.nav-link').forEach(l => l.classList.toggle('active', l.getAttribute('href') === id));
+    $$('.nav-link[href]').forEach(l => l.classList.toggle('active', l.getAttribute('href') === id));
+    $$('.nav-drop-link').forEach(l => l.classList.toggle('active', l.getAttribute('href') === id));
+    $$('.nav-more').forEach(m => m.classList.toggle('active', !!m.querySelector('.nav-drop-link.active')));
   });
 }, { rootMargin: '-45% 0px -50% 0px' });
-NAV_ITEMS.forEach(([, h]) => { const el = $(h); if (el) spy.observe(el); });
+NAV_ALL.forEach(([, h]) => { const el = $(h); if (el) spy.observe(el); });
 
 /* ══════════════════════════════════════════════════════ HERO BITS */
 if ($('#availBadge')) $('#availBadge').textContent = DATA.identity.availability;
@@ -132,6 +218,17 @@ renderMarquee();
 /* ═══════════════════════════════════════════════════════ ABOUT */
 function renderAbout() {
   const nav = $('#storyNav'), panels = $('#storyPanels');
+  const factsEl = $('#aboutFacts');
+  if (factsEl) factsEl.innerHTML = (DATA.story.facts || []).map(f => `
+    <div class="fact">
+      <span class="fact-ico" aria-hidden="true">${ico(f.i || 'sparkle', 1.7)}</span>
+      <div class="fact-body">
+        <div class="fact-v">${esc(f.v)}</div>
+        <div class="fact-l">${esc(f.l)}</div>
+        <p class="fact-d">${esc(f.d)}</p>
+      </div>
+    </div>`).join('');
+
   nav.innerHTML = DATA.story.tabs.map((t, i) =>
     `<button class="story-tab ${i === 0 ? 'on' : ''}" role="tab" data-t="${t.id}"
              aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">
@@ -161,20 +258,19 @@ function renderAbout() {
   });
 
   const rail = $('#journeyRail'); if (!rail) return;
-  rail.innerHTML = DATA.story.journey.map(j => `
+  rail.innerHTML = DATA.story.journey.map((j, i) => `
     <div class="jnode">
-      <div class="yr">${esc(j.yr)}</div>
-      <div class="tt">${esc(j.t)}</div>
-      <div class="dd">${esc(j.d)}</div>
+      <span class="j-marker" aria-hidden="true">${ico(j.i || 'star', 1.8)}</span>
+      <article class="j-card">
+        <div class="j-top">
+          <span class="yr">${esc(j.yr)}</span>
+          <span class="j-idx" aria-hidden="true">${nfmt(i + 1)}</span>
+        </div>
+        <div class="tt">${esc(j.t)}</div>
+        <div class="dd">${esc(j.d)}</div>
+        ${j.tags ? `<div class="j-tags">${j.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>` : ''}
+      </article>
     </div>`).join('');
-
-  /* RTL: a horizontally scrollable grid starts at scrollLeft 0, which in RTL is
-     the RIGHT edge in some engines and the LEFT in others. Pin it to the first
-     milestone explicitly so the timeline always begins at the beginning. */
-  requestAnimationFrame(() => {
-    const rtl = document.documentElement.dir === 'rtl';
-    rail.scrollLeft = rtl ? rail.scrollWidth : 0;
-  });
 
   const jio = new IntersectionObserver(e => {
     if (!e[0].isIntersecting) return;
@@ -201,7 +297,7 @@ function renderSkills() {
       const n = d.cats.reduce((a, c) => a + ((DATA.skills[c] || []).length), 0);
       return `<button class="dom-tab ${d === activeDomain ? 'on' : ''}" role="tab"
                 data-d="${esc(d.id)}" aria-selected="${d === activeDomain}">
-                ${esc(d.t)}<span class="ct">${n}</span></button>`;
+                ${esc(d.t)}<span class="ct">${nfmt(n)}</span></button>`;
     }).join('');
   }
 
@@ -214,10 +310,12 @@ function renderSkills() {
   }
 
   function paintCats() {
-    catsEl.innerHTML = activeDomain.cats.map(c =>
-      `<button class="chip ${c === activeCat ? 'on' : ''}" role="tab"
+    catsEl.innerHTML = activeDomain.cats.map(c => {
+      const key = 'cat.' + c, label = T(key);
+      return `<button class="chip ${c === activeCat ? 'on' : ''}" role="tab"
          data-c="${esc(c)}" aria-selected="${c === activeCat}">
-         ${esc(c)}<span class="ct">${(DATA.skills[c] || []).length}</span></button>`).join('');
+         ${esc(label === key ? c : label)}<span class="ct">${nfmt((DATA.skills[c] || []).length)}</span></button>`;
+    }).join('');
   }
 
   function paintGrid() {
@@ -225,10 +323,13 @@ function renderSkills() {
     grid.innerHTML = list.map((s, i) => `
       <article class="skill-card spot" data-tilt style="animation:panelIn .5s ${i * 40}ms both var(--ease)">
         <div class="row">
-          <span class="sk-ico">${esc(s.k)}</span>
-          <span class="lvl">${s.lvl}%</span>
+          <span class="sk-ico${s.logo ? ' has-logo' : ''}" aria-hidden="true">${
+            s.logo ? logoTile(s.logo, 'sk-logo') : esc(s.k)}</span>
+          <span class="sk-meta">
+            <span class="lvl">${nfmt(s.lvl)}%</span>
+            <span class="yrs">${T('skill.yrs', { n: nfmt(s.yrs) })}</span>
+          </span>
         </div>
-        <span class="yrs">${s.yrs}y</span>
         <h3>${esc(s.n)}</h3>
         <p class="small" style="margin-top:6px;font-size:.78rem;line-height:1.5">${esc(s.note)}</p>
         <div class="bar"><i data-w="${s.lvl}"></i></div>
@@ -268,17 +369,55 @@ function renderSkills() {
   }
 }
 
+function renderToolDir() {
+  const el = $('#toolDir');
+  if (!el) return;
+  const groups = DATA.toolDirectory?.groups || [];
+  el.innerHTML = `
+    <div class="tool-head">
+      <span class="eyebrow mono"><b>${esc(T('tool.eyebrow'))}</b></span>
+      <h3 class="h3">${esc(T('tool.h'))}</h3>
+      <p class="small">${esc(T('tool.note'))}</p>
+    </div>
+    <div class="tool-groups">${groups.map(g => `
+      <section class="tool-group">
+        <div class="tool-group-head">
+          <h4 class="h4">${esc(g.t)}</h4><span class="ct">${nfmt(g.items.length)}</span>
+        </div>
+        <div class="tool-grid">${g.items.map(t => {
+          const slug = TOOL_LOGOS[t];
+          const color = slug && TOOL_COLORS[slug];
+          const mono = esc(TOOL_MONO[t] || t.split(/\s+/).map(w => w.replace(/[^A-Za-z]/g, '')[0] || '').join('').slice(0, 2).toUpperCase());
+          return `<div class="tool-app${slug ? '' : ' tool-app--mono'}"${color ? ` style="--tc:${color}"` : ''}>
+            <span class="tool-ico">${slug ? logoTile(slug, 'tool-logo') : `<b aria-hidden="true">${mono}</b>`}</span>
+            <span class="tool-name">${esc(t)}</span>
+          </div>`;
+        }).join('')}</div>
+      </section>`).join('')}</div>`;
+}
+
 /* ══════════════════════════════════════════════ HYBRID CORE */
 function renderHybrid() {
   const el = $('#hybGrid'); if (!el || !DATA.hybrid) return;
+
+  /* the shared core panel that every layer sits on */
+  const core = DATA.core || {};
+  const set = (sel, html) => { const n = $(sel); if (n) n.innerHTML = html; };
+  set('#coreLabel', esc(core.label || ''));
+  set('#coreTitle', esc(core.title || ''));
+  set('#coreText', esc(core.p || ''));
+  set('#corePills', (core.pills || []).map(p => `<li>${esc(p)}</li>`).join(''));
+
   el.innerHTML = DATA.hybrid.map(h => `
     <article class="card hyb spot edge">
       <div class="hyb-top">
         <span class="hyb-ico">${ico(h.i, 1.9)}</span>
+        <span class="hyb-k mono">${esc(h.k || '')}</span>
         <span class="hyb-n">${esc(h.n)}</span>
       </div>
       <h3>${esc(h.t)}</h3>
       <p>${esc(h.d)}</p>
+      ${h.items ? `<ul class="hyb-inside">${h.items.map(it => `<li>${ico('check', 2.4)}<span>${esc(it)}</span></li>`).join('')}</ul>` : ''}
       <div class="hyb-tags">${h.tags.map(t => `<span class="tag tag--blue">${esc(t)}</span>`).join('')}</div>
     </article>`).join('');
 }
@@ -286,6 +425,17 @@ function renderHybrid() {
 /* ═════════════════════════════════════════════════════ EXPERIENCE */
 function renderExperience() {
   const list = $('#xpList'); if (!list) return;
+
+  /* the whole road in one strip: click a stop to jump to its card */
+  const route = $('#xpRoute');
+  if (route) {
+    route.innerHTML = DATA.experience.map((x, i) => `
+      <button type="button" class="xp-stop" data-i="${i}">
+        <span class="xp-stop-m">${esc(x.mark)}</span>
+        <span class="xp-stop-t">${esc(x.when)}</span>
+      </button>`).join('');
+  }
+
   list.innerHTML = DATA.experience.map(x => `
     <article class="xp" data-reveal>
       <div class="card xp-card spot edge">
@@ -317,20 +467,64 @@ function renderExperience() {
   }, { rootMargin: '-25% 0px -35% 0px' });
   nodes.forEach(n => io.observe(n));
   observeReveals(list);
+
+  if (route) route.onclick = e => {
+    const b = e.target.closest('.xp-stop'); if (!b) return;
+    nodes[+b.dataset.i]?.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'center' });
+  };
 }
 
 /* ══════════════════════════════════════════════ LEADERSHIP */
 function renderLeadership() {
   const el = $('#leadList'); if (!el || !DATA.leadership) return;
-  el.innerHTML = DATA.leadership.map(l => `
-    <article class="lead spot">
-      <div class="lead-n">${ico(l.i, 2)}<span>${esc(l.n)}</span></div>
-      <div>
+  const flow = $('#leadFlow');
+  const U = DATA.leadUi || {};
+
+  if (flow) {
+    flow.setAttribute('aria-label', U.flow || '');
+    flow.innerHTML = DATA.leadership.map((l, i) => `
+      <button type="button" class="lead-step" role="tab" aria-selected="${i === 0}" data-i="${i}">
+        <span class="lead-step-ico">${ico(l.i, 2)}</span>
+        <span class="lead-step-n mono">${esc(l.n)}</span>
+        <span class="lead-step-t">${esc(l.s || l.t)}</span>
+      </button>`).join('');
+  }
+  el.innerHTML = DATA.leadership.map((l, i) => `
+    <article class="card lead spot edge" data-reveal data-i="${i}">
+      <div class="lead-side">
+        <span class="lead-ico">${ico(l.i, 2)}</span>
+        <span class="lead-n mono">${esc(l.n)}</span>
+      </div>
+      <div class="lead-main">
         <h3>${esc(l.t)}</h3>
         <p>${esc(l.d)}</p>
+        ${l.q ? `<blockquote class="lead-q">${esc(l.q)}</blockquote>` : ''}
+        ${l.out ? `<div class="lead-out">
+          <span class="lead-out-h mono">${esc(U.out || '')}</span>
+          <ul>${l.out.map(o => `<li>${ico('check', 2.4)}<span>${esc(o)}</span></li>`).join('')}</ul>
+        </div>` : ''}
+        <div class="lead-tags">${l.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
       </div>
-      <div class="lead-tags">${l.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
     </article>`).join('');
+
+  const cards = $$('.lead', el);
+  const steps = flow ? $$('.lead-step', flow) : [];
+  const setActive = i => {
+    steps.forEach((s, j) => { s.classList.toggle('on', j === i); s.setAttribute('aria-selected', String(j === i)); });
+    cards.forEach((c, j) => c.classList.toggle('on', j === i));
+  };
+  if (flow) flow.onclick = e => {
+    const b = e.target.closest('.lead-step'); if (!b) return;
+    const i = +b.dataset.i; setActive(i);
+    cards[i]?.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'center' });
+  };
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => {
+      es.forEach(en => { if (en.isIntersecting) setActive(+en.target.dataset.i); });
+    }, { rootMargin: '-40% 0px -45% 0px' });
+    cards.forEach(c => io.observe(c));
+  }
+  observeReveals(el);
 }
 
 /* ═══════════════════════════════════════════════════════ PROJECTS */
@@ -339,14 +533,16 @@ function renderProjects() {
   const domains = DATA.projectDomains || [];
   const ALL = T('work.all') || 'All';
 
-  /* ── level 1: four 3D domain gateways ─────────────────────────────────── */
+  if (!grid || !filters || !search) return;
+
+  /* ── level 1: portfolio categories ──────────────────────────────────── */
   function paintDomains() {
     filters.innerHTML = domains.map(d => {
       const items = DATA.projects.filter(p => p.cat === d.cat);
-      const spec = items[0];
+      const spec = items.find(p => p.img && img(p.img));
       return `
       <article class="domain" data-d="${esc(d.id)}" style="--acc:${d.accent}">
-        ${spec ? `<span class="dom-spec"><img src="${img(spec.img)}" alt="" loading="eager" decoding="async" width="1200" height="675"></span>` : ''}
+        ${spec ? `<span class="dom-spec"><img src="${img(spec.img)}" alt="" loading="eager" decoding="async" width="1200" height="675"></span>` : '<span class="dom-spec dom-spec--ph" aria-hidden="true"></span>'}
         <span class="dom-layer">
           <span class="dom-head">
             <span class="dom-ico">${ico(d.icon, 1.9)}</span>
@@ -356,7 +552,7 @@ function renderProjects() {
           <p>${esc(d.d)}</p>
           <span class="dom-tags">${d.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</span>
           <span class="dom-refs">
-            ${d.refs.map(r => `<a class="dom-ref" href="${esc(r.u)}" target="_blank" rel="noopener noreferrer"
+            ${(d.refs || []).map(r => `<a class="dom-ref" href="${esc(r.u)}" target="_blank" rel="noopener noreferrer"
                  title="${esc(r.d)}" onclick="event.stopPropagation()">${ico('arrow', 2)}${esc(r.n)}</a>`).join('')}
           </span>
           <span class="dom-foot">
@@ -389,28 +585,29 @@ function renderProjects() {
 
   function cardHTML(p, i) {
     return `
-    <article class="proj ${p.wide ? 'wide' : ''} spot" data-id="${p.id}" data-cat="${esc(p.cat)}"
+    <article class="proj ${p.wide ? 'wide' : ''} ${p.placeholder ? 'proj--ph' : ''} spot" data-id="${p.id}" data-cat="${esc(p.cat)}"
              style="--i:${i}"
-             data-cursor="${esc(T('work.caseCursor'))}" tabindex="0" role="button"
-             aria-label="${esc(p.title)}"
-             data-search="${esc((p.title + ' ' + p.cat + ' ' + p.desc + ' ' + p.stack.join(' ')).toLowerCase())}">
-      <div class="proj-media">
-        <img src="${img(p.img)}" alt="${esc(p.title)} — ${esc(T('work.coverAlt'))}"
+             ${p.cs ? `data-cursor="${esc(T('work.caseCursor'))}" tabindex="0" role="button" aria-label="${esc(p.title)}"` : ''}
+             data-search="${esc((p.title + ' ' + p.cat + ' ' + p.desc + ' ' + (p.stack || []).join(' ')).toLowerCase())}">
+      <div class="proj-media ${p.img ? '' : 'proj-media--ph'}">
+        ${p.img ? `<img src="${img(p.img)}" alt="${esc(p.title)} — ${esc(T('work.coverAlt'))}"
              loading="${i < 4 ? 'eager' : 'lazy'}" decoding="async" width="1200" height="675"
              onerror="this.closest('.proj-media')?.classList.add('img-failed')"
-             style="${lqip(p.img) ? `background:url('${lqip(p.img)}') center/cover no-repeat` : 'background:var(--surface-2)'}">
-        <span class="proj-cat">${esc(p.cat)}</span>
-        <span class="proj-yr">${esc(p.yr)}</span>
+             style="${lqip(p.img) ? `background:url('${lqip(p.img)}') center/cover no-repeat` : 'background:var(--surface-2)'}">` : `<span class="proj-ph-ico" aria-hidden="true">${ico('layers', 1.4)}</span>`}
+        <span class="proj-cat">${esc(pcat(p.cat))}</span>
+        ${p.yr ? `<span class="proj-yr">${esc(p.yr)}</span>` : ''}
       </div>
       <div class="proj-body">
-        <h3 class="h3">${esc(p.title)}<span class="arw">${ico('arrow', 2.4)}</span></h3>
+        <h3 class="h3">${esc(p.title)}${p.cs ? `<span class="arw">${ico('arrow', 2.4)}</span>` : ''}</h3>
         <p class="proj-desc">${esc(p.desc)}</p>
+        ${p.placeholder ? `<span class="tag proj-status">${esc(T('work.phBadge'))}</span><p class="small proj-ph-note">${esc(T('work.ph'))}</p>` : ''}
         <div class="proj-foot">
           <div class="proj-metrics">
-            ${p.metrics.map(m => `<div class="metric"><div class="mv"><b>${esc(m.v)}</b></div><div class="ml">${esc(m.l)}</div></div>`).join('')}
+            ${(p.metrics || []).map(m => `<div class="metric"><div class="mv"><b>${esc(m.v)}</b></div><div class="ml">${esc(m.l)}</div></div>`).join('')}
           </div>
-          <div class="proj-stack">${p.stack.slice(0, 4).map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+          <div class="proj-stack">${(p.stack || []).slice(0, 4).map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
         </div>
+        ${p.u ? `<a class="btn btn--ghost btn--sm proj-link" href="${esc(p.u)}" target="_blank" rel="noopener noreferrer" data-cursor="${esc(T('work.view'))}">${esc(T('work.view'))} ${ico('arrow', 2.2)}</a>` : ''}
       </div>
     </article>`;
   }
@@ -420,7 +617,7 @@ function renderProjects() {
     const d = domains.find(x => x.id === openDomain);
     let items = DATA.projects.filter(p => p.cat === d.cat);
     if (q) items = items.filter(p =>
-      (p.title + ' ' + p.desc + ' ' + p.stack.join(' ')).toLowerCase().includes(q));
+      (p.title + ' ' + p.desc + ' ' + (p.stack || []).join(' ')).toLowerCase().includes(q));
 
     grid.className = 'dom-panel on';
     grid.innerHTML = `
@@ -468,7 +665,7 @@ function renderProjects() {
       if (!q) { if (openDomain) paintPanel(); return; }
       // searching jumps straight to results across every domain
       const hits = DATA.projects.filter(p =>
-        (p.title + ' ' + p.cat + ' ' + p.desc + ' ' + p.stack.join(' ')).toLowerCase().includes(q));
+        (p.title + ' ' + p.cat + ' ' + p.desc + ' ' + (p.stack || []).join(' ')).toLowerCase().includes(q));
       grid.className = 'dom-panel on';
       grid.innerHTML = `
         <div class="dom-panel-head" style="--acc:var(--blue)">
@@ -487,30 +684,21 @@ function renderProjects() {
   });
 
   grid.addEventListener('click', e => {
-    const c = e.target.closest('.proj'); if (c) openCase(c.dataset.id);
+    const c = e.target.closest('.proj[role="button"]'); if (c) openCase(c.dataset.id);
   });
   grid.addEventListener('keydown', e => {
     if (e.key !== 'Enter' && e.key !== ' ') return;
-    const c = e.target.closest('.proj'); if (c) { e.preventDefault(); openCase(c.dataset.id); }
+    const c = e.target.closest('.proj[role="button"]'); if (c) { e.preventDefault(); openCase(c.dataset.id); }
   });
 
   paintDomains();
   grid.innerHTML = '';
   grid.className = 'dom-panel';
-}
 
-/* ══════════════════════════════════════════════ LEADERSHIP */
-function renderLeadership() {
-  const el = $('#leadList'); if (!el || !DATA.leadership) return;
-  el.innerHTML = DATA.leadership.map(l => `
-    <article class="lead spot">
-      <div class="lead-n">${ico(l.i, 2)}<span>${esc(l.n)}</span></div>
-      <div>
-        <h3>${esc(l.t)}</h3>
-        <p>${esc(l.d)}</p>
-      </div>
-      <div class="lead-tags">${l.tags.map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
-    </article>`).join('');
+  const conf = $('#projConf');
+  if (conf) conf.innerHTML = `<span class="proj-conf-ico">${ico('shield', 1.9)}</span>
+    <p>${esc(T('work.conf'))}</p>
+    <a class="btn btn--ghost btn--sm" href="#services">${esc(T('work.confCta'))} ${ico('arrow', 2.2)}</a>`;
 }
 
 /* ═══════════════════════════════════════════════════════ PROJECTS */
@@ -519,14 +707,14 @@ const sheet = $('#sheet'), sheetBack = $('#sheetBack');
 let lastFocus = null;
 
 function openCase(id) {
-  const p = DATA.projects.find(x => x.id === id); if (!p) return;
+  const p = DATA.projects.find(x => x.id === id); if (!p?.cs) return;
   const cs = p.cs;
   lastFocus = document.activeElement;
 
   sheet.innerHTML = `
     <div class="sheet-close">
       <div style="display:flex;align-items:center;gap:12px;min-width:0">
-        <span class="tag tag--blue tag--dot">${esc(p.cat)}</span>
+        <span class="tag tag--blue tag--dot">${esc(pcat(p.cat))}</span>
         <span class="small" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(p.title)}</span>
       </div>
       <div style="display:flex;gap:8px">
@@ -607,120 +795,334 @@ function openCase(id) {
 function closeCase() {
   sheet.classList.remove('on'); sheetBack.classList.remove('on');
   document.documentElement.classList.remove('is-locked');
-  history.replaceState(null, '', '#work');
+  history.replaceState(null, '', location.hash.startsWith('#post-') || location.hash === '#blog' ? '#blog' : '#work');
   lastFocus && lastFocus.focus();
 }
 // The case-study sheet only exists on pages that list projects.
 if (sheetBack) sheetBack.addEventListener('click', closeCase);
 
 /* ═════════════════════════════════════════════════════ GITHUB */
+let GH_LIVE = null;
+const GH_LANG_COLORS = { HTML: '#e34f26', Dart: '#00b4ab', TypeScript: '#3178c6', Kotlin: '#7f52ff', JavaScript: '#f7df1e', CSS: '#663399', Python: '#3776ab', 'C++': '#00599c' };
+const ghLocale = () => (window.__locale && window.__locale()) || window.__LOCALE__ || document.documentElement.lang || 'fa';
+function ghDate(iso) {
+  try {
+    return new Date(iso).toLocaleDateString(ghLocale() === 'fa' ? 'fa-IR' : 'en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+  } catch (_) { return String(iso || '').slice(0, 10); }
+}
+
 function renderGithub() {
-  if (!$('#ghStats')) return;
-  const G = DATA.github;
+  if (!$('#ghRepos')) return;
+  const G = DATA.github || {};
+  const repos = G.repos || [];
+  const status = $('#ghStatus'), stats = $('#ghStats'), langs = $('#ghLangs'), list = $('#ghRepos');
+  if (!list) return;
 
-  /* deterministic pseudo-random heatmap (stable across reloads) */
-  const heat = $('#heat');
-  let seed = 20260727;
-  const rnd = () => (seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff;
-  let cells = '';
-  for (let w = 0; w < 53; w++) {
-    for (let d = 0; d < 7; d++) {
-      const weekend = d === 0 || d === 6;
-      const r = rnd() * (weekend ? .55 : 1.25);
-      const l = r > .95 ? 4 : r > .7 ? 3 : r > .45 ? 2 : r > .2 ? 1 : 0;
-      cells += `<i${l ? ` data-l="${l}"` : ''} title="${Math.round(r * 11)} contributions"></i>`;
-    }
+  function paintStatus(live, at) {
+    if (!status) return;
+    status.className = 'gh-status ' + (live ? 'online' : 'offline');
+    status.innerHTML = `<span class="pulse-dot" aria-hidden="true"></span><span>${esc(T(live ? 'gh.liveOn' : 'gh.liveOff'))}</span>` +
+      (live && at ? `<span class="gh-at mono">${esc(T('gh.updated'))} ${esc(ghDate(at))}</span>` : '');
   }
-  heat.innerHTML = cells;
 
-  $('#ghStats').innerHTML = G.stats.map(s =>
-    `<div class="gh-stat"><div class="v">${esc(s.v)}</div><div class="k">${esc(s.k)}</div></div>`).join('');
-
-  $('#langBar').innerHTML = G.langs.map(l =>
-    `<i style="width:0;background:${l.c}" data-w="${l.p}" title="${esc(l.n)} ${l.p}%"></i>`).join('');
-  const lio = new IntersectionObserver(e => {
-    if (!e[0].isIntersecting) return;
-    $$('#langBar i').forEach(i => i.style.width = i.dataset.w + '%');
-    lio.disconnect();
-  }, { threshold: .5 });
-  const lb = $('#langBar'); if (lb) lio.observe(lb);
-
-  $('#langKeys').innerHTML = G.langs.map(l =>
-    `<div class="lang-key"><span class="lang-dot" style="background:${l.c}"></span>${esc(l.n)}<b>${l.p}%</b></div>`).join('');
-
-  $('#ghRepos').innerHTML = G.repos.map(r => `
-    <a class="repo" href="https://github.com/${esc(G.user)}/${esc(r.n)}" target="_blank" rel="noopener noreferrer">
-      <span class="repo-ico">${ico('code', 2)}</span>
-      <span style="flex:1;min-width:0">
-        <span class="nm">${esc(r.n)} <span class="tag" style="font-size:.6rem;padding:2px 7px">Public</span></span>
-        <span class="ds">${esc(r.d)}</span>
-        <span class="mt">
-          <span><span class="lang-dot" style="background:${r.c}"></span>${esc(r.l)}</span>
-          <span>${ico('star', 2)}${esc(r.s)}</span>
-          <span>${ico('fork', 2)}${esc(r.f)}</span>
+  function paintRepos(items) {
+    list.innerHTML = items.map(r => `
+      <a class="repo" href="${esc(r.u)}" target="_blank" rel="noopener noreferrer">
+        ${r.shot && img(r.shot)
+          ? `<span class="repo-shot"><img src="${img(r.shot)}" alt="${esc(r.n)} — ${esc(T('work.coverAlt'))}" loading="lazy" decoding="async" width="320" height="180"></span>`
+          : `<span class="repo-ico">${ico('code', 2)}</span>`}
+        <span style="flex:1;min-width:0">
+          <span class="nm">${esc(r.n)}${(r.s || 0) > 0 ? `<span class="tag repo-star">${ico('star', 2)} ${nfmt(r.s)}</span>` : ''}</span>
+          <span class="ds">${esc(r.d)}</span>
+          <span class="mt">
+            ${r.l ? `<span><span class="lang-dot" style="background:${esc(r.c || '#8b9bb4')}"></span>${esc(r.l)}</span>` : ''}
+            ${r.at ? `<span>${ico('clock', 2)}${esc(T('gh.updated'))} ${esc(ghDate(r.at))}</span>` : ''}
+          </span>
         </span>
-      </span>
-    </a>`).join('');
+      </a>`).join('');
+  }
 
-  $('#ghActivity').innerHTML = G.activity.map(a =>
-    `<li><span class="ic">${ico(a.i, 2)}</span><span>${a.t}</span><span class="dt">${esc(a.d)}</span></li>`).join('');
+  function paintStats(s) {
+    if (!stats) return;
+    const cells = s ? [
+      { v: nfmt(s.count), k: T('gh.statRepos') },
+      { v: nfmt(s.stars), k: T('gh.statStars') },
+      { v: nfmt(s.followers), k: T('gh.statFollowers') },
+      { v: ghDate(s.latest), k: T('gh.statUpdated') },
+    ].map(c => `<div class="gh-stat"><div class="v">${esc(c.v)}</div><div class="k">${esc(c.k)}</div></div>`).join('') : '';
+    stats.innerHTML = cells +
+      `<div class="gh-livefoot"><a href="https://github.com/${esc(G.user)}" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">${ico('github', 1.8)} ${esc(T('gh.profile'))}</a>
+       <p class="small">${esc(T('gh.livenote'))}</p></div>`;
+  }
+
+  const langColor = (items, l) => (items.find(r => r.l === l) || {}).c || GH_LANG_COLORS[l] || '#8b9bb4';
+
+  function paintLangs(items) {
+    if (!langs) return;
+    const counts = {};
+    items.forEach(r => { if (r.l) counts[r.l] = (counts[r.l] || 0) + 1; });
+    const keys = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+    const total = keys.reduce((n, k) => n + counts[k], 0) || 1;
+    if (!keys.length) { langs.innerHTML = ''; return; }
+    langs.innerHTML = `<div class="gh-langs-head"><span class="eyebrow mono"><b>${esc(T('gh.langsTitle'))}</b></span></div>
+      <div class="lang-bar">${keys.map(k => `<i style="width:${(counts[k] / total * 100).toFixed(1)}%;background:${esc(langColor(items, k))}"></i>`).join('')}</div>
+      <div class="lang-keys">${keys.map(k => `<div class="lang-key"><span class="lang-dot" style="background:${esc(langColor(items, k))}"></span>${esc(k)}<b>${nfmt(counts[k])}</b></div>`).join('')}</div>`;
+  }
+
+  const localize = item => {
+    const known = repos.find(x => String(x.n).toLowerCase() === String(item.n).toLowerCase());
+    return {
+      n: item.n,
+      d: known ? known.d : T('gh.publicRepo'),
+      l: item.l || (known && known.l) || '',
+      c: (known && known.c) || GH_LANG_COLORS[item.l] || '#8b9bb4',
+      shot: (known && known.shot) || '',
+      u: item.u, s: item.s || 0, at: item.at || '',
+    };
+  };
+
+  if (GH_LIVE) {
+    paintStatus(true, GH_LIVE.latest);
+    paintStats(GH_LIVE);
+    paintLangs(GH_LIVE.repos.map(localize));
+    paintRepos(GH_LIVE.repos.map(localize));
+    return;
+  }
+
+  paintStatus(false);
+  paintStats(null);
+  paintLangs(repos);
+  paintRepos(repos);
+
+  if (typeof fetch !== 'function') return;
+  const api = 'https://api.github.com';
+  const headers = { Accept: 'application/vnd.github+json' };
+  const timeout = new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 7000));
+  Promise.race([Promise.all([
+    fetch(`${api}/users/${encodeURIComponent(G.user)}`, { headers }).then(r => { if (!r.ok) throw new Error('user ' + r.status); return r.json(); }),
+    fetch(`${api}/users/${encodeURIComponent(G.user)}/repos?sort=updated&per_page=100`, { headers }).then(r => { if (!r.ok) throw new Error('repos ' + r.status); return r.json(); }),
+  ]), timeout]).then(([user, raw]) => {
+    const items = (Array.isArray(raw) ? raw : [])
+      .filter(r => r.name && r.name.toLowerCase() !== String(G.user).toLowerCase())
+      .map(r => ({ n: r.name, l: r.language || '', u: r.html_url, s: r.stargazers_count || 0, at: r.updated_at || '' }))
+      .sort((a, b) => String(b.at).localeCompare(String(a.at)));
+    if (!items.length) return;
+    GH_LIVE = {
+      repos: items,
+      count: user.public_repos || items.length,
+      stars: items.reduce((n, r) => n + (r.s || 0), 0),
+      followers: user.followers || 0,
+      latest: items[0].at,
+    };
+    if (!$('#ghRepos')) return;
+    paintStatus(true, GH_LIVE.latest);
+    paintStats(GH_LIVE);
+    paintLangs(items.map(localize));
+    paintRepos(items.map(localize));
+  }).catch(() => { /* offline or rate-limited: the cached list stays */ });
 }
 
 /* ══════════════════════════════════════════════════════ BLOG */
 function renderBlog() {
-  if (!$('#blogGrid')) return;
-  $('#blogGrid').innerHTML = DATA.posts.map(p => `
-    <article class="card post spot edge" data-cursor="Read" tabindex="0">
+  const grid = $('#blogGrid'); if (!grid) return;
+  grid.innerHTML = DATA.posts.map((p, i) => `
+    <article class="card post spot edge" data-post="${i}" role="button" tabindex="0" data-cursor="${esc(T('blog.read'))}" aria-label="${esc(p.t)}">
       <div class="ptop">
         <span class="cat">${esc(p.cat)}</span>
-        <span class="rt">${ico('clock', 2)}${p.rt} ${esc(T('blog.min'))}</span>
+        <span class="rt">${ico('clock', 2)}${nfmt(p.rt)} ${esc(T('blog.min'))}</span>
       </div>
       <h3>${esc(p.t)}</h3>
       <p>${esc(p.d)}</p>
-      ${p.code ? `<div class="code-peek">
-        <span class="tk-com">// production incident, Q2 2026</span><br>
-        <span class="tk-key">const</span> <span class="tk-var">users</span> = <span class="tk-key">await</span> <span class="tk-fn">loadMany</span>(<span class="tk-var">ids</span>);
-        <span class="tk-com">// 1 query, not N</span>
-      </div>` : ''}
       <div class="pfoot">
         ${p.tags.map(t => `<span class="tag" style="font-size:.66rem;padding:3px 8px">${esc(t)}</span>`).join('')}
         <span class="dt">${esc(p.dt)}</span>
       </div>
+      <span class="post-more">${esc(T('blog.read'))} ${ico('arrow', 2.2)}</span>
     </article>`).join('');
 
-  $('#blogGrid').addEventListener('click', e => {
-    if (e.target.closest('.post')) toast(T('toast.blog'));
-  });
+  const open = e => {
+    const c = e.target.closest('.post[data-post]'); if (!c) return;
+    openPost(+c.dataset.post);
+  };
+  grid.onclick = open;
+  grid.onkeydown = e => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    if (e.target.closest('.post[data-post]')) { e.preventDefault(); open(e); }
+  };
+}
+
+/* Full-note reader in the same sheet used for case studies. */
+function openPost(i) {
+  const p = DATA.posts[i]; if (!p || !sheet) return;
+  lastFocus = document.activeElement;
+  const blocks = (p.body || []).map(b => {
+    if (typeof b === 'string') return `<p>${esc(b)}</p>`;
+    if (b.h) return `<h3 class="h3">${esc(b.h)}</h3>`;
+    if (b.l) return `<ul>${b.l.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+    return '';
+  }).join('');
+  sheet.innerHTML = `
+    <div class="sheet-close">
+      <div style="display:flex;align-items:center;gap:12px;min-width:0">
+        <span class="tag tag--blue tag--dot">${esc(T('sec.writing'))}</span>
+        <span class="small" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(p.cat)}</span>
+      </div>
+      <button class="icon-btn" id="sheetX" aria-label="${esc(T('cs.close'))}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <article class="post-sheet">
+      <div class="post-meta">
+        <span class="cat">${esc(p.cat)}</span>
+        <span class="rt">${ico('clock', 2)}${nfmt(p.rt)} ${esc(T('blog.min'))}</span>
+        <span class="dt">${esc(p.dt)}</span>
+      </div>
+      <h2 class="h1 balance">${esc(p.t)}</h2>
+      <p class="cs-sub">${esc(p.d)}</p>
+      <div class="post-body">${blocks}</div>
+      <div class="post-tags">${(p.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join('')}</div>
+      <div class="post-foot">
+        <a href="#contact" class="btn btn--glow" id="postContact">${esc(T('cs.discuss'))} ${ico('arrow', 2.2)}</a>
+      </div>
+    </article>`;
+  sheetBack.classList.add('on');
+  sheet.classList.add('on');
+  document.documentElement.classList.add('is-locked');
+  sheet.scrollTop = 0;
+  sheet.focus();
+  history.replaceState(null, '', '#blog');
+  $('#sheetX').onclick = closeCase;
+  $('#postContact').onclick = e => {
+    e.preventDefault(); closeCase();
+    setTimeout(() => $('#contact').scrollIntoView({ behavior: 'smooth' }), 380);
+  };
 }
 
 /* ════════════════════════════════════════════════════ SERVICES */
 function renderServices() {
-  if (!$('#svcGrid')) return;
-  $('#svcGrid').innerHTML = DATA.services.map(s => `
-    <article class="card svc spot edge ${s.feature ? 'svc--feature' : ''}">
-      ${s.feature ? `<span class="svc-flag">${esc(T('svc.flag'))}</span>` : ''}
-      <span class="svc-ico">${ico(s.i, 1.9)}</span>
-      <h3>${esc(s.t)}</h3>
-      <p>${esc(s.d)}</p>
-      <ul>${s.f.map(f => `<li>${ico('check', 2.6)}<span>${esc(f)}</span></li>`).join('')}</ul>
-      <div class="price"><b>${esc(s.p)}</b><span>${esc(s.u)}</span></div>
-      <a href="#contact" class="btn ${s.feature ? 'btn--glow' : 'btn--ghost'} btn--sm" style="margin-top:16px">
-        ${esc(T('svc.enquire'))} ${ico('arrow', 2.2)}</a>
-    </article>`).join('');
+  const grid = $('#svcGrid'); if (!grid) return;
+  const svcs = DATA.services || [];
+  const groups = DATA.serviceGroups || [];
+  const UI = DATA.svcUi || {};
+  const gname = id => (groups.find(g => g.id === id) || {}).t || '';
+  const filt = $('#svcFilter');
+  let active = 'all';
 
-  $('#faqGrid').innerHTML = DATA.faq.map(f => `
-    <div><h4 class="h4" style="margin-bottom:8px">${esc(f.q)}</h4>
-    <p class="small" style="line-height:1.65">${esc(f.a)}</p></div>`).join('');
+  const cta = `<article class="card svc svc--cta spot edge">
+      <span class="svc-ico">${ico('msg', 1.9)}</span>
+      <div class="svc-cta-body"><h3>${esc(T('svc.idea'))}</h3><p>${esc(T('svc.ideap'))}</p></div>
+      <a href="#contact" class="btn btn--glow btn--sm">${esc(T('svc.talk'))} ${ico('arrow', 2.2)}</a>
+    </article>`;
+
+  function paint() {
+    const shown = svcs.map((s, i) => ({ s, i })).filter(({ s }) => active === 'all' || s.g === active);
+    grid.innerHTML = shown.map(({ s, i }) => `
+      <article class="card svc spot edge ${s.feature ? 'svc--feature' : ''}">
+        <div class="svc-top">
+          <span class="svc-ico">${ico(s.i, 1.9)}</span>
+          ${s.feature ? `<span class="svc-flag">${esc(T('svc.flag'))}</span>` : ''}
+          <span class="svc-n mono">${nfmt(String(i + 1).padStart(2, '0'))}</span>
+        </div>
+        ${s.g ? `<span class="svc-g mono">${esc(gname(s.g))}</span>` : ''}
+        <h3>${esc(s.t)}</h3>
+        <p>${esc(s.d)}</p>
+        ${s.p ? `<div class="svc-price"><span class="k mono">${esc(T('svc.price'))}</span><b>${esc(s.p)}</b></div>` : ''}
+        <ul>${s.f.map(f => `<li>${ico('check', 2.6)}<span>${esc(f)}</span></li>`).join('')}</ul>
+        <a href="#contact" class="btn ${s.feature ? 'btn--glow' : 'btn--ghost'} btn--sm svc-go">
+          ${esc(T('svc.enquire'))} ${ico('arrow', 2.2)}</a>
+      </article>`).join('') + cta;
+  }
+
+  if (filt) {
+    filt.setAttribute('aria-label', UI.all || '');
+    filt.innerHTML = `<button type="button" class="svc-chip on" data-g="all">${esc(UI.all || '')}<b>${nfmt(svcs.length)}</b></button>` +
+      groups.map(g => `<button type="button" class="svc-chip" data-g="${esc(g.id)}">${esc(g.t)}<b>${nfmt(svcs.filter(s => s.g === g.id).length)}</b></button>`).join('');
+    filt.onclick = e => {
+      const b = e.target.closest('.svc-chip'); if (!b || b.dataset.g === active) return;
+      active = b.dataset.g;
+      $$('.svc-chip', filt).forEach(c => c.classList.toggle('on', c === b));
+      paint();
+    };
+  }
+  paint();
+
+  /* indicative cost bands — visible before any card is opened */
+  const priceBox = $('#svcPricing');
+  if (priceBox) {
+    const bands = DATA.pricing || [];
+    priceBox.innerHTML = `<div class="svc-price-head">
+        <span class="eyebrow mono"><b>${esc(UI.pricingT || '')}</b></span>
+        <p class="small">${esc(UI.pricingP || '')}</p>
+      </div>
+      <div class="svc-price-grid">${bands.map(b => `
+        <div class="svc-price-card" style="--acc:${esc(b.c || '#4c8dff')}">
+          <span class="sv-t">${esc(b.t)}</span>
+          <b class="sv-v">${esc(b.v)}</b>
+          <span class="sv-d">${esc(b.d)}</span>
+        </div>`).join('')}</div>`;
+  }
+
+  const faqTitle = $('#faqTitle'); if (faqTitle) faqTitle.textContent = UI.faq || '';
+  const faqEb = $('#faqEyebrow'); if (faqEb) faqEb.textContent = UI.faq || '';
+  const faqP = $('#faqP'); if (faqP) faqP.textContent = UI.faqP || '';
+  const faqBox = $('#faqGrid');
+  if (faqBox) {
+    faqBox.innerHTML = DATA.faq.map((f, i) => `
+      <div class="faq-item${i === 0 ? ' open' : ''}">
+        <button type="button" class="faq-q" id="faqQ${i}" aria-expanded="${i === 0}" aria-controls="faqA${i}">
+          <span class="faq-n mono">${nfmt(String(i + 1).padStart(2, '0'))}</span>
+          <span class="faq-qt">${esc(f.q)}</span>
+          <span class="faq-ic" aria-hidden="true">${ico('plus', 2)}</span>
+        </button>
+        <div class="faq-a" id="faqA${i}" role="region" aria-labelledby="faqQ${i}"><div><p>${esc(f.a)}</p></div></div>
+      </div>`).join('');
+    faqBox.onclick = e => {
+      const b = e.target.closest('.faq-q'); if (!b) return;
+      const item = b.closest('.faq-item');
+      const wasOpen = item.classList.contains('open');
+      $$('.faq-item', faqBox).forEach(it => {
+        it.classList.remove('open');
+        const q = it.querySelector('.faq-q'); if (q) q.setAttribute('aria-expanded', 'false');
+      });
+      if (!wasOpen) { item.classList.add('open'); b.setAttribute('aria-expanded', 'true'); }
+    };
+  }
 }
 
 /* ═══════════════════════════════════════════════════ TESTIMONIALS */
 function renderTestimonials() {
   const track = $('#tstTrack'), dots = $('#tstDots');
-  const T = DATA.testimonials;
-  track.innerHTML = T.map(t => `
+  if (!track || !dots) return;
+  const entries = DATA.testimonials;
+  const nav = $('.tst-nav');
+  if (nav) nav.hidden = !entries.length;
+  if (!entries.length) {
+    const U = DATA.tstUi || {};
+    track.innerHTML = `
+      <div class="tst-slide">
+        <div class="card tst-card tst-empty spot edge">
+          <span class="tst-quote-mark" aria-hidden="true">“</span>
+          <div class="tst-empty-body">
+            <span class="eyebrow mono"><b>${esc(U.kicker || '')}</b></span>
+            <h3 class="h3">${esc(U.title || '')}</h3>
+            <p class="tst-empty-p">${esc(T('tst.empty'))}</p>
+            <div class="tst-steps">${(U.steps || []).map(st => `
+              <div class="tst-step">
+                <span class="tst-step-ico">${ico(st.i, 1.9)}</span>
+                <div><b>${esc(st.t)}</b><small>${esc(st.d)}</small></div>
+              </div>`).join('')}</div>
+            ${U.cta ? `<a href="#contact" class="btn btn--ghost btn--sm">${esc(U.cta)} ${ico('arrow', 2.2)}</a>` : ''}
+          </div>
+        </div>
+      </div>`;
+    track.style.transform = '';
+    dots.innerHTML = '';
+    window.__tstGo = () => {};
+    return;
+  }
+  track.innerHTML = entries.map(t => `
     <div class="tst-slide">
       <div class="card tst-card spot edge">
-        <div class="stars">${Array(5).fill(`<svg viewBox="0 0 24 24" fill="currentColor">${window.__PF ? '' : ''}<path d="M12 2l2.9 6.3 6.6.8-4.9 4.6 1.3 6.7L12 17l-5.9 3.4 1.3-6.7L2.5 9.1l6.6-.8z"/></svg>`).join('')}</div>
         <p class="tst-quote">${esc(t.q)}</p>
         <div class="tst-who">
           <img src="${img(t.av, 256)}" alt="${esc(t.n)}" width="50" height="50" decoding="async"
@@ -731,13 +1133,13 @@ function renderTestimonials() {
       </div>
     </div>`).join('');
 
-  dots.innerHTML = T.map((_, i) =>
+  dots.innerHTML = entries.map((_, i) =>
     `<button role="tab" class="${i === 0 ? 'on' : ''}" aria-label="Testimonial ${i + 1}"></button>`).join('');
 
   let idx = 0, timer;
   const rtl = () => document.documentElement.dir === 'rtl';
   function go(i) {
-    idx = (i + T.length) % T.length;
+    idx = (i + entries.length) % entries.length;
     track.style.transform = `translateX(${rtl() ? '' : '-'}${idx * 100}%)`;
     $$('button', dots).forEach((d, k) => d.classList.toggle('on', k === idx));
     restart();
@@ -771,16 +1173,6 @@ function renderContact() {
      errors over a form that just succeeded. Bind once. */
   if ($('#contactForm').dataset.bound) return;
   $('#contactForm').dataset.bound = '1';
-  const slots = ['Mon 10:00', 'Mon 15:00', 'Tue 11:00', 'Wed 09:30', 'Wed 16:00', 'Thu 14:00'];
-  $('#slots').innerHTML = slots.map((s, i) => {
-    const [d, t] = s.split(' ');
-    return `<button class="slot" data-s="${esc(s)}"><b>${d}</b><small>${t} GMT+3</small></button>`;
-  }).join('');
-  $('#slots').addEventListener('click', e => {
-    const b = e.target.closest('.slot'); if (!b) return;
-    $$('.slot').forEach(s => s.classList.toggle('on', s === b));
-    toast(`${T('toast.slot')}: ${esc(b.dataset.s)}${T('toast.slot2')}`);
-  });
 
   const form = $('#contactForm');
   const setBad = (el, bad) => el.closest('.field').classList.toggle('bad', bad);
@@ -885,25 +1277,25 @@ window.__resume = downloadResume;
 
   const KB = [
     { k: ['who', 'about', 'tell me about', 'introduce', 'bio', 'summary'],
-      a: `<b>Salar Havizari</b> is a full stack developer and software architect based in Istanbul with <b>8+ years</b> of experience.<br><br>He currently serves as Principal Software Architect at Northwind Systems, where he owns technical direction for a multi-tenant B2B platform used by 340 enterprise customers.<ul><li>74 products delivered</li><li>12M+ users served</li><li>99.99% uptime maintained</li></ul>His focus is systems that stay fast and maintainable as they grow.` },
+      a: `<b>Salar Havizari</b> is a software developer and digital product builder. He turns ideas and real business problems into websites, web applications, mobile apps and complete software products — from requirements and design to architecture, programming and delivery.<br><br>His background starts with robotics and programming at an early age. He has lived in several countries for more than ten years and has worked with companies, factories and businesses on websites, apps, software systems and automation. He works both hands-on and as a technical lead.` },
     { k: ['tech', 'technolog', 'stack', 'tools', 'languages', 'skills', 'use'],
-      a: `His core stack:<ul><li><b>Frontend</b> — React, Next.js, TypeScript, Tailwind, Three.js</li><li><b>Backend</b> — Node.js, Python, PostgreSQL, GraphQL, Kafka</li><li><b>Cloud</b> — AWS, Kubernetes, Docker, Terraform, Vercel</li></ul>Deepest expertise is React and Next.js (6–7 years each) plus distributed systems architecture. He also works in Go and Rust for performance-critical services.` },
+      a: `Main areas:<ul><li><b>Web</b> — React, Next.js, TypeScript, JavaScript, Tailwind CSS, Node.js</li><li><b>Mobile</b> — Android (Kotlin, Java), iOS (Swift), Flutter / Dart</li><li><b>Data & backend</b> — PostgreSQL, MySQL, SQLite, REST APIs, Python</li><li><b>AI & automation</b> — LLM integration, AI agents, RAG, workflow automation</li></ul>He also works with desktop software, business and management systems, and with web performance and accessibility.` },
     { k: ['project', 'best', 'work', 'portfolio', 'built', 'case study', 'showcase'],
-      a: `Three that best show his range:<ul><li><b>Nebula Analytics</b> — 4B events/month, cut reporting from 4 hours to 0.4 seconds</li><li><b>Atlas Mesh</b> — open source service mesh, 4.2k stars, 38ms failover</li><li><b>ARIA Assistant</b> — RAG system resolving 71% of support tickets with a 0.3% hallucination rate</li></ul>Every project has a full case study — click any card in the Work section.` },
+      a: `The work section lists real, public work in three areas: <b>web</b> (this bilingual website, the Tabriz Metro website, the VASL CRM platform), <b>mobile</b> (the Tabriz Metro offline app, its Myket release and the DILBIL language studio) and <b>robotics</b> (line-following and firefighter robots, a robotic hand and machine-vision experiments). Several NFT projects, financial/trading software and factory automation systems are confidential and not listed publicly. Public code is at <b>github.com/saliqeek</b>.` },
     { k: ['hire', 'available', 'availab', 'free', 'work with', 'rate', 'cost', 'price', 'budget'],
-      a: `Yes — he is <b>available for Q4 2026</b> and taking two new engagements.<br><br>Typical rates:<ul><li>Architecture consulting — €1,600/day</li><li>Advisory — €400/hour</li><li>Project delivery — from €8,000</li></ul>Engagements usually start with a paid two-week discovery. Use the contact form or book a call in the Contact section.` },
+      a: `He is currently <b>accepting select projects</b>.<br><br>Indicative cost bands are listed in the Services section: €5k – €15k for a website, a simple app, a small automation or advisory; €15k – €50k for a complete product, a business system or an AI feature; €50k – €150k for a large platform. The final number is agreed after the scope is reviewed.` },
     { k: ['experience', 'career', 'job', 'worked', 'company', 'history'],
-      a: `Career path:<ul><li><b>2024–now</b> Principal Software Architect, Northwind Systems</li><li><b>2022–2024</b> Senior Full Stack Engineer, Lumen Labs</li><li><b>2020–2022</b> Full Stack Developer, Meridian Digital</li><li><b>2018–2020</b> Independent / freelance</li></ul>Highlights include cutting p95 latency from 840ms to 96ms and reducing cloud spend by $1.2M annually.` },
+      a: `Salar started with robotics and programming as a child, moved into computer programming at 12 and Android development at 17, and began building independent products at 18. Later he worked on automation and digital transformation, and then on AI products and agents.<br><br>He has lived in several countries for more than ten years and has worked with companies, factories and businesses on websites, apps, software systems and automation. Detailed employment history is not listed publicly.` },
     { k: ['contact', 'email', 'reach', 'talk', 'call', 'message'],
-      a: `Best routes:<ul><li>Email — <b>hello@salarhavizari.com</b></li><li>Book a 30-minute discovery call in the Contact section</li><li>LinkedIn or GitHub @salarhavizari</li></ul>He replies to every serious enquiry within one business day (GMT+3).` },
+      a: `Ways to get in touch:<ul><li>Email — <b>hello@salarhavizari.com</b></li><li>Contact form in the Contact section</li><li>GitHub — <b>github.com/saliqeek</b></li></ul>Response time depends on the project and is not guaranteed to a fixed number of hours.` },
     { k: ['ai', 'llm', 'machine learning', 'rag', 'openai', 'gpt'],
-      a: `AI is a significant part of his practice. He built <b>ARIA</b>, a production RAG assistant handling 18k tickets/month with grounding verification that keeps hallucinations at 0.3%.<br><br>His approach: retrieval quality and honest refusal paths matter far more than prompt engineering. Every system ships with an evaluation harness.` },
+      a: `AI and intelligent automation are a growing part of his work: LLM integration, AI agents, multi-agent workflows, RAG systems, AI assistants and automation of business processes. He builds AI features into real products rather than as standalone demos.` },
     { k: ['performance', 'speed', 'fast', 'optimis', 'optimiz', 'lighthouse', 'core web'],
-      a: `Performance is a specialty. On <b>Orbit Commerce</b> he took time-to-interactive from 6.2s to 1.1s and cut the JS bundle by 87% — mobile conversion rose 34%.<br><br>His view: performance is accessibility. A heavy bundle is a door closed to anyone on an older device.` },
+      a: `He cares about web performance and accessibility: fast loading, small bundles, responsive layouts and keyboard-accessible interfaces. Performance work is part of how he builds websites and web apps, not an afterthought.` },
     { k: ['design', 'ui', 'ux', 'figma', 'accessib'],
-      a: `He works as an engineer who designs. Comfortable in Figma, builds design systems, and treats WCAG AA as the floor rather than the ceiling.<br><br>On <b>Vault Banking</b> the accessibility work — data freshness timestamps added for low-vision users — became the most praised feature across all demographics.` },
+      a: `He works on both design and engineering: UI/UX, wireframes, prototypes, design systems and responsive interfaces, with accessibility (WCAG AA) as a goal. He can take a product from an initial idea to a designed, working interface.` },
     { k: ['this site', 'this website', 'portfolio site', 'how did you build', 'built this'],
-      a: `This site is the deliverable itself.<ul><li>Custom 3D hero rendered on canvas — no library</li><li>Fully hand-written design system, zero UI frameworks</li><li>Assets optimised 18MB → 1MB as WebP with blur-up placeholders</li><li>Dark/light, EN/FA with RTL, ⌘K palette, CMS dashboard</li></ul>The production Next.js 15 source with Prisma and NextAuth ships alongside it.` },
+      a: `This site is a hand-built static portfolio with Persian and English pages, right-to-left support, a dark/light theme, a command palette and an admin demo. The assistant you are using runs fully in your browser from a small fixed knowledge base, so it only answers from the content shown on this site.` },
   ];
 
   function answer(q) {
@@ -915,7 +1307,7 @@ window.__resume = downloadResume;
         if (hits > sf) { sf = hits; bf = e; }
       });
       if (bf) return bf.a;
-      return 'می‌توانم دربارهٔ <b>سوابق</b>، <b>فناوری‌ها</b>، <b>پروژه‌ها</b>، <b>تجربه</b>، <b>در دسترس بودن</b> و <b>نرخ‌ها</b>ی سالار پاسخ دهم.<br><br>مثلاً بپرسید:<ul><li>«از چه فناوری‌هایی استفاده می‌کند؟»</li><li>«بهترین پروژه‌هایش را نشان بده»</li><li>«آیا برای همکاری در دسترس است؟»</li></ul>';
+      return 'پاسخ‌های من از فهرست ثابت اطلاعات همین صفحه می‌آید: <b>پیشینه</b>، <b>فناوری‌ها</b>، <b>پروژه‌ها</b>، <b>تجربه</b>، <b>وضعیت همکاری</b> و <b>راه تماس</b>. اگر پاسخ پرسش این‌جا نباشد، حدس نمی‌زنم و صریح می‌گویم.<br><br>مثلاً بپرسید:<ul><li>«از چه فناوری‌هایی استفاده می‌کند؟»</li><li>«پروژه‌هایش را نشان بده»</li><li>«آیا برای همکاری در دسترس است؟»</li></ul>';
     }
     let best = null, score = 0;
     KB.forEach(e => {
@@ -923,7 +1315,7 @@ window.__resume = downloadResume;
       if (hits > score) { score = hits; best = e; }
     });
     if (best) return best.a;
-    return `I can speak to Salar's <b>background</b>, <b>tech stack</b>, <b>projects</b>, <b>experience</b>, <b>availability</b> and <b>rates</b>.<br><br>Try asking:<ul><li>"What technologies does he use?"</li><li>"Show me his best projects"</li><li>"Is he available for hire?"</li></ul><i style="opacity:.7">In production this routes to the OpenAI API with a retrieval layer over the same content.</i>`;
+    return `I answer from this site's <b>fixed knowledge base</b>: background, tech stack, projects, experience, availability and contact. If something is not covered here, I will say so rather than guess.<br><br>Try asking:<ul><li>"What technologies does he use?"</li><li>"Show me his projects"</li><li>"Is he available for hire?"</li></ul>`;
   }
 
   function add(who, html) {
@@ -1021,6 +1413,7 @@ window.__resume = downloadResume;
     setTimeout(() => {
       if (kind === 'nav') { const el = $(val); el && el.scrollIntoView({ behavior: 'smooth' }); }
       else if (kind === 'case') openCase(val);
+      else if (kind === 'post') openPost(+val);
       else if (kind === 'act') {
         if (val === 'theme') window.__toggleTheme();
         else if (val === 'lang') window.__toggleLang();
@@ -1131,7 +1524,7 @@ function renderAdmin() {
       <table class="tbl"><thead><tr><th>${esc(T('admin.title'))}</th><th>${esc(T('admin.cat'))}</th><th>${esc(T('admin.year'))}</th><th>${esc(T('admin.status'))}</th><th></th></tr></thead>
       <tbody>${DATA.projects.map(p => `<tr>
         <td style="font-weight:550;color:var(--ink)">${esc(p.title)}</td>
-        <td>${esc(p.cat)}</td><td>${esc(p.yr)}</td>
+        <td>${esc(pcat(p.cat))}</td><td>${esc(p.yr)}</td>
         <td><span class="badge-st st-live">${esc(T('admin.pub'))}</span></td>
         <td><button class="icon-btn" aria-label="Edit ${esc(p.title)}" style="width:30px;height:30px">${ico('edit', 2)}</button></td>
       </tr>`).join('')}</tbody></table>`,
@@ -1253,7 +1646,7 @@ function renderAdmin() {
   const s1 = 'color:#4c8dff;font-size:15px;font-weight:700';
   const s2 = 'color:#7d879e;font-size:11px';
   console.log('%c◆ SALAR HAVIZARI', s1);
-  console.log('%cFull Stack Developer · Software Architect · Creative Technologist', s2);
+  console.log('%cTechnology Entrepreneur · Digital Product Builder', s2);
   console.log('%c\nLooking under the hood? I like you already.\nEverything here is hand-built — no UI framework, no template.\n\n→ hello@salarhavizari.com\n→ Try the Konami code. Or press ⌘K.\n', s2);
 
   /* triple-click the logo */
@@ -1278,7 +1671,7 @@ window.__render = {
   stats: renderStats, roles: renderRoles, marquee: renderMarquee,
   all() {
     runRenderers([renderStats.bind(null, { animate: false }), renderRoles, renderMarquee,
-                  renderAbout, renderSkills, renderHybrid, renderExperience,
+                  renderAbout, renderSkills, renderToolDir, renderHybrid, renderExperience,
                   renderLeadership, renderProjects, renderGithub, renderBlog,
                   renderServices, renderTestimonials, renderContact, renderAdmin]);
     observeReveals();
@@ -1301,7 +1694,7 @@ function runRenderers(list) {
   }
 }
 
-runRenderers([renderAbout, renderSkills, renderHybrid, renderExperience,
+runRenderers([renderAbout, renderSkills, renderToolDir, renderHybrid, renderExperience,
               renderLeadership, renderProjects, renderGithub, renderBlog,
               renderServices, renderTestimonials, renderContact, renderAdmin]);
 

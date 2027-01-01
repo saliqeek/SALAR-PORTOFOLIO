@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#080a12"/><stop offset="1" stop-color="#05060b"/></linearGradient>
+<radialGradient id="gl" cx="72%" cy="45%" r="55%"><stop offset="0" stop-color="#34d399" stop-opacity=".30"/><stop offset="1" stop-color="#34d399" stop-opacity="0"/></radialGradient>
+<radialGradient id="gl2" cx="10%" cy="95%" r="55%"><stop offset="0" stop-color="#22d3ee" stop-opacity=".18"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient>
+<pattern id="gr" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0v48" fill="none" stroke="#ffffff" stroke-opacity=".05" stroke-width="1"/></pattern>
+<linearGradient id="ln" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>
+</defs>
+<rect width="1200" height="675" fill="url(#bg)"/>
+<rect width="1200" height="675" fill="url(#gr)"/>
+<rect width="1200" height="675" fill="url(#gl)"/>
+<rect width="1200" height="675" fill="url(#gl2)"/>
+<rect x="64" y="62" width="5" height="22" rx="2.5" fill="url(#ln)"/>
+<text x="82" y="79" font-family="ui-monospace, 'Cascadia Mono', Consolas, monospace" font-size="15" letter-spacing="3" fill="#93a0b8">ROBOTICS · ELECTRONICS</text>
+<text x="64" y="566" font-family="'Segoe UI', 'Inter', system-ui, sans-serif" font-size="72" font-weight="700" letter-spacing="-2" fill="#f3f6fc">LINE FOLLOWER</text>
+<rect x="64" y="596" width="120" height="4" rx="2" fill="url(#ln)"/>
+<g transform="translate(600 350)" fill="none" stroke-width="3"><path d="M-200 90 C-120 -110 120 -110 200 90" stroke="#22d3ee" opacity=".6" stroke-dasharray="4 12"/><rect x="-70" y="30" width="140" height="80" rx="18" stroke="#34d399"/><circle cx="-40" cy="118" r="16" stroke="#34d399"/><circle cx="40" cy="118" r="16" stroke="#34d399"/><path d="M-28 70 H28" stroke="#22d3ee"/><circle cx="0" cy="70" r="9" fill="#22d3ee" stroke="none"/></g>
+</svg>

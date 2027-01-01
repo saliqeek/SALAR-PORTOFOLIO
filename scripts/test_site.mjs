@@ -45,7 +45,7 @@ const stubCtx = new Proxy({}, {
 const dom = new JSDOM(html, {
   runScripts: 'dangerously',
   pretendToBeVisual: true,
-  url: LOCALE === 'en' ? 'https://salarhavizari.com/en' : 'https://salarhavizari.com/',
+  url: LOCALE === 'en' ? 'https://hvprofile.loc.cc/en' : 'https://hvprofile.loc.cc/',
   virtualConsole: vc,
   beforeParse(w) {
     w.HTMLCanvasElement.prototype.getContext = () => stubCtx;
@@ -87,7 +87,7 @@ const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 
 /* ── structure */
-ok('title set', L(/سالار حویزری/, /Salar Havizari/).test(document.title));
+ok('title set', L(/سالار حاویزری/, /Salar Havizari/).test(document.title));
 ok('JSON-LD present', $('script[type="application/ld+json"]'));
 ok('JSON-LD parses', (() => {
   try { JSON.parse($('script[type="application/ld+json"]').textContent); return true; }
@@ -108,47 +108,126 @@ ok('header avatar present and resolvable', (() => {
   return fs.existsSync(path.resolve(PAGE_DIR, src.replace(/^\//, '')));
 })(), 'nav avatar must point at a real file on disk');
 
-ok('nav links rendered', $$('.nav-link').length === 10, `got ${$$('.nav-link').length}`);
+ok('primary nav links rendered', $$('.nav-links > .nav-link').length === 5, `got ${$$('.nav-links > .nav-link').length}`);
+ok('nav "more" dropdown holds 5 sections', $$('#navLinks .nav-drop-link').length === 5, `got ${$$('#navLinks .nav-drop-link').length}`);
+ok('all 10 section links reachable from the header', $$('#navLinks a[href]').length === 10);
 ok('drawer rendered', $$('#drawer a').length >= 10);
-ok('hero stats rendered', $$('#heroStats .stat').length === 4);
 ok('roles rendered', $$('#roleTrack b').length === 4);
 ok('marquee rendered', $$('#marquee span').length >= 30);
 ok('story tabs', $$('.story-tab').length === 4);
 ok('story panels', $$('.story-panel').length === 4);
+ok('about facts strip', $$('#aboutFacts .fact').length === 4, `${$$('#aboutFacts .fact').length}`);
 ok('journey nodes', $$('.jnode').length === 8, `${$$('.jnode').length}`);
+ok('journey cards have tags', $$('.jnode .j-tags .tag').length >= 16);
+ok('journey has markers', $$('.jnode .j-marker svg').length === 8);
 ok('skill domains', $$('.dom-tab').length === 4, `${$$('.dom-tab').length}`);
-ok('skill categories in domain', $$('#skillCats .chip').length === 4, `${$$('#skillCats .chip').length}`);
-ok('skill cards', $$('#skillGrid .skill-card').length === 7, `${$$('#skillGrid .skill-card').length}`);
-ok('experience cards', $$('.xp').length === 4);
-ok('hybrid cards', $$('.hyb').length === 3, `${$$('.hyb').length}`);
+ok('skill categories in domain', $$('#skillCats .chip').length === 5, `${$$('#skillCats .chip').length}`);
+ok('skill cards', $$('#skillGrid .skill-card').length === 9, `${$$('#skillGrid .skill-card').length}`);
+ok('experience cards', $$('.xp').length === 8, `${$$('.xp').length}`);
+ok('experience route stops', $$('#xpRoute .xp-stop').length === 8, `${$$('#xpRoute .xp-stop').length}`);
+ok('hybrid cards', $$('.hyb').length === 4, `${$$('.hyb').length}`);
+ok('product core hub', $$('#corePills li').length === 5 && $('#coreTitle').textContent.trim().length > 0);
+ok('product core layer lists', $$('#hybrid .hyb-inside li').length >= 20, `${$$('#hybrid .hyb-inside li').length}`);
 ok('leadership rows', $$('.lead').length === 6, `${$$('.lead').length}`);
+ok('leadership step rail', $$('#leadFlow .lead-step').length === 6, `${$$('#leadFlow .lead-step').length}`);
+ok('leadership deliverables', $$('#leadList .lead-out li').length >= 18, `${$$('#leadList .lead-out li').length}`);
 ok('leadership has tags', $$('.lead-tags .tag').length >= 20);
 ok('hybrid has tags', $$('.hyb-tags .tag').length >= 12);
-ok('domain gateways', $$('.domain').length === 5, `${$$('.domain').length}`);
+ok('domain gateways', $$('.domain').length === 3, `${$$('.domain').length}`);
 ok('projects collapsed by default', $$('.proj').length === 0, `${$$('.proj').length} showing`);
-ok('gateways carry reference sites', $$('.dom-ref').length >= 15, `${$$('.dom-ref').length}`);
-ok('gateways show project counts', $$('.dom-count b').length === 5);
-ok('all 50 projects reachable', (() => {
+ok('gateways show project counts', $$('.dom-count b').length === 3);
+ok('all 10 real projects reachable', (() => {
   const seen = new Set();
-  for (const d of ['hw', 'sw', 'ai', 'ops', 'web']) {
+  for (const d of ['web', 'mobile', 'robotics']) {
     const b = document.querySelector(`.domain[data-d="${d}"]`);
+    if (!b) return false;
     b.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
     $$('.proj').forEach(p => seen.add(p.dataset.id));
     const back = $('#domClose'); if (back) back.click();
   }
-  return seen.size === 50;
+  return seen.size === 10;
 })(), 'reachable project count');
-ok('github heatmap cells', $$('#heat i').length === 371, `got ${$$('#heat i').length}`);
-ok('github stats', $$('#ghStats .gh-stat').length === 4);
-ok('github repos', $$('#ghRepos .repo').length === 5);
-ok('language keys', $$('#langKeys .lang-key').length === 6);
-ok('activity items', $$('#ghActivity li').length === 5);
+ok('every project has a real cover', (() => {
+  const bad = [];
+  for (const d of ['web', 'mobile', 'robotics']) {
+    const b = document.querySelector(`.domain[data-d="${d}"]`);
+    b.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+    $$('.proj').forEach(p => { if (!p.querySelector('.proj-media img')) bad.push(p.dataset.id); });
+    const back = $('#domClose'); if (back) back.click();
+  }
+  return bad.length === 0;
+})(), 'project cover missing');
+ok('public projects link to their source', (() => {
+  document.querySelector('.domain[data-d="web"]').dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  const n = $$('.proj .proj-link[target="_blank"]').length;
+  const back = $('#domClose'); if (back) back.click();
+  return n === 3;
+})());
+ok('confidential work note present', /[\u0600-\u06FF]|confidential/i.test($('#projConf')?.textContent || ''));
+ok('github profile link', $$('#ghStats a').length === 1);
+ok('github repos', $$('#ghRepos .repo').length === 6, `${$$('#ghRepos .repo').length}`);
+ok('github status pill present', /online|offline|آنلاین|آفلاین/i.test($('#ghStatus')?.textContent || ''));
+ok('tool directory renders groups inside skills', $$('#skills #toolDir .tool-group').length === 3);
+ok('skills carry brand logos', $$('#skillGrid .sk-logo').length >= 6, `${$$('#skillGrid .sk-logo').length}`);
+ok('skill logo files exist', (() => {
+  const bad = [];
+  $$('#skillGrid .sk-logo, #toolDir .tool-logo').forEach(el => {
+    const m = (el.getAttribute('style') || '').match(/url\('([^']+)'\)/);
+    if (!m) return bad.push('no url');
+    const p = path.resolve(PAGE_DIR, m[1].replace(/^\//, ''));
+    if (!fs.existsSync(p)) bad.push(m[1]);
+  });
+  return bad.length === 0;
+})(), 'logo masks must point at real SVG files on disk');
+ok('tool chips carry logos', $$('#toolDir .tool-logo').length >= 20, `${$$('#toolDir .tool-logo').length}`);
 ok('blog posts', $$('#blogGrid .post').length === 6);
-ok('services', $$('#svcGrid .svc').length === 5);
-ok('faq items', $$('#faqGrid > div').length === 3);
-ok('testimonials', $$('.tst-slide').length === 4);
-ok('testimonial dots', $$('#tstDots button').length === 4);
-ok('booking slots', $$('#slots .slot').length === 6);
+ok('blog cards are readable', $$('#blogGrid .post .post-more').length === 6);
+ok('blog note opens in the sheet', (() => {
+  const post = $('#blogGrid .post[data-post="0"]');
+  post.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  const on = $('#sheet').classList.contains('on');
+  const text = $('#sheet .post-body')?.textContent || '';
+  const title = $('#sheet h2')?.textContent || '';
+  if ($('#sheetX')) $('#sheetX').click();
+  return on && text.trim().length > 200 && title.trim().length > 5 && !$('#sheet').classList.contains('on');
+})());
+ok('services', $$('#svcGrid .svc').length === 13, `${$$('#svcGrid .svc').length}`);
+ok('faq items', $$('#faqGrid > .faq-item').length === 5, `${$$('#faqGrid > .faq-item').length}`);
+ok('faq heading', ($('#faqTitle')?.textContent || '').trim().length > 0);
+ok('faq is an accordion with the first item open', (() => {
+  const items = $$('#faqGrid .faq-item');
+  return items.length === 5 && items[0].classList.contains('open') &&
+    items[0].querySelector('.faq-q').getAttribute('aria-expanded') === 'true' &&
+    items.slice(1).every(i => i.querySelector('.faq-q').getAttribute('aria-expanded') === 'false');
+})());
+ok('faq toggles open one item at a time', (() => {
+  const items = $$('#faqGrid .faq-item');
+  items[1].querySelector('.faq-q').click();
+  const opened = items[1].classList.contains('open') && !items[0].classList.contains('open') &&
+    items[1].querySelector('.faq-q').getAttribute('aria-expanded') === 'true';
+  items[0].querySelector('.faq-q').click();
+  return opened && items[0].classList.contains('open');
+})());
+ok('service price bands shown on every service card', (() => {
+  document.querySelector('#svcFilter .svc-chip[data-g="all"]').click();
+  return $$('#svcGrid .svc-price').length === 12;
+})(), `${$$('#svcGrid .svc-price').length}`);
+ok('pricing guide band renders four ranges', $$('#svcPricing .svc-price-card').length === 4, `${$$('#svcPricing .svc-price-card').length}`);
+ok('service filter chips', $$('#svcFilter .svc-chip').length === 6, `${$$('#svcFilter .svc-chip').length}`);
+ok('services carry a group label', $$('#svcGrid .svc-g').length === 12, `${$$('#svcGrid .svc-g').length}`);
+ok('service filter works', (() => {
+  const chips = $$('#svcFilter .svc-chip');
+  const b = chips.find(c => c.dataset.g === 'ai');
+  if (!b) return false;
+  b.click();
+  const n = $$('#svcGrid .svc').length;
+  chips[0].click();
+  return n === 3 && $$('#svcGrid .svc').length === 13;
+})(), 'ai filter should show 2 services + CTA, then back to 13');
+ok('testimonials are empty, not invented', $$('.tst-slide').length === 1 && $$('.tst-empty').length === 1);
+ok('testimonial empty steps', $$('#voices .tst-step').length === 3, `${$$('#voices .tst-step').length}`);
+ok('testimonial dots hidden', $$('#tstDots button').length === 0);
+ok('no booking slots', !$('#slots'));
 ok('year filled', /^20\d\d$/.test($('#year').textContent));
 
 /* ── images resolve to real files */
@@ -162,36 +241,21 @@ imgs.forEach(i => {
 });
 ok('all <img> src exist on disk', missing.length === 0, missing.join(', '));
 
-// Covers are the first thing a reader sees in the work section. When every
-// one of them was loading="lazy" the section rendered as empty frames until
-// the reader scrolled — and under file:// they never resolved at all, which
-// looks exactly like "the images are broken". The first row must be eager.
-ok('first project covers load eagerly', (() => {
-  const b = document.querySelector('.domain[data-d="hw"]');
+// Reserved slots must not point at missing covers. They show a labelled
+// placeholder instead of a broken image.
+ok('placeholder slots have no broken image', (() => {
+  const b = document.querySelector('.domain[data-d="web"]');
   if (b) b.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
-  const im = $$('.proj-media img');
-  if (im.length < 4) return false;
-  const eager = im.slice(0, 4).every(i => i.getAttribute('loading') === 'eager');
+  const bad = $$('.proj--ph').filter(p => p.querySelector('.proj-media img')).length;
+  const hasNote = $$('.proj--ph .proj-ph-note').length === $$('.proj--ph').length;
   const back = $('#domClose'); if (back) back.click();
-  return eager;
-})(), 'above-the-fold covers must not wait for an intersection callback');
+  return bad === 0 && hasNote;
+})());
 
 // A cover that fails to decode should degrade to a labelled placeholder,
 // never to a black rectangle the reader reads as a broken page.
 ok('covers declare a failure fallback',
    /img-failed/.test(html), 'onerror handler + .img-failed style must both ship');
-// Every project must own its cover. Six covers rotating across forty projects
-// (the previous state) made unrelated projects look identical.
-ok('every project has a unique cover', (() => {
-  const srcs = new Set();
-  for (const d of ['hw', 'sw', 'ai', 'ops', 'web']) {
-    const b = document.querySelector(`.domain[data-d="${d}"]`);
-    if (b) b.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
-    $$('.proj-media img').forEach(i => srcs.add(i.getAttribute('src')));
-    const back = document.querySelector('#domClose'); if (back) back.click();
-  }
-  return srcs.size === 50;
-})());
 
 // An SVG with a raw '<' in a text node is invalid XML and renders as nothing,
 // while still returning HTTP 200 — so file existence alone proves little.
@@ -228,19 +292,12 @@ ok('covers honour reduced motion', (() => {
   return /prefers-reduced-motion/.test(t);
 })());
 
-ok('project content is 2026', (() => {
-  let txt = '';
-  for (const d of ['hw', 'sw', 'ai', 'ops', 'web']) {
-    const b = document.querySelector(`.domain[data-d="${d}"]`);
-    if (b) b.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
-    txt += $$('.proj-desc').map(e => e.textContent).join(' ') +
-           $$('.proj-stack .tag').map(e => e.textContent).join(' ');
-    const back = document.querySelector('#domClose'); if (back) back.click();
-  }
-  // themes that did not exist in the previous generation of the catalogue
-  const modern = ['RISC-V', 'CRA', 'SBOM', 'VLM', 'WebGPU', 'eBPF',
-                  'Post-Quantum', 'پساکوانتومی', 'Matter', 'TSN'];
-  return modern.filter(m => txt.includes(m)).length >= 5;
+ok('no project claims an unverified case study', (() => {
+  const b = document.querySelector('.domain[data-d="android"]');
+  if (b) b.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  const bad = $$('.proj[role="button"], .proj[data-cursor]').length;
+  const back = document.querySelector('#domClose'); if (back) back.click();
+  return bad === 0 && !/\u3010/.test(html);
 })());
 
 ok('all SVG covers are well-formed XML', (() => {
@@ -290,9 +347,9 @@ ok('toggle targets sibling page', navTarget !== null
    && navTarget.startsWith(L('en/', '../')), String(navTarget));
 
 
-// The catalogue is now two-level: four domain gateways, projects on demand.
+// The catalogue is now two-level: two category gateways, slots on demand.
 // Most project assertions need a domain opened first.
-const openDomain = (id = 'ai') => {
+const openDomain = (id = 'web') => {
   const b = document.querySelector(`.domain[data-d="${id}"]`);
   if (b) fire(b);
   return $$('.proj').length;
@@ -303,32 +360,34 @@ window.__setLocale(LOCALE);
 await new Promise(r => setTimeout(r, 350));
 
 // project filter
-const n = openDomain('ai');
-ok('domain opens its projects', n === 10, `${n} shown`);
+const n = openDomain('web');
+ok('domain opens its projects', n === 3, `${n} shown`);
 ok('domain panel has a close control', !!$('#domClose'));
 if ($('#domClose')) $('#domClose').click();
 
 // search
 const search = $('#projSearch');
-search.value = 'tauri';
+search.value = L('مترو', 'metro');
 search.dispatchEvent(new window.Event('input', { bubbles: true }));
 await new Promise(r => setTimeout(r, 250));
 const found = $$('.proj').filter(p => !p.classList.contains('gone'));
-ok('search spans all domains', found.length >= 1 && found.length < 50, `${found.length} results`);
+ok('search spans all domains', found.length === 3, `${found.length} results`);
 search.value = '';
 search.dispatchEvent(new window.Event('input', { bubbles: true }));
 await new Promise(r => setTimeout(r, 250));
 
-// case study sheet
-openDomain('sw');
-fire($('.proj[data-id="fleetops"]'));
-ok('case sheet opens', $('#sheet').classList.contains('on'));
-ok('case sheet has content', /Physical-AI Fleet|ناوگان هوش فیزیکی/.test($('#sheet').textContent));
-ok('case sheet has stack', /WebGPU/.test($('#sheet').textContent));
-ok('case sheet localised', L(/[\u0600-\u06FF]/, /real-time platform|autonomous devices/i).test($('#sheet').textContent));
-ok('case sheet 8 sections', ($('#sheet').textContent.match(/0[1-8]/g) || []).length >= 8);
-fire($('#sheetX'));
-ok('case sheet closes', !$('#sheet').classList.contains('on'));
+// real projects without a case study do not open an empty sheet
+openDomain('web');
+fire($('.proj[data-id="web-portfolio"]'));
+ok('project without a case study opens no sheet', !$('#sheet').classList.contains('on'));
+if ($('#domClose')) $('#domClose').click();
+
+// nav "More" dropdown opens and closes
+const moreBtn = $('.nav-more-btn');
+fire(moreBtn);
+ok('nav dropdown opens', $('.nav-more').classList.contains('open') && moreBtn.getAttribute('aria-expanded') === 'true');
+fire(moreBtn);
+ok('nav dropdown closes', !$('.nav-more').classList.contains('open') && moreBtn.getAttribute('aria-expanded') === 'false');
 
 // story tabs
 fire($$('.story-tab')[3]);
@@ -351,9 +410,9 @@ ok('all 18 categories reachable', (() => {
 fire($$('#skillCats .chip')[1]);
 ok('skill category switches', $$('#skillGrid .skill-card').length >= 4);
 
-// testimonials
-fire($('#tstNext'));
-ok('testimonial advances', $$('#tstDots button')[1].classList.contains('on'));
+// testimonials: an honest empty state, with no invented quotes
+ok('testimonials empty state shown', /[\u0600-\u06FF]|reference/i.test($('.tst-empty')?.textContent || ''));
+ok('testimonial arrows hidden when empty', !$('#tstNext') || $('.tst-nav').hidden);
 
 // command palette
 const kd = (key, opts = {}) => window.dispatchEvent(new window.KeyboardEvent('keydown',
@@ -362,9 +421,9 @@ kd('k', { metaKey: true });
 ok('cmdk opens', $('#cmdk').classList.contains('on'));
 ok('cmdk populated', $$('.cmdk-item').length > 10, `${$$('.cmdk-item').length} items`);
 const ci = $('#cmdkInput');
-ci.value = L('ناوگان', 'fleet');
+ci.value = L('مترو', 'metro');
 ci.dispatchEvent(new window.Event('input', { bubbles: true }));
-ok('cmdk searches', $$('.cmdk-item').length >= 1 && /Fleet|ناوگان/i.test($('#cmdkList').textContent));
+ok('cmdk searches', $$('.cmdk-item').length >= 1 && /Metro|مترو/i.test($('#cmdkList').textContent));
 kd('Escape');
 ok('cmdk closes', !$('#cmdk').classList.contains('on'));
 
@@ -453,7 +512,6 @@ ok('page: hero lede', inLang($('#heroLede').textContent));
 ok('page: hero buttons', inLang($('.hero-actions').textContent));
 ok('page: availability badge', inLang($('#availBadge').textContent));
 ok('page: roles', inLang(txt('#roleTrack b')));
-ok('page: stat labels', inLang(txt('#heroStats .l')));
 ok('page: about tabs', inLang(txt('.story-tab')));
 ok('page: about body', inLang($$('.story-panel')[0].textContent));
 ok('page: journey', inLang(txt('.jnode')));
@@ -463,14 +521,16 @@ ok('page: skill notes', inLang(txt('#skillGrid .small')));
 ok('page: experience', inLang(txt('.xp-card')));
 ok('page: hybrid core', inLang(txt('.hyb h3') + ' ' + txt('.hyb p')));
 ok('page: leadership', inLang(txt('.lead h3') + ' ' + txt('.lead p')));
-openDomain('ai');
+openDomain('web');
 ok('page: project descriptions', inLang(txt('.proj-desc')));
-ok('page: project categories', inLang(txt('.proj-cat')));
+ok('page: project titles', inLang(txt('.proj h3')));
+ok('page: project action links', inLang(txt('.proj-link')));
 if ($('#domClose')) $('#domClose').click();
 ok('page: blog', inLang($('#blogGrid').textContent));
 ok('page: services', inLang($('#svcGrid').textContent));
-ok('page: testimonials', inLang(txt('.tst-quote')));
-ok('page: github activity', inLang($('#ghActivity').textContent));
+ok('page: testimonials', inLang($('.tst-empty').textContent));
+ok('page: github repos', inLang($('#ghRepos').textContent));
+ok('page: tool directory', inLang($('#toolDir').textContent));
 ok('page: contact labels', inLang(txt('#contactForm label')));
 ok('page: form placeholder', inLang($('#fMsg').getAttribute('placeholder') || ''));
 ok('page: budget options', inLang($('#fBudget').textContent));
@@ -492,51 +552,17 @@ ok('page: every section heading localised', (() => {
   return bad.length === 0;
 })(), 'a heading rendering in the wrong language');
 
-ok('page: 50 projects across domains', (() => {
+ok('page: 10 real projects across three domains', (() => {
   let t = 0;
-  for (const d of ['hw','sw','ai','ops','web']) { t += openDomain(d); if ($('#domClose')) $('#domClose').click(); }
-  return t === 50;
+  for (const d of ['web','mobile','robotics']) { t += openDomain(d); if ($('#domClose')) $('#domClose').click(); }
+  return t === 10;
 })());
-ok('page: 4 testimonials', $$('.tst-slide').length === 4);
+ok('page: pricing band', inLang(txt('#svcPricing')));
+ok('page: faq accordion', inLang(txt('#faqGrid')));
+ok('page: project links have locale text', inLang(txt('.proj-conf')));
+ok('page: testimonials empty', $$('.tst-slide').length === 1 && $$('.tst-empty').length === 1);
 ok('page: skill cards render', $$('#skillGrid .skill-card').length >= 6);
-ok('page: heatmap intact', $$('#heat i').length === 371);
-
-// case study in the page language
-openDomain('ai');
-fire($('.proj[data-id="defectvision"]'));
-ok('page: case opens', $('#sheet').classList.contains('on'));
-ok('page: case subtitle', inLang($('.cs-sub')?.textContent || ''));
-ok('page: case section labels', inLang(txt('.cs-sec h3')));
-ok('page: case has facts', $$('.cs-fact').length >= 1);
-
-// Case studies were placeholder text for weeks. Assert real prose, and assert
-// it is per-project: identical copy across projects is the failure mode a
-// simple "not empty" check would miss.
-ok('case studies contain no placeholders', !/【/.test(html),
-   'unfilled 【...】 markers are shipping to readers');
-
-ok('case-study prose is per-project', (() => {
-  const seen = new Map();
-  for (const [dom, ids] of [['hw', ['kiln', 'vibe', 'gateway']],
-                            ['ai', ['defectvision', 'predmaint']],
-                            ['web', ['atelier', 'kinetik']]]) {
-    openDomain(dom);
-    for (const id of ids) {
-      const card = $(`.proj[data-id="${id}"]`);
-      if (!card) continue;
-      fire(card);
-      const challenge = $('.cs-sec p')?.textContent.trim() || '';
-      const arch = $('.cs-arch')?.textContent.trim() || '';
-      if (challenge.length < 120 || arch.length < 80) return false;
-      if (seen.has(challenge)) return false;      // duplicated across projects
-      seen.set(challenge, id);
-      fire($('#sheetX'));
-    }
-    if ($('#domClose')) $('#domClose').click();
-  }
-  return seen.size >= 6;
-})(), 'each project needs its own challenge text and architecture diagram');
-fire($('#sheetX'));
+ok('page: github lives only on the profile', $$('#ghStats a[href*="github.com/saliqeek"]').length === 1);
 
 // assistant answers in the page language
 fire($('#aiFab'));
@@ -561,7 +587,7 @@ kd('Escape');
 // gateways localised and functional
 ok('page: gateways localised', inLang($$('.domain h3').map(c => c.textContent).join(' ')));
 ok('page: gateway descriptions localised', inLang($$('.domain > .dom-layer > p').map(c => c.textContent).join(' ')));
-ok('page: gateway opens', openDomain('hw') === 10);
+ok('page: gateway opens', openDomain('web') === 3);
 if ($('#domClose')) $('#domClose').click();
 
 // admin localisation is asserted in scripts/test_admin.mjs
@@ -585,8 +611,8 @@ ok('og:locale correct', new RegExp(`og:locale" content="${L('fa_IR', 'en_US')}"`
 ok('og:image matches locale',
    L(/og:image" content="[^"]*og-image-fa\.jpg/, /og:image" content="[^"]*\/og-image\.jpg/).test(html));
 ok('canonical is self',
-   new RegExp(`canonical" href="https://salarhavizari\\.com/${LOCALE === 'en' ? 'en' : ''}"`).test(html));
-ok('JSON-LD name localised', L(/"name": "سالار حویزری"/, /"name": "Salar Havizari"/).test(html));
+   new RegExp(`canonical" href="https://hvprofile\\.loc\\.cc/${LOCALE === 'en' ? 'en' : ''}"`).test(html));
+ok('JSON-LD name localised', L(/"name": "سالار حاویزری"/, /"name": "Salar Havizari"/).test(html));
 ok('JSON-LD inLanguage order',
    new RegExp(`"inLanguage": \\["${LOCALE}"`).test(html));
 ok('preloader localised', L(/در حال آماده‌سازی/, /Initialising/).test(html));
@@ -594,9 +620,9 @@ ok('skip link localised', L(/رفتن به محتوای اصلی/, /Skip to main
 ok('Vazirmatn available', /family=Vazirmatn/.test(html));
 
 // reciprocal hreflang on BOTH pages — the core of a real bilingual site
-ok('hreflang fa present', /hreflang="fa" href="https:\/\/salarhavizari\.com\/"/.test(html));
-ok('hreflang en present', /hreflang="en" href="https:\/\/salarhavizari\.com\/en"/.test(html));
-ok('hreflang x-default → fa', /hreflang="x-default" href="https:\/\/salarhavizari\.com\/"/.test(html));
+ok('hreflang fa present', /hreflang="fa" href="https:\/\/hvprofile\.loc\.cc\/"/.test(html));
+ok('hreflang en present', /hreflang="en" href="https:\/\/hvprofile\.loc\.cc\/en"/.test(html));
+ok('hreflang x-default → fa', /hreflang="x-default" href="https:\/\/hvprofile\.loc\.cc\/"/.test(html));
 
 // no mixed-language leakage in the visible document
 ok('no language leak in document', LOCALE === 'fa'
@@ -612,8 +638,8 @@ ok('sitemap lists both pages', (() => {
   const sm = path.join(ROOT, 'sitemap.xml');
   if (!fs.existsSync(sm)) return false;
   const x = fs.readFileSync(sm, 'utf8');
-  return x.includes('<loc>https://salarhavizari.com/</loc>')
-      && x.includes('<loc>https://salarhavizari.com/en</loc>');
+  return x.includes('<loc>https://hvprofile.loc.cc/</loc>')
+      && x.includes('<loc>https://hvprofile.loc.cc/en</loc>');
 })());
 
 /* ── no runtime errors */

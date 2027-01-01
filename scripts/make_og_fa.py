@@ -50,7 +50,7 @@ d.polygon([(cx, cy - 15), (cx + 15, cy), (cx, cy + 15), (cx - 15, cy)],
 RIGHT = W - 92
 kw = {"direction": "rtl", "language": "fa", "anchor": "ra"}
 
-d.text((RIGHT, 246), "سالار حویزری", font=fa(80), fill=(245, 247, 255), **kw)
+d.text((RIGHT, 246), "سالار حاویزری", font=fa(80), fill=(245, 247, 255), **kw)
 d.text((RIGHT, 356), "توسعه‌دهندهٔ فول‌استک · معمار نرم‌افزار",
        font=fa(32, "Regular"), fill=(150, 163, 195), **kw)
 d.text((RIGHT, 404), "فناور خلاق · حل‌کنندهٔ مسئله",

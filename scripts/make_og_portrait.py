@@ -83,7 +83,7 @@ def card(locale):
 
     if fa:
         anchor, tx = "ra", W - 80          # right-aligned, text block on the right
-        name, role1, role2 = ("سالار حویزری",
+        name, role1, role2 = ("سالار حاویزری",
                               "مهندس سیستم‌های نهفته · اتوماسیون صنعتی",
                               "توسعه‌دهندهٔ فول‌استک · هوش مصنوعی لبه")
         tag = "از سیلیکون تا صفحهٔ نمایش."

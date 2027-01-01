@@ -424,24 +424,18 @@ function countUp(el, target, decimals = 0, suffix = '') {
 (function cursor() {
   if (TOUCH) return;
   const dot = $('#cDot'), ring = $('#cRing'), label = $('#cLabel');
-  let mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my;
-
+  // Both layers follow the pointer in the same event, with no easing delay.
   let live = false;
   addEventListener('mousemove', e => {
-    mx = e.clientX; my = e.clientY;
+    const mx = e.clientX, my = e.clientY;
     if (!live) {                       // avoid a ring parked at 0,0 or centre
-      live = true; rx = mx; ry = my;
+      live = true;
       document.body.classList.add('cursor-live');
     }
     dot.style.transform = `translate(${mx}px,${my}px)`;
+    ring.style.transform = `translate(${mx}px,${my}px)`;
     label.style.left = mx + 'px'; label.style.top = (my - 42) + 'px';
   }, { passive: true });
-
-  (function loop() {
-    rx = lerp(rx, mx, .17); ry = lerp(ry, my, .17);
-    ring.style.transform = `translate(${rx}px,${ry}px)`;
-    requestAnimationFrame(loop);
-  })();
 
   document.addEventListener('mouseover', e => {
     const t = e.target.closest('a,button,[data-cursor],input,textarea,select,.proj,.skill-card,.post');
